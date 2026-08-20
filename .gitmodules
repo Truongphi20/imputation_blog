@@ -1,0 +1,3 @@
+[submodule "commands/GLIMPSE2"]
+	path = commands/GLIMPSE2
+	url = https://github.com/odelaneau/GLIMPSE.git
