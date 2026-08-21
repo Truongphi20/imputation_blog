@@ -29,7 +29,10 @@ RUN apt-get update && apt-get install -y \
     less \
     samtools \
     bash-completion \
- && rm -rf /var/lib/apt/lists/*
+    libboost-regex-dev\
+    libboost-iostreams-dev\
+    libboost-program-options-dev\
+    libboost-serialization-dev
 
 # Download and build Boost libraries
 RUN wget https://archives.boost.io/release/1.78.0/source/boost_1_78_0.tar.gz && \
