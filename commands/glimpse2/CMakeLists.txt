@@ -30,10 +30,10 @@ set(COMMIT_DATE "2026-07-01")
 # Find all source files for chunk executable
 file(GLOB_RECURSE CHUNK_SOURCES "GLIMPSE/chunk/src/*.cpp")
 
-add_executable(glimpse2_chunk ${CHUNK_SOURCES})
+add_executable(GLIMPSE2_chunk ${CHUNK_SOURCES})
 
 # Include directories
-target_include_directories(glimpse2_chunk PRIVATE
+target_include_directories(GLIMPSE2_chunk PRIVATE
     GLIMPSE/chunk/src
     GLIMPSE/chunk/src/chunker
     GLIMPSE/chunk/src/io
@@ -45,7 +45,7 @@ target_include_directories(glimpse2_chunk PRIVATE
 )
 
 # Link libraries
-target_link_libraries(glimpse2_chunk PRIVATE
+target_link_libraries(GLIMPSE2_chunk PRIVATE
     ${HTS_LIB}
     Boost::serialization
     Boost::program_options
@@ -57,7 +57,7 @@ target_link_libraries(glimpse2_chunk PRIVATE
 )
 
 # Define version details and commit macros for the target
-target_compile_definitions(glimpse2_chunk PRIVATE
+target_compile_definitions(GLIMPSE2_chunk PRIVATE
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
@@ -68,10 +68,10 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # Find all source files for chunk executable
 file(GLOB_RECURSE CONCORDANCE_SOURCES "GLIMPSE/concordance/src/*.cpp")
 
-add_executable(glimpse2_concordance ${CONCORDANCE_SOURCES})
+add_executable(GLIMPSE2_concordance ${CONCORDANCE_SOURCES})
 
 # Include directories
-target_include_directories(glimpse2_concordance PRIVATE
+target_include_directories(GLIMPSE2_concordance PRIVATE
     GLIMPSE/concordance/src
     ${HTS_INCLUDE_DIR}
     ${Boost_INCLUDE_DIRS}
@@ -80,7 +80,7 @@ target_include_directories(glimpse2_concordance PRIVATE
 )
 
 # Link libraries
-target_link_libraries(glimpse2_concordance PRIVATE
+target_link_libraries(GLIMPSE2_concordance PRIVATE
     ${HTS_LIB}
     Boost::serialization
     Boost::program_options
@@ -92,7 +92,7 @@ target_link_libraries(glimpse2_concordance PRIVATE
 )
 
 # Define version details and commit macros for the target
-target_compile_definitions(glimpse2_concordance PRIVATE
+target_compile_definitions(GLIMPSE2_concordance PRIVATE
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
@@ -103,10 +103,10 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # Find all source files for chunk executable
 file(GLOB_RECURSE LIGATE_SOURCES "GLIMPSE/ligate/src/*.cpp")
 
-add_executable(glimpse2_ligate ${LIGATE_SOURCES})
+add_executable(GLIMPSE2_ligate ${LIGATE_SOURCES})
 
 # Include directories
-target_include_directories(glimpse2_ligate PRIVATE
+target_include_directories(GLIMPSE2_ligate PRIVATE
     GLIMPSE/ligate/src
     ${HTS_INCLUDE_DIR}
     ${Boost_INCLUDE_DIRS}
@@ -115,7 +115,7 @@ target_include_directories(glimpse2_ligate PRIVATE
 )
 
 # Link libraries
-target_link_libraries(glimpse2_ligate PRIVATE
+target_link_libraries(GLIMPSE2_ligate PRIVATE
     ${HTS_LIB}
     Boost::serialization
     Boost::program_options
@@ -127,7 +127,7 @@ target_link_libraries(glimpse2_ligate PRIVATE
 )
 
 # Define version details and commit macros for the target
-target_compile_definitions(glimpse2_ligate PRIVATE
+target_compile_definitions(GLIMPSE2_ligate PRIVATE
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
@@ -138,10 +138,10 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # Find all source files for chunk executable
 file(GLOB_RECURSE PHASE_SOURCES "GLIMPSE/phase/src/*.cpp")
 
-add_executable(glimpse2_phase ${PHASE_SOURCES})
+add_executable(GLIMPSE2_phase ${PHASE_SOURCES})
 
 # Include directories
-target_include_directories(glimpse2_phase PRIVATE
+target_include_directories(GLIMPSE2_phase PRIVATE
     GLIMPSE/phase/src
     GLIMPSE/third_party/simde
     ${HTS_INCLUDE_DIR}
@@ -151,7 +151,7 @@ target_include_directories(glimpse2_phase PRIVATE
 )
 
 # Link libraries
-target_link_libraries(glimpse2_phase PRIVATE
+target_link_libraries(GLIMPSE2_phase PRIVATE
     ${HTS_LIB}
     Boost::serialization
     Boost::program_options
@@ -163,12 +163,12 @@ target_link_libraries(glimpse2_phase PRIVATE
 )
 
 # Define version details and commit macros for the target
-target_compile_definitions(glimpse2_phase PRIVATE
+target_compile_definitions(GLIMPSE2_phase PRIVATE
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
 
-target_compile_options(glimpse2_phase PRIVATE -Wno-ignored-attributes)
+target_compile_options(GLIMPSE2_phase PRIVATE -Wno-ignored-attributes)
 
 #########################################################
 # BUILD SPLIT_REF
@@ -176,10 +176,10 @@ target_compile_options(glimpse2_phase PRIVATE -Wno-ignored-attributes)
 # Find all source files for chunk executable
 file(GLOB_RECURSE SPLIT_REF_SOURCES "GLIMPSE/split_reference/src/*.cpp")
 
-add_executable(glimpse2_split_reference ${SPLIT_REF_SOURCES})
+add_executable(GLIMPSE2_split_reference ${SPLIT_REF_SOURCES})
 
 # Include directories
-target_include_directories(glimpse2_split_reference PRIVATE
+target_include_directories(GLIMPSE2_split_reference PRIVATE
     GLIMPSE/split_reference/src
     ${HTS_INCLUDE_DIR}
     ${Boost_INCLUDE_DIRS}
@@ -188,7 +188,7 @@ target_include_directories(glimpse2_split_reference PRIVATE
 )
 
 # Link libraries
-target_link_libraries(glimpse2_split_reference PRIVATE
+target_link_libraries(GLIMPSE2_split_reference PRIVATE
     ${HTS_LIB}
     Boost::serialization
     Boost::program_options
@@ -200,7 +200,7 @@ target_link_libraries(glimpse2_split_reference PRIVATE
 )
 
 # Define version details and commit macros for the target
-target_compile_definitions(glimpse2_split_reference PRIVATE
+target_compile_definitions(GLIMPSE2_split_reference PRIVATE
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
