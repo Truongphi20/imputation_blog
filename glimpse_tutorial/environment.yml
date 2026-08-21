@@ -1,0 +1,8 @@
+name: glimpse2_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - bcftools=1.20
+  - glimpse-bio=2.0.1
