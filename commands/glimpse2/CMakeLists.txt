@@ -144,7 +144,6 @@ add_executable(glimpse2_phase ${PHASE_SOURCES})
 target_include_directories(glimpse2_phase PRIVATE
     GLIMPSE/phase/src
     GLIMPSE/third_party/simde
-    GLIMPSE/phase/src/utils
     ${HTS_INCLUDE_DIR}
     ${Boost_INCLUDE_DIRS}
     ${ZLIB_INCLUDE_DIRS}
@@ -170,3 +169,38 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 )
 
 target_compile_options(glimpse2_phase PRIVATE -Wno-ignored-attributes)
+
+#########################################################
+# BUILD SPLIT_REF
+
+# Find all source files for chunk executable
+file(GLOB_RECURSE SPLIT_REF_SOURCES "GLIMPSE/split_reference/src/*.cpp")
+
+add_executable(glimpse2_split_reference ${SPLIT_REF_SOURCES})
+
+# Include directories
+target_include_directories(glimpse2_split_reference PRIVATE
+    GLIMPSE/split_reference/src
+    ${HTS_INCLUDE_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${ZLIB_INCLUDE_DIRS}
+    GLIMPSE/versions
+)
+
+# Link libraries
+target_link_libraries(glimpse2_split_reference PRIVATE
+    ${HTS_LIB}
+    Boost::serialization
+    Boost::program_options
+    Boost::iostreams
+    Boost::regex
+    ZLIB::ZLIB
+    Threads::Threads
+    Version_tools
+)
+
+# Define version details and commit macros for the target
+target_compile_definitions(glimpse2_split_reference PRIVATE
+__COMMIT_ID__="${COMMIT_ID}"
+__COMMIT_DATE__="${COMMIT_DATE}"
+)
