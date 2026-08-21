@@ -28,11 +28,7 @@ set(COMMIT_DATE "2026-07-01")
 # BUILD CHUNK
 
 # Find all source files for chunk executable
-file(GLOB_RECURSE CHUNK_SOURCES 
-    "GLIMPSE/chunk/src/chunk.cpp"
-    "GLIMPSE/chunk/src/chunker/*.cpp"
-    "GLIMPSE/chunk/src/io/*.cpp"
-)
+file(GLOB_RECURSE CHUNK_SOURCES "GLIMPSE/chunk/src/*.cpp")
 
 add_executable(glimpse2_chunk ${CHUNK_SOURCES})
 
@@ -70,11 +66,7 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # BUILD CONCORDANCE
 
 # Find all source files for chunk executable
-file(GLOB_RECURSE CONCORDANCE_SOURCES 
-    "GLIMPSE/concordance/src/concordance.cpp"
-    "GLIMPSE/concordance/src/checker/*.cpp"
-    "GLIMPSE/concordance/src/containers/*.cpp"
-)
+file(GLOB_RECURSE CONCORDANCE_SOURCES "GLIMPSE/concordance/src/*.cpp")
 
 add_executable(glimpse2_concordance ${CONCORDANCE_SOURCES})
 
@@ -109,10 +101,7 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # BUILD LIGATE
 
 # Find all source files for chunk executable
-file(GLOB_RECURSE LIGATE_SOURCES 
-    "GLIMPSE/ligate/src/ligate.cpp"
-    "GLIMPSE/ligate/src/ligater/*.cpp"
-)
+file(GLOB_RECURSE LIGATE_SOURCES "GLIMPSE/ligate/src/*.cpp")
 
 add_executable(glimpse2_ligate ${LIGATE_SOURCES})
 
@@ -147,14 +136,7 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # BUILD PHASE
 
 # Find all source files for chunk executable
-file(GLOB_RECURSE PHASE_SOURCES 
-    "GLIMPSE/phase/src/main.cpp"
-    "GLIMPSE/phase/src/caller/*.cpp"
-    "GLIMPSE/phase/src/containers/*.cpp"
-    "GLIMPSE/phase/src/models/*.cpp"
-    "GLIMPSE/phase/src/objects/*.cpp"
-    "GLIMPSE/common/src/*.cpp"
-)
+file(GLOB_RECURSE PHASE_SOURCES "GLIMPSE/phase/src/*.cpp")
 
 add_executable(glimpse2_phase ${PHASE_SOURCES})
 
@@ -162,7 +144,7 @@ add_executable(glimpse2_phase ${PHASE_SOURCES})
 target_include_directories(glimpse2_phase PRIVATE
     GLIMPSE/phase/src
     GLIMPSE/third_party/simde
-    "GLIMPSE/common/src"
+    GLIMPSE/phase/src/utils
     ${HTS_INCLUDE_DIR}
     ${Boost_INCLUDE_DIRS}
     ${ZLIB_INCLUDE_DIRS}
