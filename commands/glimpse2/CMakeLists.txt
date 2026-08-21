@@ -21,9 +21,12 @@ find_package(Threads REQUIRED)
 add_library(Version_tools INTERFACE)
 target_include_directories(Version_tools INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/versions)
 
-set(CHUNK_VERSION "2.0.0")
-set(CHUNK_COMMIT_ID "867113849925f3100bf8ff125e2b9eb1eff51b37")
-set(CHUNK_COMMIT_DATE "2026-07-01")
+set(VERSION "2.0.0")
+set(COMMIT_ID "867113849925f3100bf8ff125e2b9eb1eff51b37")
+set(COMMIT_DATE "2026-07-01")
+
+#########################################################
+# BUILD CHUNK
 
 # Find all source files for chunk executable
 file(GLOB_RECURSE CHUNK_SOURCES 
@@ -32,8 +35,6 @@ file(GLOB_RECURSE CHUNK_SOURCES
     "GLIMPSE/chunk/src/io/*.cpp"
 )
 
-#########################################################
-# BUILD CHUNK
 add_executable(glimpse2_chunk ${CHUNK_SOURCES})
 
 # Include directories
@@ -62,9 +63,49 @@ target_link_libraries(glimpse2_chunk PRIVATE
 
 # Define version details and commit macros for the target
 target_compile_definitions(glimpse2_chunk PRIVATE
-CHUNK_VERSION="${CHUNK_VERSION}"
-__COMMIT_ID__="${CHUNK_COMMIT_ID}"
-__COMMIT_DATE__="${CHUNK_COMMIT_DATE}"
+CHUNK_VERSION="${VERSION}"
+__COMMIT_ID__="${COMMIT_ID}"
+__COMMIT_DATE__="${COMMIT_DATE}"
+)
+
+#########################################################
+# BUILD CONCORDANCE
+
+# Find all source files for chunk executable
+file(GLOB_RECURSE CHUNK_CONCORDANCE 
+    "GLIMPSE/concordance/src/concordance.cpp"
+    "GLIMPSE/concordance/src/checker/*.cpp"
+    "GLIMPSE/concordance/src/containers/*.cpp"
+)
+
+add_executable(glimpse2_concordance ${CHUNK_CONCORDANCE})
+
+# Include directories
+target_include_directories(glimpse2_concordance PRIVATE
+    GLIMPSE/concordance/src
+    ${HTS_INCLUDE_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${ZLIB_INCLUDE_DIRS}
+    GLIMPSE/versions
+)
+
+# Link libraries
+target_link_libraries(glimpse2_concordance PRIVATE
+    ${HTS_LIB}
+    Boost::serialization
+    Boost::program_options
+    Boost::iostreams
+    Boost::regex
+    ZLIB::ZLIB
+    Threads::Threads
+    Version_tools
+)
+
+# Define version details and commit macros for the target
+target_compile_definitions(glimpse2_concordance PRIVATE
+CONCORDANCE_VERSION="${VERSION}"
+__COMMIT_ID__="${COMMIT_ID}"
+__COMMIT_DATE__="${COMMIT_DATE}"
 )
 
 #########################################################
