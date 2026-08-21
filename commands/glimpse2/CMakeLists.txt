@@ -21,7 +21,6 @@ find_package(Threads REQUIRED)
 add_library(Version_tools INTERFACE)
 target_include_directories(Version_tools INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/versions)
 
-set(VERSION "2.0.0")
 set(COMMIT_ID "867113849925f3100bf8ff125e2b9eb1eff51b37")
 set(COMMIT_DATE "2026-07-01")
 
@@ -63,7 +62,6 @@ target_link_libraries(glimpse2_chunk PRIVATE
 
 # Define version details and commit macros for the target
 target_compile_definitions(glimpse2_chunk PRIVATE
-CHUNK_VERSION="${VERSION}"
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
@@ -103,7 +101,6 @@ target_link_libraries(glimpse2_concordance PRIVATE
 
 # Define version details and commit macros for the target
 target_compile_definitions(glimpse2_concordance PRIVATE
-CONCORDANCE_VERSION="${VERSION}"
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
@@ -142,9 +139,52 @@ target_link_libraries(glimpse2_ligate PRIVATE
 
 # Define version details and commit macros for the target
 target_compile_definitions(glimpse2_ligate PRIVATE
-CONCORDANCE_VERSION="${VERSION}"
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
 )
 
 #########################################################
+# BUILD PHASE
+
+# Find all source files for chunk executable
+file(GLOB_RECURSE PHASE_SOURCES 
+    "GLIMPSE/phase/src/main.cpp"
+    "GLIMPSE/phase/src/caller/*.cpp"
+    "GLIMPSE/phase/src/containers/*.cpp"
+    "GLIMPSE/phase/src/models/*.cpp"
+    "GLIMPSE/phase/src/objects/*.cpp"
+    "GLIMPSE/common/src/*.cpp"
+)
+
+add_executable(glimpse2_phase ${PHASE_SOURCES})
+
+# Include directories
+target_include_directories(glimpse2_phase PRIVATE
+    GLIMPSE/phase/src
+    GLIMPSE/third_party/simde
+    "GLIMPSE/common/src"
+    ${HTS_INCLUDE_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${ZLIB_INCLUDE_DIRS}
+    GLIMPSE/versions
+)
+
+# Link libraries
+target_link_libraries(glimpse2_phase PRIVATE
+    ${HTS_LIB}
+    Boost::serialization
+    Boost::program_options
+    Boost::iostreams
+    Boost::regex
+    ZLIB::ZLIB
+    Threads::Threads
+    Version_tools
+)
+
+# Define version details and commit macros for the target
+target_compile_definitions(glimpse2_phase PRIVATE
+__COMMIT_ID__="${COMMIT_ID}"
+__COMMIT_DATE__="${COMMIT_DATE}"
+)
+
+target_compile_options(glimpse2_phase PRIVATE -Wno-ignored-attributes)
