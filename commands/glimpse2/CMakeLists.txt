@@ -72,13 +72,13 @@ __COMMIT_DATE__="${COMMIT_DATE}"
 # BUILD CONCORDANCE
 
 # Find all source files for chunk executable
-file(GLOB_RECURSE CHUNK_CONCORDANCE 
+file(GLOB_RECURSE CONCORDANCE_SOURCES 
     "GLIMPSE/concordance/src/concordance.cpp"
     "GLIMPSE/concordance/src/checker/*.cpp"
     "GLIMPSE/concordance/src/containers/*.cpp"
 )
 
-add_executable(glimpse2_concordance ${CHUNK_CONCORDANCE})
+add_executable(glimpse2_concordance ${CONCORDANCE_SOURCES})
 
 # Include directories
 target_include_directories(glimpse2_concordance PRIVATE
@@ -103,6 +103,45 @@ target_link_libraries(glimpse2_concordance PRIVATE
 
 # Define version details and commit macros for the target
 target_compile_definitions(glimpse2_concordance PRIVATE
+CONCORDANCE_VERSION="${VERSION}"
+__COMMIT_ID__="${COMMIT_ID}"
+__COMMIT_DATE__="${COMMIT_DATE}"
+)
+
+#########################################################
+# BUILD LIGATE
+
+# Find all source files for chunk executable
+file(GLOB_RECURSE LIGATE_SOURCES 
+    "GLIMPSE/ligate/src/ligate.cpp"
+    "GLIMPSE/ligate/src/ligater/*.cpp"
+)
+
+add_executable(glimpse2_ligate ${LIGATE_SOURCES})
+
+# Include directories
+target_include_directories(glimpse2_ligate PRIVATE
+    GLIMPSE/ligate/src
+    ${HTS_INCLUDE_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${ZLIB_INCLUDE_DIRS}
+    GLIMPSE/versions
+)
+
+# Link libraries
+target_link_libraries(glimpse2_ligate PRIVATE
+    ${HTS_LIB}
+    Boost::serialization
+    Boost::program_options
+    Boost::iostreams
+    Boost::regex
+    ZLIB::ZLIB
+    Threads::Threads
+    Version_tools
+)
+
+# Define version details and commit macros for the target
+target_compile_definitions(glimpse2_ligate PRIVATE
 CONCORDANCE_VERSION="${VERSION}"
 __COMMIT_ID__="${COMMIT_ID}"
 __COMMIT_DATE__="${COMMIT_DATE}"
