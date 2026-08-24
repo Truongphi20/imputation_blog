@@ -9,11 +9,11 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
 
 | Header                                  |  Meaning                 |  Calculation method  |
 | :--------                               | :------------            | :------------------  |
-|  `id`                                   | 0-based index of samples |                      |
-|  `sample_name`                          | SampleID by VCF columns  |                      |
-|  `#val_gt_RR`                           |                          |                      |
-|  `#val_gt_RA`                           |                          |                      |
-|  `#val_gt_AA`                           |                          |                      |
+|  `id`                                   | 0-based index of samples |          -           |
+|  `sample_name`                          | SampleID by VCF columns  |          -           |
+|  `#val_gt_RR`                           | The total number of likelihood reference homologous genotype (0/0)   | Count the most likelihood genotype based on rescaled PL (Pred-score) trios |
+|  `#val_gt_RA`                           | The total number of likelihood heterogenous genotype (0/1)           |          ///         |
+|  `#val_gt_AA`                           | The total number of likelihood alternative homologous genotype (1/1) |          ///         |
 |  `#filtered_gp`                         |                          |                      |
 |  `RR_hom_matches`                       |                          |                      |
 |  `RA_het_matches`                       |                          |                      |
