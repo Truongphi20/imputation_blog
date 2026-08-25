@@ -49,7 +49,7 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     <tr>
       <td><code>RR_hom_matches</code></td>
       <td>The total matches of 0/0</td>
-      <td rowspan="3" style="vertical-align: middle;"> According to GP of estimate file, and GL of true file, compute substraction of the total genotype matches and the total mismatches</td>
+      <td rowspan="3" style="vertical-align: middle;"> According to GP of estimate file, and GL (rescaled from PL) of true file, compute substraction of the total genotype overlaps and the total mismatches</td>
     </tr>
     <tr>
       <td><code>RA_het_matches</code></td>
@@ -74,18 +74,16 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     </tr>
     <tr>
       <td><code>RR_hom_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/0</td>
+      <td rowspan="3" style="vertical-align: middle;"> Compute the ratio of mismatch over the total genotype overlaps</td>
     </tr>
     <tr>
       <td><code>RA_het_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/1</td>
     </tr>
     <tr>
       <td><code>AA_hom_mimatches</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 1/1</td>
     </tr>
     <tr>
       <td><code>non_reference_discordanc_rate_percent</code></td>
