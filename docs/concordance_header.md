@@ -2,6 +2,7 @@
 
 ## Method
 
+$a - b$
 
 ## Headers of concordance output files
 
@@ -49,18 +50,16 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     </tr>
     <tr>
       <td><code>RR_hom_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of 0/0</td>
+      <td rowspan="3" style="vertical-align: middle;"> The total overlaps minus the total mismatches</td>
     </tr>
     <tr>
       <td><code>RA_het_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of 0/1</td>
     </tr>
     <tr>
       <td><code>AA_hom_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of 1/1</td>
     </tr>
     <tr>
       <td><code>RR_hom_mismatches</code></td>
