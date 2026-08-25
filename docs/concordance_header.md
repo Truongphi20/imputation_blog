@@ -2,8 +2,6 @@
 
 ## Method
 
-$a - b$
-
 ## Headers of concordance output files
 
 File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + indels))
@@ -45,7 +43,7 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     </tr>
     <tr>
       <td><code>#filtered_gp</code></td>
-      <td>The total number of SNP records whose all genotype probability (GP) triplet are below than the threshold (fixed by 0)</td>
+      <td>The total number of records whose all genotype probability (GP) triplet are below than the threshold (fixed by 0)</td>
       <td>Counted based on the GP field on the estimate file</td>
     </tr>
     <tr>
