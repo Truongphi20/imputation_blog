@@ -7,23 +7,107 @@
 
 File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + indels))
 
-| Header                                  |  Meaning                 |  Calculation method  |
-| :--------                               | :------------            | :------------------  |
-|  `id`                                   | 0-based index of samples |          -           |
-|  `sample_name`                          | SampleID by VCF columns  |          -           |
-|  `#val_gt_RR`                           | The total number of likelihood reference homologous genotype (0/0)   | Count the most likelihood genotype based on rescaled PL (Pred-score) trios |
-|  `#val_gt_RA`                           | The total number of likelihood heterogenous genotype (0/1)           |          ///         |
-|  `#val_gt_AA`                           | The total number of likelihood alternative homologous genotype (1/1) |          ///         |
-|  `#filtered_gp`                         |                          |                      |
-|  `RR_hom_matches`                       |                          |                      |
-|  `RA_het_matches`                       |                          |                      |
-|  `AA_hom_matches`                       |                          |                      |
-|  `RR_hom_mismatches`                    |                          |                      |
-|  `RA_het_mismatches`                    |                          |                      |
-|  `AA_hom_mismatches`                    |                          |                      |
-|  `RR_hom_mismatches_rate_percent`       |                          |                      |
-|  `RA_het_mismatches_rate_percent`       |                          |                      |
-|  `AA_hom_mimatches`                     |                          |                      |
-|  `non_reference_discordanc_rate_percent`|                          |                      |
-|  `best_gt_rsquared`                     |                          |                      |
-|  `imputed_ds_rsquared`                  |                          |                      |  
+:::{table} Header of "*.error.spl.txt.gz" output
+:label: tbl:error-spl
+
+<table>
+  <thead>
+    <tr>
+      <th>Header</th>
+      <th>Meaning</th>
+      <th>Calculation method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>0-based index of samples</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>sample_name</code></td>
+      <td>SampleID by VCF columns</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><code>#val_gt_RR</code></td>
+      <td>The total number of likelihood reference homologous genotype (0/0)</td>
+      <td rowspan="3" style="vertical-align: middle;">Count the most likelihood genotype based on rescaled PL (Pred-score) triplet on the true file</td>
+    </tr>
+    <tr>
+      <td><code>#val_gt_RA</code></td>
+      <td>The total number of likelihood heterogeneous genotype (0/1)</td>
+    </tr>
+    <tr>
+      <td><code>#val_gt_AA</code></td>
+      <td>The total number of likelihood alternative homologous genotype (1/1)</td>
+    </tr>
+    <tr>
+      <td><code>#filtered_gp</code></td>
+      <td>The total number of SNP records whose all genotype probability (GP) triplet are below than the threshold (fixed by 0)</td>
+      <td>Counted based on the GP field on the estimate file</td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_mimatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>non_reference_discordanc_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>best_gt_rsquared</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>imputed_ds_rsquared</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+:::
