@@ -124,8 +124,8 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   <tbody>
   <tr>
       <td><code>id</code></td>
-      <td></td>
-      <td></td>
+      <td>0-based index of bins</td>
+      <td>-</td>
   </tr>
   <tr>
       <td><code>n_genotypes</code></td>
