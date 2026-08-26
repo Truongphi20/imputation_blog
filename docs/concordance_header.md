@@ -87,8 +87,8 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     </tr>
     <tr>
       <td><code>non_reference_discordanc_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The ratio of mismatches over matches of the non-reference genotypes (0/1 and 1/1)</td>
+      <td>Bases on match and mismatch counts of genotypes, sum up non-reference genotypes and get the ratio</td>
     </tr>
     <tr>
       <td><code>best_gt_rsquared</code></td>
