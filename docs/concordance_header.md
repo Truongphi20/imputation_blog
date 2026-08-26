@@ -92,8 +92,8 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     </tr>
     <tr>
       <td><code>best_gt_rsquared</code></td>
-      <td></td>
-      <td></td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
+      <td>Streaming mean, sum of square (SS), and coefficient of estimate and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
       <td><code>imputed_ds_rsquared</code></td>
