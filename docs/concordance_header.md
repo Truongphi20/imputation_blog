@@ -124,18 +124,18 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   <tbody>
   <tr>
       <td><code>id</code></td>
-      <td>0-based index of bins</td>
+      <td>0-based index of f-bin</td>
       <td>-</td>
   </tr>
   <tr>
       <td><code>n_genotypes</code></td>
-      <td></td>
-      <td></td>
+      <td>The number of elements in the f-bin</td>
+      <td>From the selected AF field in the site file, computing Minor Allele Frequency (MAF) to sort records into f-bins (format (a,b]), counting the total records in each f-bin</td>
   </tr>
   <tr>
       <td><code>mean_AF</code></td>
-      <td></td>
-      <td></td>
+      <td>The mean of MAF in the f-bin</td>
+      <td>MAF mean is streaming updated using Welford's algorithm while records are sorted into f-bins by MAF</td>
   </tr>
   <tr>
       <td><code>#val_gt_RR</code></td>
