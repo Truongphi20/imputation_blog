@@ -1,9 +1,12 @@
 # Concordance
 
-## Method
+## Introduction
 
-## Headers of concordance output files
+## Workflow
 
+::::::{tip} Headers of concordance output files
+:::::{tab-set}
+::::{tab-item} Samples
 File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + indels))
 
 :::{table} Header of "*.error.spl.txt.gz" output
@@ -103,3 +106,126 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
 </table>
 
 :::
+::::
+
+::::{tab-item} f-bins
+File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(SNPs + indels))
+
+:::{table} Header of "*.error.grp.txt.gz" output
+:label: tbl:error-grp
+<table>
+  <thead>
+    <tr>
+      <th>Header</th>
+      <th>Meaning</th>
+      <th>Calculation method</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr>
+      <td><code>id</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>n_genotypes</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>mean_AF</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>#val_gt_RR</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>#val_gt_RA</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>#val_gt_AA</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>filtered_gp</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RR_hom_matches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RA_het_matches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>AA_hom_matches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RR_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RA_het_mismatches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>AA_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RR_hom_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>RA_het_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>AA_hom_mimatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>best_gt_rsquared</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  <tr>
+      <td><code>imputed_ds_rsquared</code></td>
+      <td></td>
+      <td></td>
+  </tr>
+  </tbody>
+:::
+::::
+
+::::{tab-item} c-bins
+::::
+
+::::{tab-item} bin-wise rsquare
+::::
+
+::::{tab-item} sample-wise rsquare
+::::
+
+:::::
+::::::
+
+## Summary
