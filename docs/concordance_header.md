@@ -337,6 +337,40 @@ File "*.rsquare.grp.txt.gz": r-squared per frequency bin
 ::::
 
 ::::{tab-item} sample-wise rsquare
+File "*.rsquare.spl.txt.gz": r-squared per sample
+
+:::{table} Meaning of columns in of the "*.rsquare.spl.txt.gz" output
+:label: tbl:rsquare.spl
+<table>
+  <thead>
+    <tr>
+      <th>Column order</th>
+      <th>Meaning</th>
+      <th>Calculation method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>2</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>3</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </tbody>
+</table>
+:::
+
+::::
+
 ::::
 
 :::::
