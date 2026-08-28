@@ -96,7 +96,7 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     <tr>
       <td><code>best_gt_rsquared</code></td>
       <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
-      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
       <td><code>imputed_ds_rsquared</code></td>
@@ -289,6 +289,8 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
     </tr>
   </tbody>
 </table>
+:::
+
 ::::
 
 ::::{tab-item} bin-wise rsquare
@@ -312,23 +314,21 @@ File "*.rsquare.grp.txt.gz": r-squared per frequency bin
     </tr>
     <tr>
       <th>2</th>
-      <th></th>
-      <th></th>
+      <th>The number of total comparative pairs <br>(SNP + indels)</th>
+      <th>From the selected AF field in the site file, computing Minor Allele Frequency (MAF) to sort records into f-bins (format (a,b]), counting the total records in each f-bin</th>
     </tr>
     <tr>
       <th>3</th>
-      <th></th>
-      <th></th>
+      <th>MAF mean of the f-bin</th>
+      <th rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
     </tr>
     <tr>
       <th>4</th>
-      <th></th>
-      <th></th>
+      <th>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</th>
     </tr>
     <tr>
       <th>5</th>
-      <th></th>
-      <th></th>
+      <th>r-square between estimate alternative allele dosages and true genotypes</th>
     </tr>
   </tbody>
 </table>
