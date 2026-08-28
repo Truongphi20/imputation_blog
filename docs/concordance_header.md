@@ -225,8 +225,8 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
   <tbody>
     <tr>
       <td><code>id</code></td>
-      <td></td>
-      <td></td>
+      <td>0-based index of c-bin <br>(fixed 100 bins)</td>
+      <td>-</td>
     </tr>
     <tr>
       <td><code>start_bin</code></td>
