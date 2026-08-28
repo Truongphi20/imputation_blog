@@ -196,13 +196,12 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   </tr>
   <tr>
       <td><code>best_gt_rsquared</code></td>
-      <td></td>
-      <td></td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
   </tr>
   <tr>
       <td><code>imputed_ds_rsquared</code></td>
-      <td></td>
-      <td></td>
+      <td>r-square between estimate alternative allele dosages and true genotypes</td>
   </tr>
   </tbody>
 :::
