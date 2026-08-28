@@ -225,73 +225,67 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
   <tbody>
     <tr>
       <td><code>id</code></td>
-      <td>0-based index of c-bin <br>(fixed 100 bins)</td>
+      <td>0-based index of c-bin <br>(fixed 100 bins, bin width is 0.01)</td>
       <td>-</td>
     </tr>
     <tr>
       <td><code>start_bin</code></td>
-      <td></td>
-      <td></td>
+      <td>The leading edge of the c-bin</td>
+      <td>-</td>
     </tr>
     <tr>
       <td><code>end_bin</code></td>
-      <td></td>
-      <td></td>
+      <td>The trailing edge of the c-bin</td>
+      <td>-</td>
     </tr>
     <tr>
       <td><code>avg_bin</code></td>
-      <td></td>
-      <td></td>
+      <td>The middle value of c-bin</td>
+      <td><code>avg_bin</code> = <code>start_bin</code> + bin width/2</td>
     </tr>
     <tr>
       <td><code>RR_hom_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of homologous genotype (0/0)</td>
+      <td rowspan="3" style="vertical-align: middle;">According to GP of estimate file, and GL (rescaled from PL) of true file, compute substraction of the total genotype overlaps and the total mismatches</td>
     </tr>
     <tr>
       <td><code>RA_het_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of heterogeneous genotype (0/1)</td>
     </tr>
     <tr>
       <td><code>AA_hom_matches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total matches of homologous genotype (1/1)</td>
     </tr>
     <tr>
       <td><code>RR_hom_mismatches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total mismatches of 0/0</td>
+      <td rowspan="3" style="vertical-align: middle;">According to GP of estimate file, and GL of true file, count total mismatch genotypes</td>
     </tr>
     <tr>
       <td><code>RA_het_mismatches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total mismatches of 0/1</td>
     </tr>
     <tr>
       <td><code>AA_hom_mismatches</code></td>
-      <td></td>
-      <td></td>
+      <td>The total mismatches of 1/1</td>
     </tr>
     <tr>
       <td><code>RR_hom_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/0</td>
+      <td rowspan="3" style="vertical-align: middle;">Compute the ratio of mismatch over the total genotype overlaps</td>
     </tr>
     <tr>
       <td><code>RA_het_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/1</td>
     </tr>
     <tr>
       <td><code>AA_hom_mimatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 1/1</td>
     </tr>
     <tr>
       <td><code>all_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch-per-match ratio of all three genotypes</td>
+      <td>Compute the ratio of mismatches over matches of all three genotypes</td>
     </tr>
   </tbody>
 </table>
