@@ -139,18 +139,16 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   </tr>
   <tr>
       <td><code>#val_gt_RR</code></td>
-      <td></td>
-      <td></td>
+      <td>The total number of likelihood reference homologous genotype (0/0)</td>
+      <td rowspan="3" style="vertical-align: middle;">Count the most likelihood genotype based on rescaled PL (Pred-score) triplet on the true file</td>
   </tr>
   <tr>
       <td><code>#val_gt_RA</code></td>
-      <td></td>
-      <td></td>
+      <td>The total number of likelihood heterogeneous genotype (0/1)</td>
   </tr>
   <tr>
       <td><code>#val_gt_AA</code></td>
-      <td></td>
-      <td></td>
+      <td>The total number of likelihood alternative homologous genotype (1/1)</td>
   </tr>
   <tr>
       <td><code>filtered_gp</code></td>
