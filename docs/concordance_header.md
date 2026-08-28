@@ -294,7 +294,7 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
 ::::
 
 ::::{tab-item} bin-wise rsquare
-File "*.rsquare.grp.txt.gz": r-squared per frequency bin
+File "*.rsquare.grp.txt.gz": r-squared per frequency bin (SNPs + indels)
 
 :::{table} Meaning of columns in of the "*.rsquare.grp.txt.gz" output
 :label: tbl:rsquare.grp
@@ -337,7 +337,7 @@ File "*.rsquare.grp.txt.gz": r-squared per frequency bin
 ::::
 
 ::::{tab-item} sample-wise rsquare
-File "*.rsquare.spl.txt.gz": r-squared per sample
+File "*.rsquare.spl.txt.gz": r-squared per sample (SNPs + indels)
 
 :::{table} Meaning of columns in of the "*.rsquare.spl.txt.gz" output
 :label: tbl:rsquare.spl
@@ -352,24 +352,21 @@ File "*.rsquare.spl.txt.gz": r-squared per sample
   <tbody>
     <tr>
       <th>1</th>
-      <th></th>
-      <th></th>
+      <th>SampleID by VCF columns</th>
+      <th>-</th>
     </tr>
     <tr>
       <th>2</th>
-      <th></th>
-      <th></th>
+      <th>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</th>
+      <th rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
     </tr>
     <tr>
       <th>3</th>
-      <th></th>
-      <th></th>
+      <th>r-square between estimate alternative allele dosages and true genotypes</th>
     </tr>
   </tbody>
 </table>
 :::
-
-::::
 
 ::::
 
