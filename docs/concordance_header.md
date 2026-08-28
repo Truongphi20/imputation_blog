@@ -2,7 +2,7 @@
 
 ## Introduction
 
-## Workflow
+## Method
 
 ::::::{tip} Headers of concordance output files
 :::::{tab-set}
@@ -215,7 +215,7 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
 :::{table} Header of "*.error.cal.txt.gz" output
 :label: tbl:error-cal
 <table>
-<thead>
+  <thead>
     <tr>
       <th>Header</th>
       <th>Meaning</th>
@@ -292,6 +292,48 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
 ::::
 
 ::::{tab-item} bin-wise rsquare
+File "*.rsquare.grp.txt.gz": r-squared per frequency bin
+
+:::{table} Meaning of columns in of the "*.rsquare.grp.txt.gz" output
+:label: tbl:rsquare.grp
+<table>
+  <thead>
+    <tr>
+      <th>Column order</th>
+      <th>Meaning</th>
+      <th>Calculation method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <th>0-based index of f-bin</th>
+      <th>-</th>
+    </tr>
+    <tr>
+      <th>2</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>3</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>4</th>
+      <th></th>
+      <th></th>
+    </tr>
+    <tr>
+      <th>5</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </tbody>
+</table>
+:::
+
 ::::
 
 ::::{tab-item} sample-wise rsquare
