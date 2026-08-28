@@ -204,10 +204,97 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
       <td>r-square between estimate alternative allele dosages and true genotypes</td>
   </tr>
   </tbody>
+</table>
 :::
 ::::
 
 ::::{tab-item} c-bins
+
+File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels/(SNPs + indels))
+
+:::{table} Header of "*.error.cal.txt.gz" output
+:label: tbl:error-cal
+<table>
+<thead>
+    <tr>
+      <th>Header</th>
+      <th>Meaning</th>
+      <th>Calculation method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>start_bin</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>end_bin</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>avg_bin</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_matches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_mismatches</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RR_hom_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>RA_het_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>AA_hom_mimatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>all_mismatches_rate_percent</code></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 ::::
 
 ::::{tab-item} bin-wise rsquare
