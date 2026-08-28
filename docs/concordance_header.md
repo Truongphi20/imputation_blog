@@ -152,8 +152,8 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   </tr>
   <tr>
       <td><code>filtered_gp</code></td>
-      <td></td>
-      <td></td>
+      <td>The total number of records whose all genotype probability (GP) triplet are below than the threshold (fixed by 0)</td>
+      <td>Counted based on the GP field on the estimate file</td>
   </tr>
   <tr>
       <td><code>RR_hom_matches</code></td>
