@@ -1,15 +1,16 @@
 version: 1
 project:
-  id: seurat-blog-docs
-  title: "Seurat Blog"
+  id: imputation-blog-docs
+  title: "Imputation Blog"
   description: "From black box to glass box"
   keywords: 
-    - seurat
+    - glimpse
+    - imputation
     - understanding
     - tutorial
   authors: 
     - name: Phi Nguyen 
-  github: https://github.com/Truongphi20/seurat_blog
+  github: https://github.com/Truongphi20/imputation_blog
   bibliography:
     - docs/static/references.bib
   numbering:
