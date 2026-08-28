@@ -183,18 +183,16 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
   </tr>
   <tr>
       <td><code>RR_hom_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/0</td>
+      <td rowspan="3" style="vertical-align: middle;">Compute the ratio of mismatch over the total genotype overlaps</td>
   </tr>
   <tr>
       <td><code>RA_het_mismatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 0/1</td>
   </tr>
   <tr>
       <td><code>AA_hom_mimatches_rate_percent</code></td>
-      <td></td>
-      <td></td>
+      <td>The mismatch ratio of 1/1</td>
   </tr>
   <tr>
       <td><code>best_gt_rsquared</code></td>
