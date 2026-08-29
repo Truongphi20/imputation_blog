@@ -346,27 +346,27 @@ The `*.rsquare.grp.txt.gz` file obtains Pearson correlation information from f-b
   </thead>
   <tbody>
     <tr>
-      <th>1</th>
-      <th>0-based index of f-bin</th>
-      <th>-</th>
+      <td>1</td>
+      <td>0-based index of f-bin</td>
+      <td>-</td>
     </tr>
     <tr>
-      <th>2</th>
-      <th>The number of total comparative pairs <br>(SNP + indels)</th>
-      <th>From the selected AF field in the site file, computing Minor Allele Frequency (MAF) to sort records into f-bins (format (a,b]), counting the total records in each f-bin</th>
+      <td>2</td>
+      <td>The number of total comparative pairs <br>(SNP + indels)</td>
+      <td>From the selected AF field in the site file, computing Minor Allele Frequency (MAF) to sort records into f-bins (format (a,b]), counting the total records in each f-bin</td>
     </tr>
     <tr>
-      <th>3</th>
-      <th>MAF mean of the f-bin</th>
-      <th rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
+      <td>3</td>
+      <td>MAF mean of the f-bin</td>
+      <td rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
-      <th>4</th>
-      <th>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</th>
+      <td>4</td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
     </tr>
     <tr>
-      <th>5</th>
-      <th>r-square between estimate alternative allele dosages and true genotypes</th>
+      <td>5</td>
+      <td>r-square between estimate alternative allele dosages and true genotypes</td>
     </tr>
   </tbody>
 </table>
@@ -390,18 +390,18 @@ The `*.rsquare.spl.txt.gz` file obtains Pearson correlation information from sam
   </thead>
   <tbody>
     <tr>
-      <th>1</th>
-      <th>SampleID by VCF columns</th>
-      <th>-</th>
+      <td>1</td>
+      <td>SampleID by VCF columns</td>
+      <td>-</td>
     </tr>
     <tr>
-      <th>2</th>
-      <th>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</th>
-      <th rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
+      <td>2</td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
-      <th>3</th>
-      <th>r-square between estimate alternative allele dosages and true genotypes</th>
+      <td>3</td>
+      <td>r-square between estimate alternative allele dosages and true genotypes</td>
     </tr>
   </tbody>
 </table>
