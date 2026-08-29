@@ -19,8 +19,8 @@ Command explanation:
 
 - `--input`: The table of input files including 4 columns of region, site, true, and estimate files   
 - `--min-val-dp`: The minimum of the Depth probability (DP) field in true data
-- `--output`: Path if output folder 
-- `--min-val-gl`: The minimum of the Genotype likelihood (GL) inferred from the Phred likelihood field in true data
+- `--output`: Output folder path 
+- `--min-val-gl`: The minimum of the Genotype likelihood (GL) inferred from the Phred likelihood (PL) field in true data
 - `--bins`: Allele frequency bins used for rsquared computations.
 - `--af-tag`: Allele frequency INFO tag in the site file to use for binning
 - `--thread`: Number of threads for multi-threading
