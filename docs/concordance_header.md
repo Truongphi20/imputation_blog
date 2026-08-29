@@ -4,6 +4,8 @@
 
 ## Method
 
+![](./static/evaluate_methods.png)
+
 ## Headers of concordance output files
 
 To control and evaluate the concordance process, a several of output files is served by `GLIMPSE2_concordance`:
