@@ -4,10 +4,19 @@
 
 ## Method
 
-::::::{tip} Headers of concordance output files
+## Headers of concordance output files
+
+To control and evaluate the concordance process, a several of output files is served by `GLIMPSE2_concordance`:
+  - `*.error.spl.txt.gz`: Controlling the comparation by samples
+  - `*.error.grp.txt.gz`: Controlling the comparation by frequency-bins
+  - `*.error.cal.txt.gz`: A calibration test by default 
+  - `*.rsquare.grp.txt.gz`: Collecting Pearson correlation $r^2$ from sample-wise concordance of all variants (SNPs + indels) 
+  - `*.rsquare.spl.txt.gz`: Collecting Pearson correlation $r^2$ from bin-wise concordance of all variants (SNPs + indels)
+
 :::::{tab-set}
-::::{tab-item} Samples
-File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + indels))
+::::{tab-item} samples
+
+In the `*.error.spl.txt.gz` file, the sample-wise concordance is performed with three categories of variants: SNPs, indels, and both SNPs + indels. The properties of the comparision (see [](#tbl:error-spl)) is written out sequentially for each category.
 
 :::{table} Header of "*.error.spl.txt.gz" output
 :label: tbl:error-spl
@@ -109,7 +118,8 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
 ::::
 
 ::::{tab-item} f-bins
-File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(SNPs + indels))
+
+In the `*.error.grp.txt.gz` file, the concordance is performed with three variant categories by frequency bins (f-bins): SNPs, indels, and both SNPs + indels. The properties of the comparision (see [](#tbl:error-grp)) is written out sequentially for each category.
 
 :::{table} Header of "*.error.grp.txt.gz" output
 :label: tbl:error-grp
@@ -210,7 +220,7 @@ File "*.error.grp.txt.gz": Genotype concordance by frequency bins (SNPs/indels/(
 
 ::::{tab-item} c-bins
 
-File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels/(SNPs + indels))
+In the `*.error.cal.txt.gz` file, the concordance is performed with three variant categories by calibration bins (c-bins): SNPs, indels, and both SNPs + indels. The properties of the comparision (see [](#tbl:error-cal)) is written out sequentially for each category.
 
 :::{table} Header of "*.error.cal.txt.gz" output
 :label: tbl:error-cal
@@ -294,7 +304,8 @@ File "*.error.cal.txt.gz": Genotype concordance by calibration bins (SNPs/indels
 ::::
 
 ::::{tab-item} bin-wise rsquare
-File "*.rsquare.grp.txt.gz": r-squared per frequency bin (SNPs + indels)
+
+The `*.rsquare.grp.txt.gz` file obtains Pearson correlation information from f-bin-wise concordance in term of both SNP + indel variants. The table [](#tbl:rsquare.grp) introduces the meaning of the columns in order.
 
 :::{table} Meaning of columns in of the "*.rsquare.grp.txt.gz" output
 :label: tbl:rsquare.grp
@@ -337,7 +348,8 @@ File "*.rsquare.grp.txt.gz": r-squared per frequency bin (SNPs + indels)
 ::::
 
 ::::{tab-item} sample-wise rsquare
-File "*.rsquare.spl.txt.gz": r-squared per sample (SNPs + indels)
+
+The `*.rsquare.spl.txt.gz` file obtains Pearson correlation information from sample-wise concordance in term of both SNP + indel variants. The table [](#tbl:rsquare.spl) introduces the meaning of the columns in order.
 
 :::{table} Meaning of columns in of the "*.rsquare.spl.txt.gz" output
 :label: tbl:rsquare.spl
@@ -371,6 +383,5 @@ File "*.rsquare.spl.txt.gz": r-squared per sample (SNPs + indels)
 ::::
 
 :::::
-::::::
 
 ## Summary
