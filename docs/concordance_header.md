@@ -2,6 +2,31 @@
 
 ## Introduction
 
+:::{tip} Tutorial command
+
+```bash
+./GLIMPSE2_concordance --input concordance.lst \
+                       --min-val-dp 8 \
+                       --output GLIMPSE_concordance/output \
+                       --min-val-gl 0.9999 \
+                       --bins 0.00000 0.00100 0.00200 0.00500 0.01000 0.05000 0.10000 0.20000 0.50000 \
+                       --af-tag AF_nfe \
+                       --thread 4
+
+```
+
+Command explanation:
+
+- `--input`: The table of input files including 4 columns of region, site, true, and estimate files   
+- `--min-val-dp`: The minimum of the Depth probability (DP) field in true data
+- `--output`: Path if output folder 
+- `--min-val-gl`: The minimum of the Genotype likelihood (GL) inferred from the Phred likelihood field in true data
+- `--bins`: Allele frequency bins used for rsquared computations.
+- `--af-tag`: Allele frequency INFO tag in the site file to use for binning
+- `--thread`: Number of threads for multi-threading
+
+:::
+
 ## Method
 
 ![](./static/evaluate_methods.png)
