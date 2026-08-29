@@ -96,7 +96,7 @@ File "*.error.spl.txt.gz": Genotype concordance by sample (SNPs/indels/(SNPs + i
     <tr>
       <td><code>best_gt_rsquared</code></td>
       <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
-      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
       <td><code>imputed_ds_rsquared</code></td>
@@ -320,7 +320,7 @@ File "*.rsquare.grp.txt.gz": r-squared per frequency bin (SNPs + indels)
     <tr>
       <th>3</th>
       <th>MAF mean of the f-bin</th>
-      <th rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
+      <th rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
     </tr>
     <tr>
       <th>4</th>
@@ -358,7 +358,7 @@ File "*.rsquare.spl.txt.gz": r-squared per sample (SNPs + indels)
     <tr>
       <th>2</th>
       <th>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</th>
-      <th rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS) of MAF, and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
+      <th rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</th>
     </tr>
     <tr>
       <th>3</th>
