@@ -45,9 +45,9 @@ There are two directions for this approach: samples-wise where each genotype pai
 \begin{cases}
 \begin{aligned}
 
-\sigma_{x,y} &= \frac{1}{n-1}\sum_{i=1}^n{(x_i - \bar{x})(y_i - \bar{y})} \\
-\sigma_x &= \frac{1}{n}\sum^{n}_{i=1}(x_i - \bar{x})^2 \\
-r &= \frac{\sigma_{x,y}}{\sigma_x \sigma_y}
+\text{cov}(x,y) &= \frac{1}{n-1}\sum_{i=1}^n{(x_i - \bar{x})(y_i - \bar{y})} \\
+\sigma^2(x) &= \frac{1}{n-1}\sum^{n}_{i=1}(x_i - \bar{x})^2 \\
+r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 
 \end{aligned}
 \end{cases}
@@ -61,8 +61,8 @@ r &= \frac{\sigma_{x,y}}{\sigma_x \sigma_y}
 \begin{aligned}
 
 \bar{x}_{i+1} &= \bar{x}_{i} + \frac{1}{n}(x_{i+1} - \bar{x}_{i}) \\
-\sigma_{(x,y)}^{(i+1)} &= \sigma_{(x,y)}^{(i)} + \frac{1}{n-1}(x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
-\sigma_x^{(i+1)} &= \sigma_x^{(i)} + \frac{1}{n}(x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
+\text{cov}_{(i+1)}(x,y) &= \text{cov}_{(i)}(x,y) + \frac{1}{n-1}(x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
+\sigma_{(i+1)}^2(x) &= \sigma_{(i)}^2(x) + \frac{1}{n-1}(x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
 
 \end{aligned}
 \end{cases}
