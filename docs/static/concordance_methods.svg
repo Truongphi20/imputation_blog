@@ -7,7 +7,7 @@
    viewBox="0 0 287.5307 153.63517"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (1:1.4.4+202605061432+dcaf3e7d9e)"
+   inkscape:version="1.4.3 (1:1.4.3+202512261034+0d15f75042)"
    sodipodi:docname="concordance_methods.svg"
    xml:space="preserve"
    inkscape:export-filename="evaluate_methods.png"
@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.58676524"
-     inkscape:cx="383.4583"
-     inkscape:cy="258.19525"
+     inkscape:zoom="0.84570568"
+     inkscape:cx="442.23423"
+     inkscape:cy="261.91145"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
@@ -134,7 +134,7 @@
          style="font-size:40px;line-height:1.35;font-family:sans-serif;white-space:pre;shape-inside:url(#rect30);display:inline"><tspan
            x="210.52344"
            y="396.07227"
-           id="tspan1">p</tspan></text><g
+           id="tspan2">p</tspan></text><g
          id="g294"
          transform="translate(25.869822,-18.155392)" /><rect
          style="fill:#ffd5d5;stroke:#ff8080;stroke-width:2.10642;stroke-dasharray:none;stroke-dashoffset:1.03115;stroke-opacity:0.996078;paint-order:stroke fill markers"
@@ -365,7 +365,7 @@
          d="M 357.59494,-16.15761 V 59.288139"
          id="path75"
          sodipodi:nodetypes="cc" /><rect
-         style="fill:#ffd5d5;stroke:#ff8080;stroke-width:2.10642;stroke-dasharray:none;stroke-dashoffset:1.03115;stroke-opacity:0.996078;paint-order:stroke fill markers"
+         style="fill:#ffccaa;stroke:#ff8080;stroke-width:2.10642;stroke-dasharray:none;stroke-dashoffset:1.03115;stroke-opacity:0.996078;paint-order:stroke fill markers"
          id="rect133"
          width="1005.1624"
          height="254.304"

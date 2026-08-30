@@ -29,7 +29,11 @@ Command explanation:
 
 ## Method
 
+In general, the estimate file produced from imputation is compared with true file, whose known correct genotypes. The checked variants are the overlap of the estimate, true, and the site file (which mainly defines evaluated variants).
+
 ![](./static/evaluate_methods.png)
+
+There are two directions for this approach: samples-wise where each genotype pair of each sample is evaluated, and bin-wise which bins variants by its MAF value inferred from the site file and evaluate the pair of genotypes in each bin. 
 
 ## Headers of concordance output files
 
