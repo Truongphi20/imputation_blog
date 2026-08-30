@@ -1,3 +1,8 @@
+---
+numbering:
+    math: true
+---
+
 # Concordance
 
 ## Introduction
@@ -34,6 +39,36 @@ In general, the estimate file produced from imputation is compared with true fil
 ![](./static/evaluate_methods.png)
 
 There are two directions for this approach: samples-wise where each genotype pair of each sample is evaluated, and bin-wise which bins variants by its MAF value inferred from the site file and evaluate the pair of genotypes in each bin. 
+
+```{math}
+:label: pearson-coeffi
+\begin{cases}
+\begin{aligned}
+
+\sigma_{x,y} &= \frac{1}{n-1}\sum_{i=1}^n{(x_i - \bar{x})(y_i - \bar{y})} \\
+\sigma_x &= \frac{1}{n}\sum^{n}_{i=1}(x_i - \bar{x})^2 \\
+r &= \frac{\sigma_{x,y}}{\sigma_x \sigma_y}
+
+\end{aligned}
+\end{cases}
+```
+
+:::{tip} Welford algorithm
+
+```{math}
+:label: welford-algo
+\begin{cases}
+\begin{aligned}
+
+\bar{x}_{i+1} &= \bar{x}_{i} + \frac{1}{n}(x_{i+1} - \bar{x}_{i}) \\
+\sigma_{(x,y)}^{(i+1)} &= \sigma_{(x,y)}^{(i)} + \frac{1}{n-1}(x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
+\sigma_x^{(i+1)} &= \sigma_x^{(i)} + \frac{1}{n}(x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
+
+\end{aligned}
+\end{cases}
+```
+
+:::
 
 ## Headers of concordance output files
 
