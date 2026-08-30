@@ -38,7 +38,7 @@ In general, the estimate file produced from imputation is compared with true fil
 
 ![](./static/evaluate_methods.png)
 
-There are two directions for this approach: samples-wise where each genotype pair of each sample is evaluated, and bin-wise which bins variants by its MAF value inferred from the site file and evaluate the pair of genotypes in each bin. 
+There are two directions for this approach: samples-wise where each genotype pairs of each sample is evaluated, and bin-wise which bins variants by its MAF value inferred from the site file and evaluate the pairs of genotypes in each bin. 
 
 ```{math}
 :label: pearson-coeffi
