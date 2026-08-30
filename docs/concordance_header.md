@@ -61,8 +61,8 @@ r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 \begin{aligned}
 
 \bar{x}_{i+1} &= \bar{x}_{i} + \frac{1}{i+1}(x_{i+1} - \bar{x}_{i}) \\
-\text{cov}_{(i+1)}(x,y) &= \text{cov}_{(i)}(x,y) + (x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
-\sigma_{(i+1)}^2(x) &= \sigma_{(i)}^2(x) + (x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
+i\cdot\text{cov}_{(i+1)}(x,y) &= (i-1)\cdot\text{cov}_{(i)}(x,y) + (x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
+i\cdot\sigma_{(i+1)}^2(x) &= (i-1)\cdot\sigma_{(i)}^2(x) + (x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
 
 \end{aligned}
 \end{cases}
