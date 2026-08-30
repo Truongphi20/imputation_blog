@@ -55,7 +55,7 @@ r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 
 To particularly evaluate the identity level of two corresponding lists on the estimate and the true files ($x$ and $y$ correspondingly), [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) matrix is employed. 
 
-The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$. The larger $r^2$, the more likely identical two lists of genotypes are.   
+The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$, which show the difference from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists of genotypes are.  
 
 :::{tip} Welford algorithm
 
@@ -64,9 +64,9 @@ The key indicator that introduces correlation level is coefficient $r^2 \in [0,1
 \begin{cases}
 \begin{aligned}
 
-\bar{x}_{i+1} &= \bar{x}_{i} + \frac{1}{i+1}(x_{i+1} - \bar{x}_{i}) \\
-i\cdot\text{cov}_{(i+1)}(x,y) &= (i-1)\cdot\text{cov}_{(i)}(x,y) + (x_{i+1} - \bar{x}_{i})(y_{i+1} - \bar{y}_{i+1}) \\
-i\cdot\sigma_{(i+1)}^2(x) &= (i-1)\cdot\sigma_{(i)}^2(x) + (x_{i+1} - \bar{x}_{i})(x_{i+1} - \bar{x}_{i+1})
+\bar{x}_{k+1} &= \bar{x}_{k} + \frac{1}{k+1}(x_{k+1} - \bar{x}_{k}) \\
+k\cdot\text{cov}_{(k+1)}(x,y) &= (k-1)\cdot\text{cov}_{(k)}(x,y) + (x_{k+1} - \bar{x}_{k})(y_{k+1} - \bar{y}_{k+1}) \\
+k\cdot\sigma_{(k+1)}^2(x) &= (k-1)\cdot\sigma_{(k)}^2(x) + (x_{k+1} - \bar{x}_{k})(x_{k+1} - \bar{x}_{k+1})
 
 \end{aligned}
 \end{cases}
