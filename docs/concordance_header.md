@@ -34,7 +34,7 @@ Command explanation:
 
 ## Method
 
-In general, the estimate file produced from imputation is compared with true file, whose known correct genotypes. The checked variants are the overlap of the estimate, true, and the site file (which mainly defines evaluated variants).
+In general, the estimate file produced from imputation is compared with true file, whose known correct genotypes. The checked variants are the overlap of the estimate, true, and the site file (which mainly defines evaluated variant positions).
 
 ![](./static/evaluate_methods.png)
 
