@@ -358,11 +358,12 @@ The `*.rsquare.grp.txt.gz` file obtains Pearson correlation information from f-b
     <tr>
       <td>3</td>
       <td>MAF mean of the f-bin</td>
-      <td rowspan="3" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td>Streaming MAF mean using Welford's algorithm<td>
     </tr>
     <tr>
       <td>4</td>
       <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
     </tr>
     <tr>
       <td>5</td>
