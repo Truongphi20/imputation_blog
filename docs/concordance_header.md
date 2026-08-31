@@ -7,11 +7,11 @@ numbering:
 
 ## Introduction
 
-Genotype concordance is a crucial step to evaluate effectiveness of an imputation method. This step focuses on comparing the original genotypes with its estimation, which undergoes the downsample (hides some genotypes) and the imputation process.
+Genotype concordance is a crucial step for evaluating the effectiveness of an imputation method. This step compares original genotypes with their estimates after the data undergoes downsampling (masking true genotypes) and imputation processes
 
-There are plenty of concordance methods, in which Pearson correlation is a straightforward and descriptive approach. Additionally, Minor Allele Frequency (MAF), which represents rarity level of variant, is empirically proven delivering large negative effect to imputation accuracy at rare variants [@rubinacciEfficientPhasingImputation2021;@chanEvaluatingImputationAlgorithms2016].
+Among the various concordance metrics available, Pearson correlation ($r^2$) is a straightforward and descriptive choice. Additionally, Minor Allele Frequency (MAF), which reflects variant rarity, has been empirically shown to strongly impact imputation accuracy, particularly for rare variants [@rubinacciEfficientPhasingImputation2021;@chanEvaluatingImputationAlgorithms2016].
 
-On top of that, `GLIMPSE2` offers the built-in module `concordance`, which performs Pearson correlation matrix and especially dissecting MAF for evaluation.  
+To address this, `GLIMPSE2` includes a built-in `concordance` module that computes Pearson correlation matrices and dissects performance across MAF bins.
 
 :::{tip} Tutorial command
 
@@ -29,12 +29,12 @@ On top of that, `GLIMPSE2` offers the built-in module `concordance`, which perfo
 Command explanation:
 
 - `--input`: The table of input files including 4 columns of region, site, true, and estimate files   
-- `--min-val-dp`: The minimum of the Depth probability (DP) field in true data
-- `--output`: Output folder path 
+- `--min-val-dp`: Minimum read depth (DP field) required for a site in the validation (true) data.
+- `--output`: Prefix or destination directory path for output files. 
 - `--min-val-gl`: The minimum of the Genotype likelihood (GL) inferred from the Phred likelihood (PL) field in true data
-- `--bins`: Allele frequency bins used for rsquared computations.
-- `--af-tag`: Allele frequency INFO tag in the site file to use for binning
-- `--thread`: Number of threads for multi-threading
+- `--bins`: Allele frequency bin thresholds used for grouping variants in $r^2$ calculations.
+- `--af-tag`: INFO tag name in the site file containing the allele frequencies used for MAF binning
+- `--thread`: Number of CPU threads for multi-threading
 
 :::
 
