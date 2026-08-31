@@ -63,7 +63,7 @@ In practice, $r^2$ computation is performed by Welford algorithm to discard comp
 
 There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before deliver targeted compositions. It causes overflowing when tackling a large dataset. 
 
-To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element added to the list.
+To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element (starts from 1) added to the list.
 
 ```{math}
 :label: welford-algo
