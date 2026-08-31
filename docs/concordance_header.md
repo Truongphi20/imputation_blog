@@ -67,7 +67,7 @@ In practice, $r^2$ computation is performed by Welford algorithm to discard comp
 
 :::{tip} Welford algorithm
 
-There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before deliver targeted compositions. It causes overflowing when tackling a large dataset. 
+There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before delivering targeted compositions. It causes overflowing when tackling a large dataset. 
 
 To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element (starts from 1) added to the list.
 
@@ -84,7 +84,11 @@ k\cdot\sigma_{(k+1)}^2(x) &= (k-1)\cdot\sigma_{(k)}^2(x) + (x_{k+1} - \bar{x}_{k
 \end{cases}
 ```
 
-Equation [](#welford-algo) of the algorithm derrived from arithmetic transformations of Equation [](#pearson-coeffi) features updates of r-square componients when a new pair of evaluation being added.  
+Equation [](#welford-algo) of the algorithm derrived from arithmetic transformations of Equation [](#pearson-coeffi) features updates of r-square componients when a new pair of evaluation being added. Denotes:
+
+- $\bar{x}_{k}$ and $\bar{y}_{k}$ is the mean of estimate and true list after adding the $k$-th pair.
+- $\text{cov}_{(k)}(x,y)$ is the covariate after adding the $k$-th pair.
+- $\sigma_{(k)}^2(x)$ is the variance of estimate list after adding the $k$-th pair. Note that the formula is the same with $\sigma_{(k)}^2(y)$.
 
 :::
 
@@ -181,11 +185,11 @@ In the `*.error.spl.txt.gz` file, the sample-wise concordance is performed with 
       <td>The mismatch ratio of 0/1</td>
     </tr>
     <tr>
-      <td><code>AA_hom_mimatches</code></td>
+      <td><code>AA_hom_mismatches</code></td>
       <td>The mismatch ratio of 1/1</td>
     </tr>
     <tr>
-      <td><code>non_reference_discordanc_rate_percent</code></td>
+      <td><code>non_reference_discordance_rate_percent</code></td>
       <td>The ratio of mismatches over matches of the non-reference genotypes (0/1 and 1/1)</td>
       <td>Bases on match and mismatch counts of genotypes, sum up non-reference genotypes and get the ratio</td>
     </tr>
