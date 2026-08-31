@@ -9,7 +9,7 @@ numbering:
 
 Genotype concordance is a crucial step to evaluate effectiveness of an imputation method. This step focuses on comparing the original genotypes with its estimation, which undergoes the downsample (hides some genotypes) and the imputation process.
 
-There are plenty of concordance methods, in which Pearson correlation is a straigntforward and descriptive approach. Additionally, Minor Allele Frequency (MAF), which represents rarity level of variant, is empirically proven delivering large negative effect to imputation accuracy at rare variants [@rubinacciEfficientPhasingImputation2021;@chanEvaluatingImputationAlgorithms2016].
+There are plenty of concordance methods, in which Pearson correlation is a straightforward and descriptive approach. Additionally, Minor Allele Frequency (MAF), which represents rarity level of variant, is empirically proven delivering large negative effect to imputation accuracy at rare variants [@rubinacciEfficientPhasingImputation2021;@chanEvaluatingImputationAlgorithms2016].
 
 On top of that, `GLIMPSE2` offers the built-in module `concordance`, which performs Pearson correlation matrix and especially dissecting MAF for evaluation.  
 
@@ -69,7 +69,7 @@ In practice, $r^2$ computation is performed by Welford algorithm to discard comp
 
 There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before delivering targeted compositions. It causes overflowing when tackling a large dataset. 
 
-To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element (starts from 1) added to the list.
+To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element ($k\ge1$) added to the list.
 
 ```{math}
 :label: welford-algo
@@ -86,9 +86,9 @@ k\cdot\sigma_{(k+1)}^2(x) &= (k-1)\cdot\sigma_{(k)}^2(x) + (x_{k+1} - \bar{x}_{k
 
 Equation [](#welford-algo) of the algorithm derrived from arithmetic transformations of Equation [](#pearson-coeffi) features updates of r-square componients when a new pair of evaluation being added. Denotes:
 
-- $\bar{x}_{k}$ and $\bar{y}_{k}$ is the mean of estimate and true list after adding the $k$-th pair.
+- $\bar{x}_{k}$ is the mean of estimate after adding the $k$-th pair. The formula is the same with true list mean $\bar{y}_{k}$.
 - $\text{cov}_{(k)}(x,y)$ is the covariate after adding the $k$-th pair.
-- $\sigma_{(k)}^2(x)$ is the variance of estimate list after adding the $k$-th pair. Note that the formula is the same with $\sigma_{(k)}^2(y)$.
+- $\sigma_{(k)}^2(x)$ is the variance of estimate list after adding the $k$-th pair. The formula is the same with variance of true list $\sigma_{(k)}^2(y)$.
 
 :::
 
