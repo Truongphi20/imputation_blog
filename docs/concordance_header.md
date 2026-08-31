@@ -40,11 +40,11 @@ Command explanation:
 
 ## Method
 
-In general, the estimate file produced from imputation is compared with true file, whose known correct genotypes. The checked variants are the overlap of the estimate, true, and the site file (which mainly defines evaluated variant positions).
+In general, the estimated file is compared against a true file containing known ground-truth genotypes. Evaluated variants are restricted to the intersection of the estimate, true, and site files (delibarately defining the target positions).
 
 ![](./static/evaluate_methods.png)
 
-There are two directions for this approach: samples-wise where each genotype pairs of each sample is evaluated, and bin-wise which bins variants by its MAF value inferred from the site file and evaluate the pairs of genotypes in each bin. 
+Concordance can be evaluated along two axes: sample-wise, where genotype pairs are evaluated per sample across all variants, and bin-wise, where variants are grouped into MAF bins inferred from the site file and evaluated across all samples.
 
 ```{math}
 :label: pearson-coeffi
@@ -59,11 +59,11 @@ r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 \end{cases}
 ```
 
-To particularly evaluate the identity level of two corresponding lists on the estimate and the true files ($x$ and $y$ correspondingly, same length $n$), [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) matrix is employed. 
+To measure similarity between the estimated values ($x$) and ground-truth values ($y$), both of length $n$, the [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) is employed.
 
-The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$ dedicating deviates from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists would be.
+The primary performance metric is the squared correlation coefficient, $r^2 \in [0,1]$ (Equation [](#pearson-coeffi)). Formally, $r$ is the ratio of sample covariance $\text{cov}(x,y)$ to the product of individual sample standard deviations $\sigma(x)$ and $\sigma(y)$, measuring deviations from their respective means $\bar{x}$ and $\bar{y}$. An $r^2$ value closer to 1 indicates stronger agreement between the imputed and true genotypes.
 
-In practice, $r^2$ computation is performed by Welford algorithm to discard computational limitation.
+In practice, $r^2$ is calculated online via Welford's algorithm to circumvent memory and numerical overflow constraints.
 
 :::{tip} Welford algorithm
 
