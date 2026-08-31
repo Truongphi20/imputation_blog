@@ -55,9 +55,15 @@ r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 
 To particularly evaluate the identity level of two corresponding lists on the estimate and the true files ($x$ and $y$ correspondingly, same length $n$), [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) matrix is employed. 
 
-The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$ dedicating deviates from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists would be.  
+The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$ dedicating deviates from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists would be.
+
+In practice, $r^2$ computation is performed by Welford algorithm to discard computational limitation.
 
 :::{tip} Welford algorithm
+
+There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before deliver targeted compositions. It causes overflowing when tackling a large dataset. 
+
+To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element added to the list.
 
 ```{math}
 :label: welford-algo
@@ -72,9 +78,14 @@ k\cdot\sigma_{(k+1)}^2(x) &= (k-1)\cdot\sigma_{(k)}^2(x) + (x_{k+1} - \bar{x}_{k
 \end{cases}
 ```
 
+Equation [](#welford-algo) of the algorithm derrived from arithmetic transformations of Equation [](#pearson-coeffi) features updates of r-square componients when a new pair of evaluation being added.  
+
 :::
 
-## Headers of concordance output files
+The intepretations and calculation methods of evaluation properties tucked into variety of outputs are detailed in [](#concordance-output-file). 
+
+(concordance-output-file)=
+## Concordance output files
 
 To control and evaluate the concordance process, a several of output files is served by `GLIMPSE2_concordance`:
   - `*.error.spl.txt.gz`: Controlling the comparation by samples
