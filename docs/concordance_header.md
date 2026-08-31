@@ -67,9 +67,9 @@ In practice, $r^2$ is calculated online via Welford's algorithm to circumvent me
 
 :::{tip} Welford algorithm
 
-There is a techninical limitation while computing the compositions of the $r$ formula shown in Equation [](#pearson-coeffi). Looping through the lists to compute mean beforehand (demainds the storage of whole list for execution) is required, before delivering targeted compositions. It causes overflowing when tackling a large dataset. 
+Standard calculation of the components in Equation [](#pearson-coeffi) presents a technical bottleneck. Computing sample means requires a first pass over the entire dataset, demanding full memory storage for both vectors and risking memory or numerical overflow on large genomic datasets.
 
-To address this issue, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) introduces another approach by updating the current values of compositions when a new $k$-th element ($k\ge1$) added to the list.
+To overcome this, [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance) incrementally updates running statistical parameters in a single pass as each new pair ($x_{k+1}, y_{k+1}$) is processed.
 
 ```{math}
 :label: welford-algo
@@ -84,15 +84,15 @@ k\cdot\sigma_{(k+1)}^2(x) &= (k-1)\cdot\sigma_{(k)}^2(x) + (x_{k+1} - \bar{x}_{k
 \end{cases}
 ```
 
-Equation [](#welford-algo) of the algorithm derrived from arithmetic transformations of Equation [](#pearson-coeffi) features updates of r-square componients when a new pair of evaluation being added. Denotes:
+The recurrence relations in Equation [](#welford-algo) derived from Equation [](#pearson-coeffi) update the variance and covariance terms continuously:
 
-- $\bar{x}_{k}$ is the mean of estimate after adding the $k$-th pair. The formula is the same with true list mean $\bar{y}_{k}$.
-- $\text{cov}_{(k)}(x,y)$ is the covariate after adding the $k$-th pair.
-- $\sigma_{(k)}^2(x)$ is the variance of estimate list after adding the $k$-th pair. The formula is the same with variance of true list $\sigma_{(k)}^2(y)$.
+- $\bar{x}_{k}$ and $\bar{y}_{k}$: Streaming means of the estimated and true values after processing $k$ pairs.
+- $\text{cov}_{(k)}(x,y)$: Streaming covariance between $x$ and $y$ after processing $k$ pairs.
+- $\sigma_{(k)}^2(x)$ and $\sigma_{(k)}^2(y)$: Streaming sample variances of $x$ and $y$ after processing $k$ pairs.
 
 :::
 
-The intepretations and calculation methods of evaluation properties tucked into variety of outputs are detailed in [](#concordance-output-file). 
+Detailed descriptions and calculation methods for the metrics across all output files are provided in [](#concordance-output-file).
 
 (concordance-output-file)=
 ## Concordance output files
