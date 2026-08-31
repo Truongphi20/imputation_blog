@@ -53,9 +53,9 @@ r &= \frac{\text{cov}(x,y)}{\sigma(x) \cdot \sigma(y)}
 \end{cases}
 ```
 
-To particularly evaluate the identity level of two corresponding lists on the estimate and the true files ($x$ and $y$ correspondingly), [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) matrix is employed. 
+To particularly evaluate the identity level of two corresponding lists on the estimate and the true files ($x$ and $y$ correspondingly, same length $n$), [Pearson correlation](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) matrix is employed. 
 
-The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$, which show the difference from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists would be.  
+The key indicator that introduces correlation level is coefficient $r^2 \in [0,1]$, the formula shown by Equation [](#pearson-coeffi). It is the ratio of the covariate $\text{cov}(x,y)$ representing intersecting covariance to partitial variance obtained by standard deviation $\sigma(x)$ and $\sigma(y)$ dedicating deviates from mean $\bar{x}$ and $\bar{y}$. The larger $r^2$, the more likely identical two lists would be.  
 
 :::{tip} Welford algorithm
 
