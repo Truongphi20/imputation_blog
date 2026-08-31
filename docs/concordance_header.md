@@ -7,6 +7,12 @@ numbering:
 
 ## Introduction
 
+Genotype concordance is a crucial step to evaluate effectiveness of an imputation method. This step focuses on comparing the original genotypes with its estimation, which undergoes the downsample (hides some genotypes) and the imputation process.
+
+There are plenty of concordance methods, in which Pearson correlation is a straigntforward and descriptive approach. Additionally, Minor Allele Frequency (MAF), which represents rarity level of variant, is empirically proven delivering large negative effect to imputation accuracy at rare variants [@rubinacciEfficientPhasingImputation2021;@chanEvaluatingImputationAlgorithms2016].
+
+On top of that, `GLIMPSE2` offers the built-in module `concordance`, which performs Pearson correlation matrix and especially dissecting MAF for evaluation.  
+
 :::{tip} Tutorial command
 
 ```bash
