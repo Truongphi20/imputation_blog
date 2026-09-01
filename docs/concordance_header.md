@@ -396,9 +396,9 @@ In the `*.error.cal.txt.gz` file, calibration concordance is evaluated across th
 
 ::::{tab-item} bin-wise rsquare
 
-The `*.rsquare.grp.txt.gz` file obtains Pearson correlation information from f-bin-wise concordance in term of both SNP + indel variants. The table [](#tbl:rsquare.grp) introduces the meaning of the columns in order.
+The `*.rsquare.grp.txt.gz` file contains Pearson correlation metrics derived from frequency-bin (f-bin) concordance across all variant types (SNPs and indels combined). [](#tbl:rsquare.grp) details the column definitions in order.
 
-:::{table} Meaning of columns in of the "*.rsquare.grp.txt.gz" output
+:::{table} Column definitions for "*.rsquare.grp.txt.gz" output
 :label: tbl:rsquare.grp
 <table>
   <thead>
@@ -411,27 +411,27 @@ The `*.rsquare.grp.txt.gz` file obtains Pearson correlation information from f-b
   <tbody>
     <tr>
       <td>1</td>
-      <td>0-based index of f-bin</td>
+      <td>0-based index of the frequency bin (f-bin)</td>
       <td>-</td>
     </tr>
     <tr>
       <td>2</td>
-      <td>The number of total comparative pairs <br>(SNP + indels)</td>
-      <td>From the selected AF field in the site file, computing Minor Allele Frequency (MAF) to sort records into f-bins (format (a,b]), counting the total records in each f-bin</td>
+      <td>Total number of evaluated genotype pairs (SNPs + indels)</td>
+      <td>Records are binned by MAF (a,b] inferred from the site file AF field, and total evaluated genotypes per bin are counted</td>
     </tr>
     <tr>
       <td>3</td>
-      <td>MAF mean of the f-bin</td>
-      <td>Streaming MAF mean using Welford's algorithm<td>
+      <td>Mean MAF of variants within the f-bin</td>
+      <td>Streaming mean computed via Welford's algorithm as records are assigned to bins</td>
     </tr>
     <tr>
       <td>4</td>
-      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
-      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td>Squared Pearson correlation (r-square) between estimated discrete best-guess genotypes and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Calculated online via Welford's algorithm using running means, sums of squares, and covariances of best-guess genotypes or dosages vs. true genotypes</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>r-square between estimate alternative allele dosages and true genotypes</td>
+      <td>Squared Pearson correlation (r-square) between estimated continuous alternate allele dosages (DS) and true genotypes</td>
     </tr>
   </tbody>
 </table>
