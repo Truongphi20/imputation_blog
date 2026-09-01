@@ -478,8 +478,8 @@ The `*.rsquare.spl.txt.gz` file contains Pearson correlation metrics derived fro
 
 ## Summary
 
-To summarize, `GLIMPSE2 concordance` evaluates imputation performance by comparing estimate and true genotypes side by side in the direction of samples and frequency bins. 
+To summarize, `GLIMPSE2 concordance` evaluates imputation performance by comparing estimated and true genotypes side by side across both samples and allele frequency bins.
 
-By applying Welford algorithm, concordance process becomes robust and handy to tackle large dataset while being enable multi-threading. Noticeably, this approach also may accumulates round-off errors throughout iterations.  
+By leveraging Welford's algorithm, the concordance tool efficiently scales to massive genomic datasets without heavy memory overhead, while also taking full advantage of multi-threading. Crucially, users should note that streaming online algorithms can accumulate minor round-off errors over millions of iterations.
 
-In term of evaluation matrix, Pearson correlation coefficient ($r^2$) is ultilized as a key dedicator to detect the simmilarity of genotypes and alternative dosage of estimation against true genotypes.
+As a core evaluation metric, the squared Pearson correlation coefficient ($r^2$) serves as the primary indicator of similarity between true genotypes and estimated best-guess genotypes or alternate allele dosages.
