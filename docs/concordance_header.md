@@ -441,9 +441,9 @@ The `*.rsquare.grp.txt.gz` file contains Pearson correlation metrics derived fro
 
 ::::{tab-item} sample-wise rsquare
 
-The `*.rsquare.spl.txt.gz` file obtains Pearson correlation information from sample-wise concordance in term of both SNP + indel variants. The table [](#tbl:rsquare.spl) introduces the meaning of the columns in order.
+The `*.rsquare.spl.txt.gz` file contains Pearson correlation metrics derived from sample-wise concordance across all variant types (SNPs and indels combined). [](#tbl:rsquare.spl) details the column definitions in order.
 
-:::{table} Meaning of columns in of the "*.rsquare.spl.txt.gz" output
+:::{table} Column definitions for "*.rsquare.spl.txt.gz" output
 :label: tbl:rsquare.spl
 <table>
   <thead>
@@ -456,17 +456,17 @@ The `*.rsquare.spl.txt.gz` file obtains Pearson correlation information from sam
   <tbody>
     <tr>
       <td>1</td>
-      <td>SampleID by VCF columns</td>
+      <td>Sample ID from VCF columns</td>
       <td>-</td>
     </tr>
     <tr>
       <td>2</td>
-      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
-      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td>Squared Pearson correlation (r-square) between estimated discrete best-guess genotypes and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Calculated online via Welford's algorithm using running means, sums of squares, and covariances of best-guess genotypes or dosages vs. true genotypes</td>
     </tr>
     <tr>
       <td>3</td>
-      <td>r-square between estimate alternative allele dosages and true genotypes</td>
+      <td>Squared Pearson correlation (r-square) between estimated continuous alternate allele dosages (DS) and true genotypes</td>
     </tr>
   </tbody>
 </table>
