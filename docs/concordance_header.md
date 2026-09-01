@@ -107,7 +107,7 @@ To evaluate and analyze concordance performance, `GLIMPSE2_concordance` generate
 :::::{tab-set}
 ::::{tab-item} samples
 
-In the `*.error.spl.txt.gz` file, the sample-wise concordance is performed with three categories of variants: SNPs, indels, and both SNPs + indels. The properties of the comparision (see [](#tbl:error-spl)) is written out sequentially for each category.
+In the `*.error.spl.txt.gz` file, sample-wise concordance is evaluated across three variant categories: SNPs, indels, and combined SNPs + indels. The comparison metrics (see [](#tbl:error-spl)) are written sequentially for each category.
 
 :::{table} Header of "*.error.spl.txt.gz" output
 :label: tbl:error-spl
