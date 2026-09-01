@@ -97,12 +97,12 @@ Detailed descriptions and calculation methods for the metrics across all output 
 (concordance-output-file)=
 ## Concordance output files
 
-To control and evaluate the concordance process, a several of output files is served by `GLIMPSE2_concordance`:
-  - `*.error.spl.txt.gz`: Controlling the comparation by samples
-  - `*.error.grp.txt.gz`: Controlling the comparation by frequency-bins
-  - `*.error.cal.txt.gz`: A calibration test by default 
-  - `*.rsquare.grp.txt.gz`: Collecting Pearson correlation $r^2$ from sample-wise concordance of all variants (SNPs + indels) 
-  - `*.rsquare.spl.txt.gz`: Collecting Pearson correlation $r^2$ from bin-wise concordance of all variants (SNPs + indels)
+To evaluate and analyze concordance performance, `GLIMPSE2_concordance` generates several output files:
+  - `*.error.spl.txt.gz`: The matrix of comparation per sample
+  - `*.error.grp.txt.gz`: The matrix of comparation per frequency-bin
+  - `*.error.cal.txt.gz`: Imputation probability calibration metrics across fixed confidence bins.
+  - `*.rsquare.grp.txt.gz`: Pearson correlation coefficient ($r^2$) values across MAF bins for all variants (SNPs + indels).
+  - `*.rsquare.spl.txt.gz`: Pearson correlation coefficient ($r^2$) values per sample across all variants (SNPs + indels).
 
 :::::{tab-set}
 ::::{tab-item} samples
