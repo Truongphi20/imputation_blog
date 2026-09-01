@@ -40,7 +40,7 @@ Command explanation:
 
 ## Method
 
-In general, the estimated file is compared against a true file containing known ground-truth genotypes. Evaluated variants are restricted to the intersection of the estimate, true, and site files (delibarately defining the target positions).
+In general, the estimated file is compared against a true file containing known ground-truth genotypes. Evaluated variants are restricted to the intersection of the estimate, true, and site files (deliberately defining the target positions).
 
 ![](./static/evaluate_methods.png)
 
@@ -98,8 +98,8 @@ Detailed descriptions and calculation methods for the metrics across all output 
 ## Concordance output files
 
 To evaluate and analyze concordance performance, `GLIMPSE2_concordance` generates several output files:
-  - `*.error.spl.txt.gz`: The matrix of comparation per sample
-  - `*.error.grp.txt.gz`: The matrix of comparation per frequency-bin
+  - `*.error.spl.txt.gz`: The matrix of comparison per sample
+  - `*.error.grp.txt.gz`: The matrix of comparison per frequency-bin
   - `*.error.cal.txt.gz`: Imputation probability calibration metrics across fixed confidence bins.
   - `*.rsquare.grp.txt.gz`: Pearson correlation coefficient ($r^2$) values across MAF bins for all variants (SNPs + indels).
   - `*.rsquare.spl.txt.gz`: Pearson correlation coefficient ($r^2$) values per sample across all variants (SNPs + indels).
