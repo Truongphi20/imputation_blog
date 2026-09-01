@@ -123,84 +123,84 @@ In the `*.error.spl.txt.gz` file, sample-wise concordance is evaluated across th
   <tbody>
     <tr>
       <td><code>id</code></td>
-      <td>0-based index of samples</td>
+      <td>0-based sample index</td>
       <td>-</td>
     </tr>
     <tr>
       <td><code>sample_name</code></td>
-      <td>SampleID by VCF columns</td>
+      <td>Sample ID from VCF header</td>
       <td>-</td>
     </tr>
     <tr>
       <td><code>#val_gt_RR</code></td>
-      <td>The total number of likelihood reference homologous genotype (0/0)</td>
-      <td rowspan="3" style="vertical-align: middle;">Count the most likelihood genotype based on rescaled PL (Pred-score) triplet on the true file</td>
+      <td>Total count of validation homozygous reference genotypes (0/0)</td>
+      <td rowspan="3" style="vertical-align: middle;">Identified as the most likely genotype based on rescaled PL (Phred-scaled likelihood) triplets in the validation file</td>
     </tr>
     <tr>
       <td><code>#val_gt_RA</code></td>
-      <td>The total number of likelihood heterogeneous genotype (0/1)</td>
+      <td>Total count of validation heterozygous genotypes (0/1)</td>
     </tr>
     <tr>
       <td><code>#val_gt_AA</code></td>
-      <td>The total number of likelihood alternative homologous genotype (1/1)</td>
+      <td>Total count of validation homozygous alternate genotypes (1/1)</td>
     </tr>
     <tr>
       <td><code>#filtered_gp</code></td>
-      <td>The total number of records whose all genotype probability (GP) triplet are below than the threshold (fixed by 0)</td>
-      <td>Counted based on the GP field on the estimate file</td>
+      <td>Number of records where all Genotype Probability (GP) triplet values fall below the threshold (default: 0)</td>
+      <td>Evaluated based on the GP field in the estimated file</td>
     </tr>
     <tr>
       <td><code>RR_hom_matches</code></td>
-      <td>The total matches of 0/0</td>
-      <td rowspan="3" style="vertical-align: middle;"> According to GP of estimate file, and GL (rescaled from PL) of true file, compute substraction of the total genotype overlaps and the total mismatches</td>
+      <td>Total matches for 0/0 genotypes</td>
+      <td rowspan="3" style="vertical-align: middle;">Subtract genotype mismatches from total evaluated overlapping sites using estimated GP and validation GL (rescaled from PL)</td>
     </tr>
     <tr>
       <td><code>RA_het_matches</code></td>
-      <td>The total matches of 0/1</td>
+      <td>Total matches for 0/1 genotypes</td>
     </tr>
     <tr>
       <td><code>AA_hom_matches</code></td>
-      <td>The total matches of 1/1</td>
+      <td>Total matches for 1/1 genotypes</td>
     </tr>
     <tr>
       <td><code>RR_hom_mismatches</code></td>
-      <td>The total mismatches of 0/0</td>
-      <td rowspan="3" style="vertical-align: middle;">According to GP of estimate file, and GL of true file, count total mismatch genotypes</td>
+      <td>Total mismatches for 0/0 genotypes</td>
+      <td rowspan="3" style="vertical-align: middle;">Count total mismatched genotypes between estimated GP and validation GL</td>
     </tr>
     <tr>
       <td><code>RA_het_mismatches</code></td>
-      <td>The total mismatches of 0/1</td>
+      <td>Total mismatches for 0/1 genotypes</td>
     </tr>
     <tr>
       <td><code>AA_hom_mismatches</code></td>
-      <td>The total mismatches of 1/1</td>
+      <td>Total mismatches for 1/1 genotypes</td>
     </tr>
     <tr>
       <td><code>RR_hom_mismatches_rate_percent</code></td>
-      <td>The mismatch ratio of 0/0</td>
-      <td rowspan="3" style="vertical-align: middle;"> Compute the ratio of mismatch over the total genotype overlaps</td>
+      <td>Mismatch rate percentage for 0/0 genotypes (%)</td>
+      <td rowspan="3" style="vertical-align: middle;">Calculate the percentage ratio of mismatches over total overlapping evaluated genotypes</td>
     </tr>
     <tr>
       <td><code>RA_het_mismatches_rate_percent</code></td>
-      <td>The mismatch ratio of 0/1</td>
+      <td>Mismatch rate percentage for 0/1 genotypes (%)</td>
     </tr>
     <tr>
-      <td><code>AA_hom_mismatches</code></td>
-      <td>The mismatch ratio of 1/1</td>
+      <td><code>AA_hom_mismatches_rate_percent</code></td>
+      <td>Mismatch rate percentage for 1/1 genotypes (%)</td>
     </tr>
     <tr>
       <td><code>non_reference_discordance_rate_percent</code></td>
-      <td>The ratio of mismatches over matches of the non-reference genotypes (0/1 and 1/1)</td>
-      <td>Bases on match and mismatch counts of genotypes, sum up non-reference genotypes and get the ratio</td>
+      <td>Non-reference discordance rate (NRD, %) across non-ref genotypes (0/1 and 1/1)</td>
+      <td>Calculate the ratio of non-reference mismatches to total non-reference evaluations: <code>(RA_mismatches + AA_mismatches) / (RA_evals + AA_evals) * 100</code></td>
     </tr>
     <tr>
       <td><code>best_gt_rsquared</code></td>
-      <td>Squared Pearson correlation coefficient (r-square) between estimate and true genotypes</td>
-      <td rowspan="2" style="vertical-align: middle;">Streaming mean, sum of square (SS), and coefficient of estimate genotypes / alter allele dosages and true genotypes using Welford's algorithm and computing r-square</td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimated discrete best-guess genotypes and true genotypes</td>
+      <td rowspan="2" style="vertical-align: middle;">Computed online via Welford's algorithm using running means, sums of squares, and covariances of best-guess genotypes or dosages vs. true genotypes</td>
     </tr>
     <tr>
       <td><code>imputed_ds_rsquared</code></td>
-      <td>r-square between estimate alternative allele dosages and true genotypes</td>
+      <td>Squared Pearson correlation coefficient (r-square) between estimated continuous alternate allele dosages (DS) and true genotypes</td>
     </tr>
   </tbody>
 </table>
