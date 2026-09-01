@@ -342,7 +342,7 @@ In the `*.error.cal.txt.gz` file, calibration concordance is evaluated across th
     <tr>
       <td><code>avg_bin</code></td>
       <td>Midpoint of the calibration bin</td>
-      <td><code>avg_bin = start_bin + end_bin/2</code></td>
+      <td><code>avg_bin = (start_bin + end_bin)/2</code></td>
     </tr>
     <tr>
       <td><code>RR_hom_matches</code></td>
