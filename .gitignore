@@ -3,3 +3,4 @@ test_data
 .nextflow.log*
 work
 .nextflow
+_build
