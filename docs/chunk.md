@@ -27,6 +27,21 @@ Command explanation:
 
 :::
 
+
+:::{tip} Output format
+
+The headerless output file `chunks.chr22.txt` containing chunk profiles includes 7 columns separated by tab:
+
+- The chunk index
+- The region
+- `<region>:<buffered chunk start>:<buffered chunk end>`
+- `<region>:<pre-buffered chunk start>:<pre-buffered chunk end>`
+- The $\Delta$cM of the chunk
+- The $\Delta$position of the chunk
+- The $\Delta$count of variants in the chunk
+
+:::
+
 ## Methods
 
 ### Recursive chunking
