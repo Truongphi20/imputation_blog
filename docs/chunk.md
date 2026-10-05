@@ -82,6 +82,13 @@ Subsequently, the new window is buffered in both ends. Simmilarly, buffer segmen
 | The minimum buffer size (#variants in left/right buffer) | `--buffer-count`  |  2,000 |
 :::
 
+#### Checking the trailing window 
+
+When the sequential algorithm runs until the last window, if it (before buffering) violates the conditions mentioned as [](#initialising-chunk), the window size is added 100 and the algorithm is restarted.
+
+The recursive algorithm is employed autonomously once the sequentialy algorithm fails to complete after 1,000 attempts.
+
+(recursively-chunking)=
 ### Recursively chunking
 
 ![](./static/recursive_algo.png)
