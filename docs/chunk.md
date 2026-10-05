@@ -52,7 +52,7 @@ First and foremost, common variants in the site file are identified. They are de
 
 Variants in the site file are chunked sequentially, ensuring each buffered window/chunk contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
 
-#### Initial chunk
+#### Initialising chunk
 
 For each window, the original size is determined by the predefined number of common variant counted from the current one. Noticeably, the tail of the window is repeatedly expanded by each general variant to satisfy the lower-cap checks.
 
