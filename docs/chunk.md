@@ -52,29 +52,41 @@ First and foremost, common variants in the site file are identified. They are de
 
 Variants in the site file are chunked sequentially (the initialised window begins at the end of the previous buffered window), ensuring each buffered window (chunk) contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
 
+(initialising-chunk)=
 #### Initialising chunk
 
-For each window, the original size is determined by the predefined number of common variant counted from the current one. Noticeably, the tail of the window is repeatedly expanded by each general variant to satisfy the lower-cap checks.
+For each window, the original size is determined by the predefined number of common variant counted from the current one. Noticeably, the tail of the window is repeatedly expanded by each general variant to satisfy the lower-cap checks ([](#initialise-table)).
+
+:::{table} Initialise-chunking checks 
+:label: initialise-table
 
 |  Check                                                    |  Defined by   |  Default value |
 | :---------                                                | :----------   | :------------: |
 | The minimum $\Delta$cM (centimorgan) of the current window <br> (derived from the map file)      |`--window-cm` | 2.5            |
-| The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |  
-| The minimum #variants in the window | `--window-count` | 20,000       |  
+| The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |   
+
+:::
 
 #### Complementing buffer 
 
 Subsequently, the new window is buffered in both ends. Simmilarly, buffer segments are expanded by general variant step to satisfy the following minimum criteria.
+
+:::{table} Complementing-buffer checks 
+:label: complementing-table
 
 | Check              | Defined by       |  Default value  |
 | :--------------    | :--------------- |  :------------: |
 | The minimum $\Delta$cM of the initialised window conjugated with left/right buffer  | `--buffer-cm`    |   0.5     |
 | The minimum total length of the initialised window and the left/right buffer | `--buffer-mb`   |  0.4 (Mb) |
 | The minimum buffer size (#variants in left/right buffer) | `--buffer-count`  |  2,000 |
+:::
 
-
-### Recursive chunking
+### Recursively chunking
 
 ![](./static/recursive_algo.png)
+
+Firstly, the middle variant is the median of variants (ordered by variant position) in the current segment. Note that the middle variant will be updated by the next variant, if its position is the same as the current one. 
+
+Likewise the [](#initialising-chunk) step of the sequential algorithm, the half-breaking recursion processes until the descend segments satisfy that their $\Delta$cM, and total length all belows the threshold mentioned as [](#initialise-table). In addition, the number of common variants contained in a descendant must less than the variant-number threshold (defined by `--window-count`, defaults 20,000) as well. 
 
 ## Summary
