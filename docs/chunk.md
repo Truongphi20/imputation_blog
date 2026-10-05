@@ -58,10 +58,19 @@ For each window, the original size is determined by the predefined number of com
 
 |  Check                                                    |  Defined by   |  Default value |
 | :---------                                                | :----------   | :------------: |
-| The minimum $\Delta$cM (centimorgan) of the window <br> (derived from the map file)      |`--window-cm` | 2.5            |
+| The minimum $\Delta$cM (centimorgan) of the current window <br> (derived from the map file)      |`--window-cm` | 2.5            |
 | The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |  
 
 #### Complementing buffer 
+
+Subsequently, the new window is buffered in both ends. Simmilarly, buffer segments are expanded by general variant step to satisfy the following minimum criteria.
+
+| Check              | Defined by       |  Default value  |
+| :--------------    | :--------------- |  :------------: |
+| The minimum $\Delta$cM of the initialised window conjugated with left/right buffer  | `--buffer-cm`    |   0.5     |
+| The minimum total length of the initialised window and the left/right buffer | `--buffer-mb`   |  0.4 (Mb) |
+| The minimum buffer size (#variants in left/right buffer) | `--buffer-count`  |  2,000 |
+
 
 ### Recursive chunking
 
