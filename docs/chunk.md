@@ -58,7 +58,7 @@ For each window, the original size is determined by the predefined number of com
 
 |  Check                                                    |  Defined by   |  Default value |
 | :---------                                                | :----------   | :------------: |
-| The minimum $\Delta$ cM (centimorgan) of the window       |`--window-cm` | 2.5            |
+| The minimum $\Delta$cM (centimorgan) of the window <br> (derived from the map file)      |`--window-cm` | 2.5            |
 | The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |  
 
 #### Complementing buffer 
