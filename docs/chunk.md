@@ -36,8 +36,8 @@ The headerless output file `chunks.chr22.txt` containing chunk profiles includes
 - The region
 - `<region>:<buffered chunk start>:<buffered chunk end>`
 - `<region>:<pre-buffered chunk start>:<pre-buffered chunk end>`
-- The $\Delta$cM of the chunk
-- The $\Delta$position of the chunk
+- The $\Delta$cM (centimorgan) of the chunk (cM read from the map file)
+- The $\Delta$position of the chunk (position from the site file)
 - The $\Delta$count of variants in the chunk
 
 :::
