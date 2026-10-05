@@ -75,4 +75,6 @@ Subsequently, the new window is buffered in both ends. Simmilarly, buffer segmen
 
 ### Recursive chunking
 
+![](./static/recursive_algo.png)
+
 ## Summary
