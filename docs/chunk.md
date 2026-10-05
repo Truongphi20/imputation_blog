@@ -50,9 +50,18 @@ First and foremost, common variants in the site file are identified. They are de
 
 ![](./static/sequence_algo.png) 
 
-#### Initial splits
+Variants in the site file are chunked sequentially, ensuring each buffered window/chunk contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
 
-#### Complementing buffers 
+#### Initial chunk
+
+For each window, the original size is determined by the predefined number of common variant counted from the current one. Noticeably, the tail of the window is repeatedly expanded by each general variant to satisfy the lower-cap checks.
+
+|  Check                                                    |  Defined by   |  Default value |
+| :---------                                                | :----------   | :------------: |
+| The minimum $\Delta$ cM (centimorgan) of the window       |`--window-cm` | 2.5            |
+| The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |  
+
+#### Complementing buffer 
 
 ### Recursive chunking
 
