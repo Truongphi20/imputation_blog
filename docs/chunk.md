@@ -44,8 +44,16 @@ The headerless output file `chunks.chr22.txt` containing chunk profiles includes
 
 ## Methods
 
-### Recursive chunking
+First and foremost, common variants in the site file are identified. They are defined as the variant possesses Minor Allele Frequency (MAF) (estimated from the `vAN` - the total allele, and `vAC` - the total observed alternative allele in the site file) is larger than the threshold (set by the option `--sparse-maf`, defaults to 0.001) 
 
 ### Sequential chunking
+
+![](./static/sequence_algo.png) 
+
+#### Initial splits
+
+#### Complementing buffers 
+
+### Recursive chunking
 
 ## Summary

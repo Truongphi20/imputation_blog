@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="207.07028mm"
+   height="114.99137mm"
+   viewBox="0 0 207.07028 114.99137"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (1:1.4.4+202605061432+dcaf3e7d9e)"
+   sodipodi:docname="chunk_figure.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0217435"
+     inkscape:cx="262.78611"
+     inkscape:cy="353.807"
+     inkscape:window-width="1850"
+     inkscape:window-height="1016"
+     inkscape:window-x="70"
+     inkscape:window-y="27"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="layer1-2"
+       transform="translate(-20.822078,30.946933)">
+      <path
+         d="m 168.28689,25.621175 c -0.41196,-0.110578 -0.84515,-0.169499 -1.29295,-0.169499 H 30.761947 c -2.738919,0 -4.943885,2.204966 -4.943885,4.943885 0,2.738919 2.204966,4.944401 4.943885,4.944401 H 166.99394 c 1.48712,0 2.40681,-0.386799 3.14743,-1.313967 0.33068,-0.413979 0.56605,-1.234861 0.48721,-1.7586 -0.0291,-0.193268 -0.0736,-0.382896 -0.13887,-0.556335 -0.13792,-0.366363 -0.61111,-0.826742 -0.87539,-1.122118 l -0.26904,-0.300688 c -0.32568,-0.363986 -0.91524,-0.903502 -1.18484,-1.308457 -0.66758,-1.002754 -0.65306,-2.358489 0.12645,-3.358622 z"
+         style="fill:#f8f8f6;fill-opacity:1;stroke:#000000;stroke-width:0.264583px;paint-order:stroke fill markers"
+         id="path8" />
+      <rect
+         style="fill:#ffaaaa;fill-opacity:1;stroke:#000000;stroke-width:0.264583px;stroke-dasharray:none;paint-order:stroke fill markers"
+         id="rect4"
+         width="39.757633"
+         height="9.8877964"
+         x="52.805649"
+         y="25.45191"
+         ry="4.9438972" />
+      <rect
+         style="fill:#eef4d7;fill-opacity:0.335792;stroke:#000000;stroke-width:0.264583px;stroke-dasharray:none;paint-order:stroke fill markers"
+         id="rect5"
+         width="50.341049"
+         height="9.8877964"
+         x="99.37236"
+         y="25.45191"
+         ry="4.9438972" />
+      <rect
+         style="fill:#ffeeaa;fill-opacity:0.467096;stroke:#000000;stroke-width:0.264583px;stroke-dasharray:none;paint-order:stroke fill markers"
+         id="rect6"
+         width="39.757633"
+         height="9.8877964"
+         x="25.818123"
+         y="25.45191"
+         ry="4.9438972" />
+      <text
+         xml:space="preserve"
+         style="font-size:4.23333px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+         x="197.57275"
+         y="31.494453"
+         id="text8"><tspan
+           id="tspan8"
+           style="font-size:4.23333px;stroke-width:0.264583"
+           x="197.57275"
+           y="31.494453">Variants on the site file</tspan></text>
+    </g>
+  </g>
+</svg>
