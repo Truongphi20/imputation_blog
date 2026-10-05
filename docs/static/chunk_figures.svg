@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.4884341"
-     inkscape:cx="427.63062"
-     inkscape:cy="480.3706"
+     inkscape:zoom="1.0524818"
+     inkscape:cx="295.01697"
+     inkscape:cy="939.68367"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
@@ -53,6 +53,17 @@
        margin="0"
        bleed="0"
        inkscape:export-filename="recursive_algo.png"
+       inkscape:export-xdpi="100"
+       inkscape:export-ydpi="100" />
+    <inkscape:page
+       x="-2.3949702"
+       y="209.39766"
+       width="168.96088"
+       height="100.51697"
+       id="page3"
+       margin="0"
+       bleed="0"
+       inkscape:export-filename="chunk_overview.png"
        inkscape:export-xdpi="100"
        inkscape:export-ydpi="100" />
   </sodipodi:namedview>
@@ -465,5 +476,131 @@
          style="stroke-width:0.264583"
          x="137.58586"
          y="164.07204">...</tspan></text>
+    <rect
+       style="fill:#ffe6d5;fill-opacity:0.916556;stroke:#000000;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers"
+       id="rect3"
+       width="38.751579"
+       height="17.06492"
+       x="68.792938"
+       y="213.31142" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="88.346474"
+       y="223.62148"
+       id="text3"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         style="stroke-width:0.264583"
+         x="88.346474"
+         y="223.62148">chunking</tspan></text>
+    <rect
+       style="fill:#ffd5d5;fill-opacity:0.916556;stroke:#000000;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers"
+       id="rect7"
+       width="55.81649"
+       height="15.287315"
+       x="22.753222"
+       y="250.99644" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="50.661457"
+       y="260.41769"
+       id="text10"><tspan
+         sodipodi:role="line"
+         id="tspan10"
+         style="stroke-width:0.264583"
+         x="50.661457"
+         y="260.41769">sequential algorithm</tspan></text>
+    <rect
+       style="fill:#ffd4d4;fill-opacity:0.91764706;stroke:#000000;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers"
+       id="rect11"
+       width="55.81649"
+       height="15.287315"
+       x="95.634628"
+       y="250.64093" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="123.54286"
+       y="260.06216"
+       id="text12"><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         style="stroke-width:0.264583"
+         x="123.54286"
+         y="260.06216">recursive algorithm</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#RoundedArrow)"
+       d="M 82.480416,233.93153 C 52.794577,248.33005 52.794577,248.33005 52.794577,248.33005"
+       id="path14" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#RoundedArrow)"
+       d="m 95.127937,233.93153 c 29.685973,14.39852 29.685973,14.39852 29.685973,14.39852"
+       id="path21" />
+    <rect
+       style="fill:#e5ffd5;fill-opacity:0.916556;stroke:#000000;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers"
+       id="rect21"
+       width="51.72802"
+       height="17.24267"
+       x="24.353058"
+       y="286.54834"
+       ry="6.9326215" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="50.128178"
+       y="297.03616"
+       id="text23"><tspan
+         sodipodi:role="line"
+         id="tspan23"
+         style="stroke-width:0.264583"
+         x="50.128178"
+         y="297.03616">last-window check</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker5)"
+       d="m 51.016982,267.52809 v 16.71762"
+       id="path28"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;fill-opacity:0.916556;stroke:#000000;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers;marker-end:url(#marker5)"
+       id="path29"
+       sodipodi:type="arc"
+       sodipodi:cx="46.164997"
+       sodipodi:cy="274.24557"
+       sodipodi:rx="28.885923"
+       sodipodi:ry="19.375788"
+       sodipodi:start="1.994966"
+       sodipodi:end="4.213399"
+       sodipodi:open="true"
+       sodipodi:arc-type="arc"
+       d="M 34.276586,291.9043 A 28.885923,19.375788 0 0 1 17.299285,274.97026 28.885923,19.375788 0 0 1 32.341959,257.23235"
+       transform="rotate(3.112848)" />
+    <path
+       style="fill:none;stroke:#ff0000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker5)"
+       d="M 79.814025,296.32513 H 125.49822 V 269.30567"
+       id="path30" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
+       x="104.87811"
+       y="302.01343"
+       id="text30"><tspan
+         sodipodi:role="line"
+         id="tspan30"
+         style="fill:#ff0000;stroke-width:0.264583"
+         x="104.87811"
+         y="302.01343">failed</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.89513px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.182584"
+       x="21.097578"
+       y="276.58594"
+       id="text31"><tspan
+         sodipodi:role="line"
+         id="tspan31"
+         style="stroke-width:0.182584"
+         x="21.097576"
+         y="276.58594">update window size</tspan></text>
   </g>
 </svg>
