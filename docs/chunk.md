@@ -67,9 +67,10 @@ For each window, the original size is determined by the predefined number of com
 
 :::
 
+(complement-buffer)=
 #### Complementing buffer 
 
-Subsequently, the new window is buffered in both ends. Simmilarly, buffer segments are expanded by general variant step to satisfy the following minimum criteria.
+Subsequently, the new window is buffered in both ends. Simmilarly, buffer segments are expanded by general variant step to completely satisfy the following minimum criteria.
 
 :::{table} Complementing-buffer checks 
 :label: complementing-table
@@ -87,6 +88,8 @@ Subsequently, the new window is buffered in both ends. Simmilarly, buffer segmen
 
 Firstly, the middle variant is the median of variants (ordered by variant position) in the current segment. Note that the middle variant will be updated by the next variant, if its position is the same as the current one. 
 
-Likewise the [](#initialising-chunk) step of the sequential algorithm, the half-breaking recursion processes until the descend segments satisfy that their $\Delta$cM, and total length all belows the threshold mentioned as [](#initialise-table). In addition, the number of common variants contained in a descendant must less than the variant-number threshold (defined by `--window-count`, defaults 20,000) as well. 
+Likewise the [](#initialising-chunk) step of the sequential algorithm, the half-breaking recursion processes until the descend segments satisfy that their $\Delta$cM, and total length all belows the thresholds mentioned as [](#initialise-table). In addition, the number of common variants contained in a descendant must less than the variant-number threshold (defined by `--window-count`, defaults 20,000) as well. 
+
+Once the recursive conditions are pleased, buffer segments are added similar as [](#complement-buffer).  
 
 ## Summary
