@@ -50,7 +50,7 @@ First and foremost, common variants in the site file are identified. They are de
 
 ![](./static/sequence_algo.png) 
 
-Variants in the site file are chunked sequentially, ensuring each buffered window/chunk contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
+Variants in the site file are chunked sequentially (the initialised window begins at the end of the previous buffered window), ensuring each buffered window (chunk) contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
 
 #### Initialising chunk
 
