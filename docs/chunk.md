@@ -60,6 +60,7 @@ For each window, the original size is determined by the predefined number of com
 | :---------                                                | :----------   | :------------: |
 | The minimum $\Delta$cM (centimorgan) of the current window <br> (derived from the map file)      |`--window-cm` | 2.5            |
 | The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |  
+| The minimum #variants in the window | `--window-count` | 20,000       |  
 
 #### Complementing buffer 
 
