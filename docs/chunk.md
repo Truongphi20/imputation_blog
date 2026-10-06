@@ -110,3 +110,7 @@ Likewise the [](#initialising-chunk) step of the sequential algorithm, the half-
 Once the recursive conditions are pleased, buffer segments are added similar as [](#complement-buffer).  
 
 ## Summary
+
+Chunking is an essential step directedly related to the complexity and accuracy of imputation process. With GLIMPSE2, it offers either chunking step by step or breaking down by halves recursively.  
+
+Hence the recursive algorithm is the backup by default, the usage of sequentially algorithm is more recommended by documentation.  
