@@ -18,6 +18,8 @@ project:
   toc:
     - title: Overview
       file: docs/index.md
+    - title: Chunking
+      file: docs/chunk.md 
     - title: Concordance
       file: docs/concordance_header.md  
 
