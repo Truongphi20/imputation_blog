@@ -7,7 +7,7 @@ numbering:
 
 ## Introduction
 
-One of the important preparation steps for imputation process is chunking, where the pile of targeted variants is broken down. Each chunk (window) is an independant imputation unit. Therefore the trace-off between accuracy and computational resources comes, when the longer chunk, the more accurate imputation is, however, the complexity is eleverage and requires more resource as well [@rubinacciGenotypeImputationMethods2020].      
+One of the essential preparation steps for the genotype imputation process is chunking, where the set of target variants is broken down into smaller segments. Each chunk (window) acts as an independent imputation unit. This introduces a trade-off between accuracy and computational efficiency: while longer chunks generally yield higher imputation accuracy, they also significantly increase computational complexity and memory usage [@rubinacciGenotypeImputationMethods2020].
 
 :::{tip} Tutorial command
 
@@ -21,10 +21,10 @@ One of the important preparation steps for imputation process is chunking, where
 
 Command explanation:
 
-- `--input`: The site file contains all variant postision without requiring genotype (GT)
-- `--region`: Chromosome or region to be split
+- `--input`: The site file contains all variant positions without requiring genotype information (GT field)
+- `--region`: Chromosome or region to split
 - `--output`: The output prefix
-- `--map`: Genetic map file
+- `--map`: Genetic map file used to convert physical distances to genetic distances (cM).
 - `--sequential`: Sequential algorithm (use `--recursive` for Recursive algorithm)
 
 :::
@@ -32,25 +32,25 @@ Command explanation:
 
 ## Methods
 
-First and foremost, common variants in the site file are identified. They are defined as the variant possesses Minor Allele Frequency (MAF) (estimated from the `vAN` - the total allele, and `vAC` - the total observed alternative allele in the site file) is larger than the threshold (set by the option `--sparse-maf`, defaults to 0.001) 
+First and foremost, common variants in the site file are identified. These are defined as variants with a Minor Allele Frequency (MAF) exceeding the threshold specified by `--sparse-maf` (default: 0.001). MAF is estimated directly from `vAN` (total allele count) and `vAC` (observed alternate allele count) stored in the site file.
 
 ![](./static/chunk_overview.png)
 
-Overall, the chunking process groups variants in the site file into separated windows by either [sequential algorithm](#sequential-chunk) or [recursive algorithm](#recursively-chunking) depending on the command. Both approaches include chunking and extent buffer segments for chunks of variants. While sequential algorithm chunks variants window by window and checks whether the last window is valid, recursive algorithm halve the pipe of variants recursively. Noticeably, recursive algorithm acts like a fallback if the sequential approach is failed.
+Overall, the chunking process groups variants from the site file into distinct windows using either the [sequential algorithm](#sequential-chunk) or the [recursive algorithm](#recursively-chunking), depending on the specified flag. Both approaches handle primary chunking and extend buffer segments around each chunk. While the sequential algorithm generates chunks window by window and verifies the validity of the final window, the recursive algorithm repeatedly bisects the set of variants. Notably, the recursive algorithm serves as an automatic fallback if the sequential approach fails.
 
-Aftter the algorithm finishes, the information of chunks is written out. 
+Once the chunking algorithm completes, the resulting chunk profiles are written to the output file. 
 
 :::{tip} Output format
 
-The headerless output file `chunks.chr22.txt` containing chunk profiles includes 7 columns separated by tab:
+The headerless output file `chunks.chr22.txt` consists of 7 tab-separated columns detailing each chunk:
 
 - The chunk index
-- The region
-- `<region>:<buffered chunk start>:<buffered chunk end>`
-- `<region>:<pre-buffered chunk start>:<pre-buffered chunk end>`
-- The $\Delta$cM (centimorgan) of the chunk (cM read from the map file)
-- The $\Delta$position of the chunk (position from the site file)
-- The count of variants in the chunk
+- The target region
+- \<region\>:\<buffered chunk start\>:\<buffered chunk end\>
+- \<region\>:\<pre-buffered chunk start\>:\<pre-buffered chunk end\>
+- The $\Delta$cM (centimorgan length) of the chunk derived from the genetic map
+- The physical span ($\Delta$position) of the chunk derived from the site file
+- The total variant count within the chunk
 
 :::
 
@@ -60,57 +60,57 @@ The headerless output file `chunks.chr22.txt` containing chunk profiles includes
 
 ![](./static/sequence_algo.png) 
 
-Variants in the site file are chunked sequentially (the initialised window begins at the end of the previous buffered window), ensuring each buffered window (chunk) contains at least a number of common variants (defined by `--window-count`, default is 20,000 variants), and overlaping their left and right neighbors through buffer segments.  
+Variants in the site file are chunked sequentially, where each new initialised window starts immediately after the core (unbuffered) segment of the previous window. Besides that, ensuring each chunk contains at least a specified number of common variants (defined by `--window-count`, default: 20,000) and overlaps with adjacent neighbors through extended buffer regions.
 
 (initialising-chunk)=
 #### Initialising chunk
 
-For each window, the original size is determined by the predefined number of common variant counted from the current one. Noticeably, the tail of the window is repeatedly expanded by each general variant to satisfy the lower-cap checks ([](#initialise-table)).
+For each window, the baseline size is determined by counting out the target number of common variants from the current start position. Subsequently, the end of the window is incrementally expanded variant-by-variant until all minimum threshold criteria are satisfied ([](#initialise-table)).
 
 :::{table} Initialise-chunking checks 
 :label: initialise-table
 
 |  Check                                                    |  Defined by   |  Default value |
 | :---------                                                | :----------   | :------------: |
-| The minimum $\Delta$cM (centimorgan) of the current window <br> (derived from the map file)      |`--window-cm` | 2.5            |
-| The minimum window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |   
+| Minimum genetic distance ($\Delta$cM) of the window (derived from the genetic map)      |`--window-cm` | 2.5            |
+| Minimum physical window length (according to variant position) | `--window-mb` | 2.0 (Mb)       |   
 
 :::
 
 (complement-buffer)=
 #### Complementing buffer 
 
-Subsequently, the new window is buffered in both ends. Simmilarly, buffer segments are expanded by general variant step to completely satisfy the following minimum criteria.
+After initialising the core window, buffer segments are appended to both ends. Buffer boundaries are extended variant-by-variant until the left and right buffers independently satisfy the following minimum criteria:
 
-:::{table} Complementing-buffer checks 
+:::{table} Complementing-buffer checks
 :label: complementing-table
 
 | Check              | Defined by       |  Default value  |
 | :--------------    | :--------------- |  :------------: |
-| The minimum $\Delta$cM of the initialised window conjugated with left/right buffer  | `--buffer-cm`    |   0.5     |
-| The minimum total length of the initialised window and the left/right buffer | `--buffer-mb`   |  0.4 (Mb) |
-| The minimum buffer size (#variants in left/right buffer) | `--buffer-count`  |  2,000 |
+| Minimum genetic distance ($\Delta$cM) of the left/right buffer segment  | `--buffer-cm`    |   0.5     |
+| Minimum physical length ($\Delta$position) of the left/right buffer segment | `--buffer-mb`   |  0.4 (Mb) |
+| Minimum variant count within the left/right buffer segment | `--buffer-count`  |  2,000 |
 :::
 
 #### Checking the trailing window 
 
-When the sequential algorithm runs until the last window, if it (before buffering) violates the conditions mentioned as [](#initialising-chunk), the window size is added 100 and the algorithm is restarted.
+When the sequential algorithm reaches the final window of a chromosome or region, it verifies whether the unbuffered core window satisfies the criteria listed in [](#initialising-chunk). If the trailing window fails any check, the global target window variant count (`--window-count`) is incremented by 100, and the entire sequential process restarts from the beginning.
 
-The recursive algorithm is employed autonomously once the sequentialy algorithm fails to complete after 1,000 attempts.
+If the sequential algorithm fails to complete after 1,000 retry attempts, GLIMPSE2 automatically falls back to the [recursive algorithm](#recursively-chunking).
 
 (recursively-chunking)=
 ### Recursively chunking
 
 ![](./static/recursive_algo.png)
 
-Firstly, the middle variant is the median of variants (ordered by variant position) in the current segment. Note that the middle variant will be updated by the next variant, if its position is the same as the current one. 
+To split a region, the algorithm first identifies the middle variant, defined as the median variant (ordered by physical position) within the current segment. If subsequent variants share the exact same physical position as the median, the split point is shifted to the next variant with a distinct position to avoid bisecting co-located sites.
 
-Likewise the [](#initialising-chunk) step of the sequential algorithm, the half-breaking recursion processes until the descend segments satisfy that their $\Delta$cM, and total length all belows the thresholds mentioned as [](#initialise-table). In addition, the number of common variants contained in a descendant must less than the variant-number threshold (defined by `--window-count`, defaults 20,000) as well. 
+Similar to [](#initialising-chunk), the binary recursive splitting continues until all resulting sub-segments fall below the maximum thresholds for genetic distance and physical span listed in [](#initialise-table). Additionally, the number of common variants within tail leaf sub-segments must be less than the threshold (defined by `--window-count`, default: 20,000).
 
-Once the recursive conditions are pleased, buffer segments are added similar as [](#complement-buffer).  
+Once the recursive stopping criteria are met for all chunks, buffer segments are appended to each window following exactly the procedure described in [](#complement-buffer).
 
 ## Summary
 
-Chunking is an essential step directedly related to the complexity and accuracy of imputation process. With GLIMPSE2, it offers either chunking step by step or breaking down by halves recursively.  
+Chunking is a critical preparation step that directly impacts both the computational complexity and accuracy of the imputation process. GLIMPSE2 supports two chunking strategies: sequential step-by-step windowing and recursive binary bisection.
 
-Hence the recursive algorithm is the backup by default, the usage of sequentially algorithm is more recommended by documentation.  
+Although the recursive algorithm serves as an automated fallback, the sequential algorithm remains the primary recommended approach according to GLIMPSE2 documentation.
