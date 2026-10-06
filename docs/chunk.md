@@ -7,6 +7,8 @@ numbering:
 
 ## Introduction
 
+One of the important preparation steps for imputation process is chunking, where the pile of targeted variants is broken down. Each chunk (window) is an independant imputation unit. Therefore the trace-off between accuracy and computational resources comes, when the longer chunk, the more accurate imputation is, however, the complexity is eleverage and requires more resource as well [@rubinacciGenotypeImputationMethods2020].      
+
 :::{tip} Tutorial command
 
 ```bash
@@ -28,6 +30,16 @@ Command explanation:
 :::
 
 
+## Methods
+
+First and foremost, common variants in the site file are identified. They are defined as the variant possesses Minor Allele Frequency (MAF) (estimated from the `vAN` - the total allele, and `vAC` - the total observed alternative allele in the site file) is larger than the threshold (set by the option `--sparse-maf`, defaults to 0.001) 
+
+![](./static/chunk_overview.png)
+
+Overall, the chunking process groups variants in the site file into separated windows by either [sequential algorithm](#sequential-chunk) or [recursive algorithm](#recursively-chunking) depending on the command. Both approaches include chunking and extent buffer segments for chunks of variants. While sequential algorithm chunks variants window by window and checks whether the last window is valid, recursive algorithm halve the pipe of variants recursively. Noticeably, recursive algorithm acts like a fallback if the sequential approach is failed.
+
+Aftter the algorithm finishes, the information of chunks is written out. 
+
 :::{tip} Output format
 
 The headerless output file `chunks.chr22.txt` containing chunk profiles includes 7 columns separated by tab:
@@ -38,17 +50,10 @@ The headerless output file `chunks.chr22.txt` containing chunk profiles includes
 - `<region>:<pre-buffered chunk start>:<pre-buffered chunk end>`
 - The $\Delta$cM (centimorgan) of the chunk (cM read from the map file)
 - The $\Delta$position of the chunk (position from the site file)
-- The $\Delta$count of variants in the chunk
+- The count of variants in the chunk
 
 :::
 
-## Methods
-
-First and foremost, common variants in the site file are identified. They are defined as the variant possesses Minor Allele Frequency (MAF) (estimated from the `vAN` - the total allele, and `vAC` - the total observed alternative allele in the site file) is larger than the threshold (set by the option `--sparse-maf`, defaults to 0.001) 
-
-![](./static/chunk_overview.png)
-
-Overall, the chunking process groups variants in the site file into separated windows by either [sequential algorithm](#sequential-chunk) or [recursive algorithm](#recursively-chunking) depending on the command. Both approaches include chunking and extent buffer segments for chunks of variants. While sequential algorithm chunks variants window by window and checks whether the last window is valid, recursive algorithm halve the pipe of variants recursively. Noticeably, recursive algorithm acts like a fallback if the sequential approach is failed.          
 
 (sequential-chunk)=
 ### Sequential chunking
