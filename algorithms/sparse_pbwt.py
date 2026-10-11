@@ -7,7 +7,10 @@ class Sparse_PBWT:
             [0,1,0,0,0,1,0,0,0],
             [1,1,1,0,0,0,1,1,0],
             [1,1,0,0,0,0,1,1,1],
+            [0,1,1,0,0,1,0,0,0]
         ])
+
+        self.flag_common = [True, False, True, True, False]
 
         self.row, self.col = self.HvarRef.shape
         self.pbwt_array_A = np.arange(self.col)
@@ -15,8 +18,8 @@ class Sparse_PBWT:
         self.pbwt_ref_idx = np.arange(self.col)
         self.ref_counts = np.sum(self.HvarRef == 0, axis=1)
 
+    # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:105
     def update_full_pbwt_ay(self, ref_rac_l, l):
-        # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:105
         m = 0
         occ = [0, ref_rac_l]
         
@@ -37,9 +40,15 @@ class Sparse_PBWT:
         for h in range(self.col):
             self.pbwt_ref_idx[self.pbwt_array_A[h]] = h
 
+    # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:166
+    def init_small_rare(self):
+        pass
+
+    # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:47
     def build_sparsePBWT(self):
         for l in range(self.row):
-            self.update_full_pbwt_ay(self.ref_counts[l], l)
+            if self.flag_common[l]:
+                self.update_full_pbwt_ay(self.ref_counts[l], l)
 
         print("Final pbwt_ref_idx:", self.pbwt_ref_idx)
 
