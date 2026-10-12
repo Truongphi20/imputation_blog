@@ -31,6 +31,10 @@ class Sparse_PBWT:
         self.n_com_sites_hq = sum(self.flag_common)
         self.A_small_idx = [[] for _ in range(self.n_com_sites_hq + 1)]
         self.n_tot_sites = self.row
+        self.n_ref_haps = self.col
+        self.pbwt_small_A = []
+        self.pbwt_small_B = []
+        self.map_big_small = [-1 for _ in range(self.n_ref_haps)]
 
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:105
@@ -56,12 +60,12 @@ class Sparse_PBWT:
             self.pbwt_ref_idx[self.pbwt_array_A[h]] = h
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:166
-    def init_small_rare(self, k, l, map_big_small):
+    def init_small_rare(self, k, l):
         rare_ref_haps = []
         pbwt_small_ref_idx_map = {}
         if (l>0):
             for htr in range(len(self.A_small_idx[l-1])):
-                map_big_small[self.A_small_idx[l-1][htr]] = -1
+                self.map_big_small[self.A_small_idx[l-1][htr]] = -1
         
         for kk in range(k, self.n_tot_sites):
             if self.flag_common[kk]:
@@ -70,17 +74,33 @@ class Sparse_PBWT:
         
         rare_ref_haps = sorted(list(set(rare_ref_haps)))
 
+        for h in range(len(rare_ref_haps)):
+            pbwt_small_ref_idx_map[self.pbwt_ref_idx[rare_ref_haps[h]]] = rare_ref_haps[h]
+
+        kk2 = 0
+        for key, value in pbwt_small_ref_idx_map.items():
+            self.map_big_small[value] = kk2
+            self.A_small_idx[l].append(key)
+            kk2 += 1
+
+        self.pbwt_small_A = list(range(len(self.A_small_idx[l])))
+        self.pbwt_small_B = [0 for _ in range(len(self.A_small_idx[l]))]
+        self.ref_small_hap = [0 for _ in range(len(self.A_small_idx[l]))]
+
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:47
     def build_sparsePBWT(self):
-        last_k=-1
-        for l in range(self.row):
-            if self.flag_common[l]:
-                self.update_full_pbwt_ay(self.ref_counts[l], l)
+        last_k =-1
+        l_hq = 0
+        for k in range(self.row):
+            if self.flag_common[k]:
+                self.update_full_pbwt_ay(self.ref_counts[k], k)
+                l_hq += 1
             else:
                 if (last_k<0) or (self.flag_common[last_k]):
-                    self.init_small_rare()
-        print("Final pbwt_ref_idx:", self.pbwt_ref_idx)
+                    self.init_small_rare(k, l_hq)
+            last_k = k
+        
 
 if __name__ == "__main__":
     s_pbwt = Sparse_PBWT()
