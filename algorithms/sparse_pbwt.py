@@ -1,5 +1,7 @@
 import numpy as np
 
+# Assumptions:
+#   - Variants are different in positions 
 class Sparse_PBWT:
     def __init__(self):
         self.HvarRef = np.array([
@@ -11,12 +13,25 @@ class Sparse_PBWT:
         ])
 
         self.flag_common = [True, False, True, True, False]
-
+        self.rare_allele = [0, 1, 0, 0, 1]
         self.row, self.col = self.HvarRef.shape
+        self.SvarRef = [
+            [0, 3, 4, 8],
+            [1, 5],
+            [3, 4, 5, 8],
+            [2, 3, 4, 5],
+            [1, 2, 5]
+        ]
+
         self.pbwt_array_A = np.arange(self.col)
         self.pbwt_array_B = np.zeros(self.col, dtype=int)
         self.pbwt_ref_idx = np.arange(self.col)
         self.ref_counts = np.sum(self.HvarRef == 0, axis=1)
+
+        self.n_com_sites_hq = sum(self.flag_common)
+        self.A_small_idx = [[] for _ in range(self.n_com_sites_hq + 1)]
+        self.n_tot_sites = self.row
+
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:105
     def update_full_pbwt_ay(self, ref_rac_l, l):
@@ -41,15 +56,30 @@ class Sparse_PBWT:
             self.pbwt_ref_idx[self.pbwt_array_A[h]] = h
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:166
-    def init_small_rare(self):
-        pass
+    def init_small_rare(self, k, l, map_big_small):
+        rare_ref_haps = []
+        pbwt_small_ref_idx_map = {}
+        if (l>0):
+            for htr in range(len(self.A_small_idx[l-1])):
+                map_big_small[self.A_small_idx[l-1][htr]] = -1
+        
+        for kk in range(k, self.n_tot_sites):
+            if self.flag_common[kk]:
+                break
+            rare_ref_haps.extend(self.SvarRef[kk])
+        
+        rare_ref_haps = sorted(list(set(rare_ref_haps)))
+
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:47
     def build_sparsePBWT(self):
+        last_k=-1
         for l in range(self.row):
             if self.flag_common[l]:
                 self.update_full_pbwt_ay(self.ref_counts[l], l)
-
+            else:
+                if (last_k<0) or (self.flag_common[last_k]):
+                    self.init_small_rare()
         print("Final pbwt_ref_idx:", self.pbwt_ref_idx)
 
 if __name__ == "__main__":
