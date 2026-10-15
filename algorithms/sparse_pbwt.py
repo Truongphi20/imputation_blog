@@ -11,10 +11,9 @@ class Sparse_PBWT:
         ])
         self.flag_common = [True, False, True, True, False]
 
-
-        self.initialise()
         self.n_tot_sites, self.n_ref_haps = self.HvarRef.shape
-
+        
+        self.initialise()
         self.pbwt_array_A = np.arange(self.n_ref_haps)
         self.pbwt_array_B = np.zeros(self.n_ref_haps, dtype=int)
         self.pbwt_ref_idx = np.arange(self.n_ref_haps)
@@ -42,7 +41,6 @@ class Sparse_PBWT:
     def vec_pos(self):
         zeros_counts = np.sum(self.HvarRef == 0, axis=1)
         ones_counts = np.sum(self.HvarRef == 1, axis=1)
-
         return np.column_stack((zeros_counts, ones_counts))
 
 
@@ -55,7 +53,6 @@ class Sparse_PBWT:
             z = self.HvarRef[l, self.pbwt_array_A[m]]
             m0 = m
             
-            # Equivalent to C++: while (++m < n_ref_haps && HvarRef.get(l, pbwt_array_A[m]) == z);
             m += 1
             while m < self.n_ref_haps and self.HvarRef[l, self.pbwt_array_A[m]] == z:
                 m += 1
@@ -72,7 +69,7 @@ class Sparse_PBWT:
     def init_small_rare(self, k, l):
         rare_ref_haps = []
         pbwt_small_ref_idx_map = {}
-        if (l>0):
+        if l > 0:
             for htr in range(len(self.A_small_idx[l-1])):
                 self.map_big_small[self.A_small_idx[l-1][htr]] = -1
         
@@ -101,18 +98,17 @@ class Sparse_PBWT:
         occ = [0, ref_rac_l]
         size_a = len(self.pbwt_small_A)
         m = 0
-        m0 = 0
 
-        while(m < size_a):
+        while m < size_a:
             z = self.ref_small_haps[self.pbwt_small_A[m]]
             m0 = m
             
-            m+=1
-            while(m<size_a and self.ref_small_haps[self.pbwt_small_A[m]] == z):
-                m+=1
+            m += 1
+            while m < size_a and self.ref_small_haps[self.pbwt_small_A[m]] == z:
+                m += 1
 
             self.pbwt_small_B[occ[z]:occ[z] + m - m0] = self.pbwt_small_A[m0:m]
-            occ[z] += m-m0
+            occ[z] += m - m0
         
         self.pbwt_small_A = self.pbwt_small_B.copy()
 
@@ -124,7 +120,7 @@ class Sparse_PBWT:
         for htr in range(len(small_idx)):
             set_big_small[small_idx[htr]] = False
         
-        n_zeros=0
+        n_zeros = 0
         for htr in range(self.n_ref_haps):
             if set_big_small[htr]:
                 self.pbwt_array_B[n_zeros] = self.pbwt_array_A[htr]
@@ -134,26 +130,26 @@ class Sparse_PBWT:
             self.pbwt_array_B[n_zeros] = self.pbwt_array_A[small_idx[self.pbwt_small_A[htr]]]
             n_zeros += 1
 
-        self.pbwt_small_A = self.pbwt_small_B.copy()
+        self.pbwt_array_A = self.pbwt_array_B.copy()
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:47
     def build_sparsePBWT(self):
-        last_k =-1
+        last_k = -1
         l_hq = 0
         for k in range(self.n_tot_sites):
             if self.flag_common[k]:
-                if (len(self.pbwt_small_A) >0) and not (last_k>=0 and self.flag_common[k]):
+                if (len(self.pbwt_small_A) > 0) and not (last_k >= 0 and self.flag_common[k]):
                     self.build_init_common(l_hq)
                 
                 self.update_full_pbwt_ay(self.ref_counts[k], k)
                 l_hq += 1
             else:
-                if (last_k<0) or (self.flag_common[last_k]):
+                if (last_k < 0) or (self.flag_common[last_k]):
                     self.init_small_rare(k, l_hq)
                 self.ref_small_haps = [self.major_alleles[k] for _ in range(len(self.ref_small_haps))]
                 
                 for j in range(len(self.SvarRef[k])):
-                    self.ref_small_haps[self.map_big_small[self.SvarRef[k][j]]] = 1-self.major_alleles[k]
+                    self.ref_small_haps[self.map_big_small[self.SvarRef[k][j]]] = 1 - self.major_alleles[k]
                 
                 if self.major_alleles[k]:
                     ref_rac_l = (self.n_ref_haps - self.vec_pos[k][1])
