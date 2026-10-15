@@ -9,18 +9,11 @@ class Sparse_PBWT:
             [1,1,0,0,0,0,1,1,1],
             [0,1,1,0,0,1,0,0,0]
         ])
-
         self.flag_common = [True, False, True, True, False]
-        self.rare_allele = [0, 1, 0, 0, 1]
-        self.major_alleles = [1, 0, 1, 1, 0]
+
+
+        self.initialise()
         self.n_tot_sites, self.n_ref_haps = self.HvarRef.shape
-        self.SvarRef = [
-            [0, 3, 4, 8],
-            [1, 5],
-            [3, 4, 5, 8],
-            [2, 3, 4, 5],
-            [1, 2, 5]
-        ]
 
         self.pbwt_array_A = np.arange(self.n_ref_haps)
         self.pbwt_array_B = np.zeros(self.n_ref_haps, dtype=int)
@@ -32,6 +25,18 @@ class Sparse_PBWT:
         self.pbwt_small_A = []
         self.pbwt_small_B = []
         self.map_big_small = [-1 for _ in range(self.n_ref_haps)]
+    
+    def initialise(self):
+        self.rare_allele = []
+        self.major_alleles = []
+        self.SvarRef = []
+        for variant in self.HvarRef:
+            values, counts = np.unique(variant, return_counts=True)
+            common = values[counts.argmax()]
+            rare = 1 - common
+            self.major_alleles.append(common)
+            self.rare_allele.append(rare)
+            self.SvarRef.append(np.where(variant == rare)[0])
 
     @property
     def vec_pos(self):
