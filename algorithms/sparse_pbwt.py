@@ -14,6 +14,7 @@ class Sparse_PBWT:
 
         self.flag_common = [True, False, True, True, False]
         self.rare_allele = [0, 1, 0, 0, 1]
+        self.major_alleles = [1, 0, 1, 1, 0]
         self.row, self.col = self.HvarRef.shape
         self.SvarRef = [
             [0, 3, 4, 8],
@@ -35,6 +36,13 @@ class Sparse_PBWT:
         self.pbwt_small_A = []
         self.pbwt_small_B = []
         self.map_big_small = [-1 for _ in range(self.n_ref_haps)]
+
+    @property
+    def vec_pos(self):
+        zeros_counts = np.sum(self.HvarRef == 0, axis=1)
+        ones_counts = np.sum(self.HvarRef == 1, axis=1)
+
+        return np.column_stack((zeros_counts, ones_counts))
 
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:105
@@ -85,7 +93,27 @@ class Sparse_PBWT:
 
         self.pbwt_small_A = list(range(len(self.A_small_idx[l])))
         self.pbwt_small_B = [0 for _ in range(len(self.A_small_idx[l]))]
-        self.ref_small_hap = [0 for _ in range(len(self.A_small_idx[l]))]
+        self.ref_small_haps = [0 for _ in range(len(self.A_small_idx[l]))]
+
+    # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:128
+    def update_small_pbwt_ay(self, ref_rac_l):
+        occ = [0, ref_rac_l]
+        size_a = len(self.pbwt_small_A)
+        m = 0
+        m0 = 0
+
+        while(m < size_a):
+            z = self.ref_small_haps[self.pbwt_small_A[m]]
+            m0 = m
+            
+            m+=1
+            while(m<size_a and self.ref_small_haps[self.pbwt_small_A[m]] == z):
+                m+=1
+
+            self.pbwt_small_B[occ[z]:occ[z] + m - m0] = self.pbwt_small_A[m0:m]
+            occ[z] += m-m0
+        
+        self.pbwt_small_A = self.pbwt_small_B.copy()
 
 
     # commands/glimpse2/GLIMPSE/split_reference/src/containers/ref_haplotype_set.cpp:47
@@ -99,6 +127,18 @@ class Sparse_PBWT:
             else:
                 if (last_k<0) or (self.flag_common[last_k]):
                     self.init_small_rare(k, l_hq)
+                self.ref_small_haps = [self.major_alleles[k] for _ in range(len(self.ref_small_haps))]
+                
+                for j in range(len(self.SvarRef[k])):
+                    self.ref_small_haps[self.map_big_small[self.SvarRef[k][j]]] = 1-self.major_alleles[k]
+                
+                if self.major_alleles[k]:
+                    ref_rac_l = (self.n_ref_haps - self.vec_pos[k][1])
+                else:
+                    ref_rac_l = len(self.pbwt_small_A) - self.vec_pos[k][1]
+                
+                self.update_small_pbwt_ay(ref_rac_l)
+            
             last_k = k
         
 
