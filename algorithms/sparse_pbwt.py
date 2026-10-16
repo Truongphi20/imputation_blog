@@ -4,12 +4,13 @@ class Sparse_PBWT:
     def __init__(self):
         self.HvarRef = np.array([
             [0,1,1,0,0,1,1,1,0],
-            [0,1,0,0,0,1,0,0,0],
             [1,1,1,0,0,0,1,1,0],
+            [0,1,0,0,0,1,0,0,0],
+            [0,0,0,0,0,0,1,0,0],
             [1,1,0,0,0,0,1,1,1],
             [0,1,1,0,0,1,0,0,0]
         ])
-        self.sparse_maf = 0.001
+        self.sparse_maf = 0.3
 
         self.n_tot_sites, self.n_ref_haps = self.HvarRef.shape
 
@@ -39,8 +40,8 @@ class Sparse_PBWT:
             self.rare_allele.append(rare)
             self.SvarRef.append(np.where(variant == rare)[0])
 
-            cref = values[0]
-            calt = values[1]
+            cref = counts[0]
+            calt = counts[1]
             MAF = min(cref/(cref+calt), calt/(cref+calt))
             self.flag_common.append(MAF >= self.sparse_maf)
 
