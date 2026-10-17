@@ -28,6 +28,8 @@ Command explanation:
 
 :::
 
-## Method
+## Sparse PBWT
+
+![](./static/split-ref_sparse-PBWT.png)
 
 ## Summary

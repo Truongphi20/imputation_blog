@@ -139,7 +139,7 @@ class Sparse_PBWT:
         l_hq = 0
         for k in range(self.n_tot_sites):
             if self.flag_common[k]:
-                if (len(self.pbwt_small_A) > 0) and not (last_k >= 0 and self.flag_common[k]):
+                if (len(self.pbwt_small_A) > 0) and not (last_k >= 0 and self.flag_common[last_k]):
                     self.build_init_common(l_hq)
                 
                 self.update_full_pbwt_ay(self.ref_counts[k], k)
