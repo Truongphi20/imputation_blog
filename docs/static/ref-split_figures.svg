@@ -7,7 +7,7 @@
    viewBox="0 0 234.48162 247.64912"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.3 (1:1.4.3+202512261034+0d15f75042)"
+   inkscape:version="1.4.4 (1:1.4.4+202605061432+dcaf3e7d9e)"
    sodipodi:docname="ref-split_figures.svg"
    inkscape:export-filename="split-ref_sparse-PBWT.png"
    inkscape:export-xdpi="300"
@@ -28,14 +28,14 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="1.6576409"
-     inkscape:cx="288.96488"
-     inkscape:cy="262.1195"
+     inkscape:cx="353.21281"
+     inkscape:cy="318.52496"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
      inkscape:window-y="27"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g373"
      inkscape:export-bgcolor="#ffffffff"
      showguides="true" />
   <defs
@@ -2145,10 +2145,10 @@
       <rect
          style="fill:#f6ffd5;fill-opacity:0.917647;stroke:#000000;stroke-width:0.162;stroke-linecap:round;stroke-dasharray:none;paint-order:stroke fill markers"
          id="rect370"
-         width="6.7103329"
-         height="6.2006359"
-         x="421.7605"
-         y="22.01882"
+         width="13.573746"
+         height="6.0410213"
+         x="414.89709"
+         y="22.178434"
          ry="0" />
     </g>
     <g
@@ -3402,7 +3402,7 @@
     </g>
     <g
        id="g608"
-       transform="matrix(0.70780541,0,0,0.70780541,734.43326,173.52367)">
+       transform="matrix(0.70780541,0,0,0.70780541,749.25002,173.52367)">
       <g
          id="g607"
          transform="matrix(0.73483496,0,0,0.73483496,20.941195,20.373941)">
@@ -3595,7 +3595,7 @@
     </g>
     <g
        id="g616"
-       transform="matrix(0.70780541,0,0,0.70780541,715.79576,173.52367)">
+       transform="matrix(0.70780541,0,0,0.70780541,701.13861,173.52367)">
       <g
          id="g615"
          transform="matrix(0.73483496,0,0,0.73483496,68.093956,20.373941)">
@@ -3799,7 +3799,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g635"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,144.13)"
          id="g634"
@@ -3841,7 +3841,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g641"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,144.13)"
          id="g640"
@@ -3911,7 +3911,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g651"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,156.085)"
          id="g650">
@@ -3952,7 +3952,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g657"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,156.085)"
          id="g656">
@@ -4056,7 +4056,7 @@
     <g
        style="fill:#0000ff;fill-opacity:1"
        id="g671"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,168.04)"
          id="g670"
@@ -4098,7 +4098,7 @@
     <g
        style="fill:#0000ff;fill-opacity:1"
        id="g677"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,168.04)"
          id="g676"
@@ -4168,7 +4168,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g687"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,179.995)"
          id="g686">
@@ -4209,7 +4209,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g693"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,179.995)"
          id="g692">
@@ -4313,7 +4313,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g707"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,191.95)"
          id="g706">
@@ -4368,7 +4368,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g715"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,191.95)"
          id="g714">
@@ -4436,7 +4436,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g725"
-       transform="matrix(0.47837485,0,0,0.47837485,653.37805,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,668.19481,144.29422)">
       <g
          transform="translate(258.301,203.906)"
          id="g724">
@@ -4491,7 +4491,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g733"
-       transform="matrix(0.47837485,0,0,0.47837485,639.61963,144.29422)">
+       transform="matrix(0.47837485,0,0,0.47837485,624.96248,144.29422)">
       <g
          transform="translate(318.077,203.906)"
          id="g732">
@@ -7052,12 +7052,12 @@
          id="tspan906"
          style="line-height:1.15;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
          x="791.64703"
-         y="195.09528">total sorting, </tspan><tspan
+         y="195.09528">total sorting </tspan><tspan
          sodipodi:role="line"
          style="line-height:1.15;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
          x="791.64703"
          y="199.46835"
-         id="tspan907">reset orders of rare haps</tspan></text>
+         id="tspan907" /></text>
     <path
        style="fill:#4d4d4d;stroke:#4d4d4d;stroke-width:1.065;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#marker229-9)"
        d="m 898.50918,198.40097 v -6.05073"
@@ -8313,14 +8313,14 @@
     <text
        xml:space="preserve"
        style="font-size:3.80267px;line-height:1.15;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;text-anchor:start;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
-       x="832.00385"
-       y="251.83244"
+       x="859.65564"
+       y="250.92953"
        id="text1049"><tspan
          sodipodi:role="line"
          style="line-height:1.15;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
-         x="832.00385"
-         y="251.83244"
-         id="tspan1049">rare-hap sorting</tspan></text>
+         x="859.65564"
+         y="250.92953"
+         id="tspan1049" /></text>
     <g
        id="g1052"
        transform="matrix(0.8559978,0,0,0.8559978,850.08248,-8.9070369)">
@@ -9548,5 +9548,16 @@
          style="fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
          x="914.87909"
          y="83.802673">total sorting</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.80267px;line-height:1.15;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
+       x="810.08368"
+       y="258.92072"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="font-size:3.80267px;line-height:1.15;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;fill:#4d4d4d;fill-opacity:1;stroke-width:0.17825"
+         x="810.08368"
+         y="258.92072">reset orders of rare haps, rare-hap sorting</tspan></text>
   </g>
 </svg>
