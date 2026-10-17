@@ -1,16 +1,9 @@
 import numpy as np
 
 class Sparse_PBWT:
-    def __init__(self):
-        self.HvarRef = np.array([
-            [0,1,1,0,0,1,1,1,0],
-            [1,1,1,0,0,0,1,1,0],
-            [0,1,0,0,0,1,0,0,0],
-            [0,0,0,0,0,0,1,0,0],
-            [1,1,0,0,0,0,1,1,1],
-            [0,1,1,0,0,1,0,0,0]
-        ])
-        self.sparse_maf = 0.3
+    def __init__(self, HvarRef, sparse_maf):
+        self.HvarRef = HvarRef
+        self.sparse_maf = sparse_maf
 
         self.n_tot_sites, self.n_ref_haps = self.HvarRef.shape
 
@@ -170,5 +163,17 @@ class Sparse_PBWT:
         
 
 if __name__ == "__main__":
-    s_pbwt = Sparse_PBWT()
+
+    HvarRef = np.array([
+        [0,1,1,0,0,1,1,1,0],
+        [1,1,1,0,0,0,1,1,0],
+        [0,1,0,0,0,1,0,0,0],
+        [0,0,0,0,0,0,1,0,0],
+        [1,1,0,0,0,0,1,1,1],
+        [0,1,1,0,0,1,0,0,0]
+    ])
+
+    sparse_maf = 0.3
+
+    s_pbwt = Sparse_PBWT(HvarRef, sparse_maf)
     s_pbwt.build_sparsePBWT()
