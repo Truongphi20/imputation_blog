@@ -7,7 +7,7 @@
    viewBox="0 0 234.48162 247.64912"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (1:1.4.4+202605061432+dcaf3e7d9e)"
+   inkscape:version="1.4.3 (1:1.4.3+202512261034+0d15f75042)"
    sodipodi:docname="ref-split_figures.svg"
    inkscape:export-filename="split-ref_sparse-PBWT.png"
    inkscape:export-xdpi="300"
@@ -27,9 +27,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.73883862"
-     inkscape:cx="470.33275"
-     inkscape:cy="392.50791"
+     inkscape:zoom="1.6576409"
+     inkscape:cx="288.96488"
+     inkscape:cy="262.1195"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
@@ -1366,32 +1366,32 @@
     <text
        xml:space="preserve"
        style="font-size:3.18165px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.149141"
-       x="759.47797"
-       y="45.914162"
+       x="763.18219"
+       y="48.03083"
        id="text55-8"><tspan
          sodipodi:role="line"
          id="tspan55-6"
          style="stroke-width:0.149141"
-         x="759.47797"
-         y="45.914162">haplotypes</tspan></text>
+         x="763.18219"
+         y="48.03083">haplotypes</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:3.18165px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.149141"
-       x="748.65613"
-       y="54.378258"
+       x="749.3446"
+       y="56.140129"
        id="text56-8"><tspan
          sodipodi:role="line"
          id="tspan56-8"
          style="stroke-width:0.149141"
-         x="748.65613"
-         y="54.378258">sites</tspan></text>
+         x="749.3446"
+         y="56.140129">variants</tspan></text>
     <path
        style="fill:none;stroke:#000000;stroke-width:0.558363;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-mid:url(#RoundedArrow-2);marker-end:url(#marker57-4)"
-       d="m 752.6435,48.720736 h 11.13137"
+       d="m 756.34769,50.837404 h 11.13137"
        id="path56-4" />
     <path
        style="fill:none;stroke:#000000;stroke-width:0.558363;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-mid:url(#RoundedArrow-2);marker-end:url(#marker57-4)"
-       d="m 752.86178,48.461066 v 11.13137"
+       d="m 756.56597,50.577734 v 11.13137"
        id="path58-3" />
     <rect
        style="fill:#f6ffd5;fill-opacity:0.917647;stroke:none;stroke-width:0.264999;stroke-linecap:round;paint-order:stroke fill markers"
@@ -2157,22 +2157,22 @@
       <rect
          style="fill:#ffd8d8;fill-opacity:0.917647;stroke:#000000;stroke-width:0.162;stroke-linecap:round;stroke-dasharray:none;paint-order:stroke fill markers"
          id="rect371"
-         width="6.7103329"
-         height="6.2006359"
-         x="462.67697"
-         y="21.929745"
+         width="13.681318"
+         height="6.2893353"
+         x="456.14948"
+         y="19.635677"
          ry="0" />
       <text
          xml:space="preserve"
          style="font-size:3.18165px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.149141"
          x="480.45111"
-         y="25.993736"
+         y="23.877068"
          id="text372"><tspan
            sodipodi:role="line"
            id="tspan372"
            style="stroke-width:0.149141"
            x="480.45111"
-           y="25.993736">rare variants</tspan></text>
+           y="23.877068">rare variants</tspan></text>
     </g>
     <path
        style="fill:#de8787;stroke:#008080;stroke-width:0.707941;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#ArrowWide-6)"
@@ -5816,7 +5816,7 @@
          y="228.81876">k=3</tspan></text>
     <g
        id="g770"
-       transform="matrix(0.79152581,0,0,0.79152581,852.70923,110.76905)">
+       transform="matrix(0.79152581,0,0,0.79152581,852.82231,110.76905)">
       <g
          id="g769"
          transform="matrix(0.73483496,0,0,0.73483496,8.9657942,20.373941)">
@@ -5861,7 +5861,7 @@
     </g>
     <g
        id="g772"
-       transform="matrix(0.79152581,0,0,0.79152581,865.16544,110.76905)">
+       transform="matrix(0.79152581,0,0,0.79152581,864.61673,110.76905)">
       <g
          id="g771"
          transform="matrix(0.73483496,0,0,0.73483496,20.941195,20.373941)">
@@ -5906,7 +5906,7 @@
     </g>
     <g
        id="g774"
-       transform="matrix(0.79152581,0,0,0.79152581,840.93201,110.76905)">
+       transform="matrix(0.79152581,0,0,0.79152581,840.98044,110.76905)">
       <g
          id="g773"
          transform="matrix(0.73483496,0,0,0.73483496,32.885373,20.373941)">
@@ -6007,7 +6007,7 @@
     </g>
     <g
        id="g778"
-       transform="matrix(0.79152581,0,0,0.79152581,801.31,110.76905)"
+       transform="matrix(0.79152581,0,0,0.79152581,801.4339,110.76905)"
        style="stroke-width:0.194425">
       <g
          id="g777"
@@ -6054,7 +6054,7 @@
     </g>
     <g
        id="g780"
-       transform="matrix(0.79152581,0,0,0.79152581,834.78898,110.76905)">
+       transform="matrix(0.79152581,0,0,0.79152581,834.38519,110.76905)">
       <g
          id="g779"
          transform="matrix(0.73483496,0,0,0.73483496,68.093956,20.373941)">
@@ -6144,7 +6144,7 @@
     </g>
     <g
        id="g784"
-       transform="matrix(0.79152581,0,0,0.79152581,808.45314,110.45733)">
+       transform="matrix(0.79152581,0,0,0.79152581,808.25381,110.45733)">
       <g
          id="g783"
          transform="matrix(0.73483496,0,0,0.73483496,83.190375,20.767761)">
@@ -6189,7 +6189,7 @@
     </g>
     <g
        id="g786"
-       transform="matrix(1.5718413,0,0,1.5718413,131.05921,97.12288)">
+       transform="matrix(1.5718413,0,0,1.5718413,131.40575,97.12288)">
       <g
          id="g785"
          transform="matrix(0.37003789,0,0,0.37003789,458.96627,18.94127)"
@@ -7080,7 +7080,7 @@
          id="tspan909">distinguishing common and rare haps</tspan></text>
     <g
        id="g911"
-       transform="matrix(0.81675941,0,0,0.81675941,866.11957,54.551999)">
+       transform="matrix(0.81675941,0,0,0.81675941,865.4999,54.551999)">
       <g
          id="g910"
          transform="matrix(0.73483496,0,0,0.73483496,8.9657942,20.373941)">
@@ -7125,7 +7125,7 @@
     </g>
     <g
        id="g913"
-       transform="matrix(0.81675941,0,0,0.81675941,870.26395,54.551999)">
+       transform="matrix(0.81675941,0,0,0.81675941,870.03383,54.551999)">
       <g
          id="g912"
          transform="matrix(0.73483496,0,0,0.73483496,20.941195,20.373941)">
@@ -7170,7 +7170,7 @@
     </g>
     <g
        id="g915"
-       transform="matrix(0.81675941,0,0,0.81675941,824.1413,54.551999)">
+       transform="matrix(0.81675941,0,0,0.81675941,824.49093,54.551999)">
       <g
          id="g914"
          transform="matrix(0.73483496,0,0,0.73483496,32.885373,20.373941)">
@@ -7271,7 +7271,7 @@
     </g>
     <g
        id="g919"
-       transform="matrix(0.81675941,0,0,0.81675941,798.45028,54.551999)"
+       transform="matrix(0.81675941,0,0,0.81675941,798.47764,54.551999)"
        style="stroke-width:0.194425">
       <g
          id="g918"
@@ -7318,7 +7318,7 @@
     </g>
     <g
        id="g921"
-       transform="matrix(0.81675941,0,0,0.81675941,802.54847,54.551999)">
+       transform="matrix(0.81675941,0,0,0.81675941,802.89147,54.551999)">
       <g
          id="g920"
          transform="matrix(0.73483496,0,0,0.73483496,68.093956,20.373941)">
@@ -7408,7 +7408,7 @@
     </g>
     <g
        id="g925"
-       transform="matrix(0.81675941,0,0,0.81675941,812.15526,54.230343)">
+       transform="matrix(0.81675941,0,0,0.81675941,812.03375,54.230343)">
       <g
          id="g924"
          transform="matrix(0.73483496,0,0,0.73483496,83.190375,20.767761)">
@@ -7453,7 +7453,7 @@
     </g>
     <g
        id="g927"
-       transform="matrix(1.6219511,0,0,1.6219511,121.51705,40.470794)">
+       transform="matrix(1.6219511,0,0,1.6219511,121.24448,40.470794)">
       <g
          id="g926"
          transform="matrix(0.37003789,0,0,0.37003789,458.96627,18.94127)"
@@ -7508,7 +7508,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g938"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,144.13)"
          id="g937"
@@ -7606,7 +7606,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g952"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,144.13)"
          id="g951"
@@ -7620,7 +7620,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g954"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,156.085)"
          id="g953"
@@ -7715,7 +7715,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g968"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,156.085)"
          id="g967"
@@ -7765,7 +7765,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g974"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,168.04)"
          id="g973"
@@ -7863,7 +7863,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g988"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,168.04)"
          id="g987"
@@ -7877,7 +7877,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g990"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,179.995)"
          id="g989"
@@ -7975,7 +7975,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g1004"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,179.995)"
          id="g1003"
@@ -8025,7 +8025,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g1010"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,191.95)"
          id="g1009"
@@ -8137,7 +8137,7 @@
     <g
        style="fill:#000000;fill-opacity:1"
        id="g1026"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,191.95)"
          id="g1025"
@@ -8151,7 +8151,7 @@
     <g
        style="fill:#ff0000;fill-opacity:1"
        id="g1028"
-       transform="matrix(0.47837485,0,0,0.47837485,789.16583,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,788.63666,30.989532)">
       <g
          transform="translate(243.357,203.906)"
          id="g1027"
@@ -8263,7 +8263,7 @@
     <g
        style="fill:#ff0000;fill-opacity:1"
        id="g1044"
-       transform="matrix(0.47837485,0,0,0.47837485,724.60709,30.989532)">
+       transform="matrix(0.47837485,0,0,0.47837485,724.07792,30.989532)">
       <g
          transform="translate(362.908,203.906)"
          id="g1043"
@@ -8323,7 +8323,7 @@
          id="tspan1049">rare-hap sorting</tspan></text>
     <g
        id="g1052"
-       transform="matrix(0.8559978,0,0,0.8559978,850.58043,-8.9070369)">
+       transform="matrix(0.8559978,0,0,0.8559978,850.08248,-8.9070369)">
       <g
          id="g1051"
          transform="matrix(0.73483496,0,0,0.73483496,8.9657942,20.373941)">
@@ -8413,7 +8413,7 @@
     </g>
     <g
        id="g1056"
-       transform="matrix(0.8559978,0,0,0.8559978,850.41053,-8.9070369)">
+       transform="matrix(0.8559978,0,0,0.8559978,850.29477,-8.9070369)">
       <g
          id="g1055"
          transform="matrix(0.73483496,0,0,0.73483496,32.885373,20.373941)">
@@ -8514,7 +8514,7 @@
     </g>
     <g
        id="g1060"
-       transform="matrix(0.8559978,0,0,0.8559978,796.28289,-8.9070369)"
+       transform="matrix(0.8559978,0,0,0.8559978,796.0541,-8.9070369)"
        style="stroke-width:0.194425">
       <g
          id="g1059"
@@ -8561,7 +8561,7 @@
     </g>
     <g
        id="g1062"
-       transform="matrix(0.8559978,0,0,0.8559978,827.41175,-8.9070369)">
+       transform="matrix(0.8559978,0,0,0.8559978,827.0521,-8.9070369)">
       <g
          id="g1061"
          transform="matrix(0.73483496,0,0,0.73483496,68.093956,20.373941)">
@@ -8606,7 +8606,7 @@
     </g>
     <g
        id="g1064"
-       transform="matrix(0.8559978,0,0,0.8559978,813.44568,-8.9070369)">
+       transform="matrix(0.8559978,0,0,0.8559978,813.2605,-8.9070369)">
       <g
          id="g1063"
          transform="matrix(0.73483496,0,0,0.73483496,68.093956,20.373941)">
@@ -8651,7 +8651,7 @@
     </g>
     <g
        id="g1066"
-       transform="matrix(0.8559978,0,0,0.8559978,793.70144,-9.244146)">
+       transform="matrix(0.8559978,0,0,0.8559978,793.4422,-9.244146)">
       <g
          id="g1065"
          transform="matrix(0.73483496,0,0,0.73483496,83.190375,20.767761)">
@@ -8696,7 +8696,7 @@
     </g>
     <g
        id="g1068"
-       transform="matrix(1.6998722,0,0,1.6998722,71.082366,-23.664727)">
+       transform="matrix(1.6998722,0,0,1.6998722,70.677381,-23.664727)">
       <g
          id="g1067"
          transform="matrix(0.37003789,0,0,0.37003789,458.96627,18.94127)"
