@@ -38,13 +38,25 @@ Whole reference panel (`--reference`) is read for indexing. Variants are categor
 \text{MAF} = \min\left( \frac{\text{AC}}{\text{AN}}, \frac{\text{AN} - \text{AC}}{\text{AN}} \right)
 ```
 
-Meanwhile, the map file provides genetic distances for variants in the panel. Initially, variants sharing the same position defined in the map file are assigned distance (centimorgan - cM) directly. Otherwise, depending to relative positions of variants in the panel against the position range in the map file, genetic distance are interpolated perspectively.
+Meanwhile, the map file provides genetic distances for variants in the panel. Initially, variants sharing the same position defined in the map file are assigned distance (centimorgan - cM) directly. Otherwise, depending to positions of variants in the panel compared with the position range in the map file, genetic distance are interpolated perspectively, which listed in [](#interpolate-geno-dis).
 
-| Relative position  |   Interpolate formula   |   Note            |
-| :---------------   | :--------------------   | :---------------- |
-| On the left of the map position range  |                 |               |
-| Within the map position range          |                 |               |
-| On the right of the map position range |                 |               | 
+:::{table} Interpolate genetic distances
+:label: interpolate-geno-dis
+:align: center
+| Residue condition  |   Interpolate formula   |
+| :---------------   | :--------------------   |
+| $p_k < P_0$  |  $ \Large \frac{C_0 - c_k}{P_0 - p_k} = \frac{C_M - C_0}{P_M - P_0}$  |
+| $P_{(n-1)} < p_k < P_n$   |  $ \Large \frac{c_k - C_{(n-1)}}{p_k - P_{(n-1)}} = \frac{C_n - C_{(n-1)}}{P_n - P_{(n-1)}}$  |
+| $P_M < p_k$ | $ \Large \frac{c_k - C_M}{p_k - P_M} = \frac{C_M - C_0}{P_M - P_0}$ |
+
+:::
+
+Notation:
+- $p_k$, $c_k$: Current position and derived genetic distance of current variant $k$ in the panel.
+- $P_0$, $C_0$: The first position and corresponding distance in the map file. 
+- $P_M$, $C_M$: The last position and corresponding distance in the map file.
+- $P_{(n-1)}$, $P_n$: The nearest left and right positions in the map file of current variant $k$.   
+- $C_{(n-1)}$, $C_n$: The corresponding distances of the two nearest neighbours.  
 
 ### Sparse PBWT
 
