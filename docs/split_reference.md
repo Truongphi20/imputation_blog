@@ -38,6 +38,14 @@ Whole reference panel (`--reference`) is read for indexing. Variants are categor
 \text{MAF} = \min\left( \frac{\text{AC}}{\text{AN}}, \frac{\text{AN} - \text{AC}}{\text{AN}} \right)
 ```
 
+Meanwhile, the map file provides genetic distances for variants in the panel. Initially, variants sharing the same position defined in the map file are assigned distance (centimorgan - cM) directly. Otherwise, depending to relative positions of variants in the panel against the position range in the map file, genetic distance are interpolated perspectively.
+
+| Relative position  |   Interpolate formula   |   Note            |
+| :---------------   | :--------------------   | :---------------- |
+| On the left of the map position range  |                 |               |
+| Within the map position range          |                 |               |
+| On the right of the map position range |                 |               | 
+
 ### Sparse PBWT
 
 ![](./static/split-ref_sparse-PBWT.png)
