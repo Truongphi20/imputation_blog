@@ -27,15 +27,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.6576409"
-     inkscape:cx="353.21281"
-     inkscape:cy="318.52496"
+     inkscape:zoom="0.82882045"
+     inkscape:cx="186.40949"
+     inkscape:cy="555.00561"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
      inkscape:window-y="27"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g373"
+     inkscape:current-layer="layer1"
      inkscape:export-bgcolor="#ffffffff"
      showguides="true" />
   <defs
@@ -2128,29 +2128,51 @@
            id="id-bb7bf364-c212-42c4-aa5f-cd49a5e24edc" />
       </g>
     </g>
-    <g
-       id="g373"
-       transform="translate(354.63451,39.249089)">
-      <text
-         xml:space="preserve"
-         style="font-size:3.18165px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.149141"
-         x="442.59998"
-         y="25.635176"
-         id="text371"><tspan
-           sodipodi:role="line"
-           id="tspan371"
-           style="stroke-width:0.149141"
-           x="442.59998"
-           y="25.635176">common variants</tspan></text>
-      <rect
-         style="fill:#f6ffd5;fill-opacity:0.917647;stroke:#000000;stroke-width:0.162;stroke-linecap:round;stroke-dasharray:none;paint-order:stroke fill markers"
-         id="rect370"
-         width="13.573746"
-         height="6.0410213"
-         x="414.89709"
-         y="22.178434"
-         ry="0" />
-    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:3.18165px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.149141"
+       x="797.2345"
+       y="64.884262"
+       id="text371"><tspan
+         sodipodi:role="line"
+         id="tspan371"
+         style="stroke-width:0.149141"
+         x="797.2345"
+         y="64.884262">common variants</tspan></text>
+    <rect
+       style="fill:#f6ffd5;fill-opacity:0.917647;stroke:#000000;stroke-width:0.162;stroke-linecap:round;stroke-dasharray:none;paint-order:stroke fill markers"
+       id="rect370"
+       width="13.573746"
+       height="6.0410213"
+       x="769.53162"
+       y="61.427525"
+       ry="0" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.80471px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.178346"
+       x="836.52185"
+       y="198.71487"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="fill:#000000;stroke-width:0.178346"
+         x="836.52185"
+         y="198.71487">rare haps</tspan></text>
+    <path
+       style="fill:#cccccc;stroke:#666666;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:0.264583, 0.264583;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 779.30676,203.0543 48.32325,-5.26728"
+       id="path2"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#cccccc;stroke:#666666;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:0.264583, 0.264583;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 793.87157,203.174 33.95797,-5.42689"
+       id="path3"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#cccccc;stroke:#666666;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:0.264583, 0.264583;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 808.35658,203.29371 19.35324,-5.54659"
+       id="path4"
+       sodipodi:nodetypes="cc" />
     <g
        id="g372"
        transform="translate(313.48627,52.289915)">
