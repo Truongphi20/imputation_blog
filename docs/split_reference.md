@@ -68,17 +68,17 @@ Notation:
 (sparse-pbwt)=
 ### Sparse PBWT
 
-The process of building PBWT for whole variants in the panel is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT [@durbinEfficientHaplotypeMatching2014] with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
+The process of building the PBWT for all variants in the panel is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of the original PBWT [@durbinEfficientHaplotypeMatching2014], with modifications in how it treats common and rare variants across different haplotype scales. An illustration of the sparse PBWT is shown in the following figure.
 
 ![](./static/split-ref_sparse-PBWT.png)
 
-Firstly, the variants in the genotype matrix are divided into segments of consecutive common and rare variants. On the haplotype (hap) axis, rare haps at a rare variant segment are haplotypes those obtain at least one rare allele from the beginning of the segment to the last variant in the genotype matrix. Rare alleles at a variant are either reference (`0`) or alternative (`1`) alleles, which occupied less proportion the other. For instance, hap $5,1,6$ at $k=2$ on the diagram.
+First, the variants in the genotype matrix are divided into segments of consecutive common and rare variants. Along the haplotype axis, rare haplotypes within a rare variant segment are those that carry at least one rare allele from the start of the segment up to the last variant in the genotype matrix. A rare allele at a given variant is defined as the minority allele, whether reference (`0`) or alternative (`1`), that appears less frequently than the other. For example, haplotypes $5$, $1$, and $6$ at $k=2$ in the diagram exhibit this.
 
-The process for sparse PBWT is performed by sorting of haps at each variant while the cursor walks through all variants in the dataset. Simmilar to original PBWT algorithm, sorting is simply reordering current hap positions according to genotypes at the current variant, where haps possessing reference allele goes first and alternative allele carriers goes latter. Depending on variant-type (common or rare) zones, the sorting scale is different.
+The sparse PBWT process sorts the haplotypes at each variant as the cursor traverses all variants in the dataset. Similar to the original PBWT algorithm, sorting simply reorders current haplotype positions according to their genotypes at the active variant, placing reference allele carriers first and alternative allele carriers last. Depending on whether the variant is in a common or rare zone, the sorting scale changes.
 
-When the cursor performs sorting haps at variants in common zones, all haps are reordered, such as where $k=0,1,4,5$ on the diagram. However, sorting only performed on rare-hap position once the cursor moves into rare zones. Noticeably, rare haps at the start of rare-variant blocks ($k=2$) are previously repositioned by original indices before really conducting sorting. Once rare haps are sorted by the end of rare-variant segments, rare haps are separated and placed after common haps, for example $k=3$ on the diagram.
+When sorting haplotypes at variants in common zones, all haplotypes are reordered (e.g., at $k=0, 1, 4,$ and $5$ in the diagram). However, sorting is only performed on rare-hap positions once the cursor moves into rare zones. Notably, rare haplotypes at the start of rare-variant blocks (e.g, at $k=2$) are reset to their original indices before sorting is conducted. Once sorted by the end of the rare-variant segment, these rare haplotypes are separated and placed after the common haplotypes (as seen at $k=3$ in the diagram).
 
-The comprehensive code of this process specifies in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py). 
+The comprehensive code for this process can be found in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py).
 
 ## Summary
 
