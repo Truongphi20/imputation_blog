@@ -20,8 +20,10 @@ project:
       file: docs/index.md
     - title: Chunking
       file: docs/chunk.md 
+    - title: Reference splitting
+      file: docs/split_reference.md   
     - title: Concordance
-      file: docs/concordance_header.md  
+      file: docs/concordance_header.md
 
     
 site:
