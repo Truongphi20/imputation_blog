@@ -7,7 +7,7 @@ numbering:
 
 ## Introduction
 
-To prepare for later imputation step, whose accuracy primarily relies on the reference panel, qualified haplotypes will be selected into a custom panel. In which, demanding of highly identical-by-decent (IBD) haplotypes against samples imputed is very crucial. That leads to this reference preperation, where reference panel is tucked in a data structure which powers searching highly matching haplotypes in computational linear complexity [@rubinacciGenotypeImputationMethods2020].            
+To prepare for the subsequent imputation step, whose accuracy primarily relies on the reference panel, qualified haplotypes are selected for a custom panel. Here, identifying highly identical-by-descent (IBD) haplotypes for the imputed samples is crucial. This leads to reference preparation, where the reference panel is stored in a data structure that powers the search for highly matching haplotypes in computational linear complexity [@rubinacciGenotypeImputationMethods2020].
 
 :::{tip} Tutorial command
 
