@@ -29,11 +29,14 @@ Command explanation:
 :::
 ## Method
 
+Overall, the reference panel and genetic map files are [read by GLIMPSE2](#reading-inputs) to initialise a data structrure where variants in the panel are categoried and assigned genetic distance according to the map file. From that token, a [sparse Positional Burrows-Wheeler Transform (PBWT)](#sparse-pbwt) is prepared for querying samples in the next core imputation process.
 
+The the end, the data struture including PBWT accessory data, genetic distance, and region information is written down to a binary format featuring accessibility in the next step.    
 
+(reading-inputs)=
 ### Reading inputs
 
-Whole reference panel (`--reference`) is read for indexing. Variants are categorized as either common or rare variants, which derived from the number of alternative allele (`AC` field), and the count of reference allele (`AN` field) on each variant. Specifically, a common variant is identified when its Minor Allele Frequency (MAF), Equation [](#maf-func), is equal or greater than the spare value (defined by `--sparse-maf` parameter, defaults 0.001). Reversely, it is determined as a rare variant.
+Whole variants in reference panel (`--reference`) is read. Variants are categorized as either common or rare variants, which derived from the number of alternative allele (`AC` field), and the count of reference allele (`AN` field) on each variant. Specifically, a common variant is identified when its Minor Allele Frequency (MAF), Equation [](#maf-func), is equal or greater than the spare value (defined by `--sparse-maf` parameter, defaults 0.001). Reversely, it is determined as a rare variant.
 
 ```{math}
 :label: maf-func
@@ -60,9 +63,10 @@ Notation:
 - $P_{(n-1)}$, $P_n$: The nearest left and right positions in the map file of current variant $k$.   
 - $C_{(n-1)}$, $C_n$: The corresponding distances of the two nearest neighbours.  
 
+(sparse-pbwt)=
 ### Sparse PBWT
 
-The process of building PBWT for whole variants is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
+The process of building PBWT for whole variants in the panel is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT [@durbinEfficientHaplotypeMatching2014] with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
 
 ![](./static/split-ref_sparse-PBWT.png)
 
