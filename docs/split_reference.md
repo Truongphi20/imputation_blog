@@ -81,3 +81,7 @@ When the cursor performs sorting haps at variants in common zones, all haps are 
 The comprehensive code of this process specifies in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py). 
 
 ## Summary
+
+In conclusion, indexing reference panel using spare PBWT frosters query ability and enhancing accuracy by able to mitigate effects of rare variants which contributes to uncertainty in the latter imputation process.
+
+Noticeably, the regions provided in the command, and genetic distances do not directly affect the reference preparation. However, these are important information carried in the binary output to specify regions while performing imputation.
