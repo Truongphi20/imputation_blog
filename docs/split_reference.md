@@ -29,7 +29,7 @@ Command explanation:
 :::
 ## Method
 
-Overall, the reference panel and genetic map files are [read by GLIMPSE2](#reading-inputs) to initialise a data structrure where variants in the panel are categoried and assigned genetic distance according to the map file. From that token, a [sparse Positional Burrows-Wheeler Transform (PBWT)](#sparse-pbwt) is prepared for querying samples in the next core imputation process.
+Overall, the reference panel and genetic map files are [read by GLIMPSE2](#reading-inputs) to initialise a data structrure where variants in the panel are categoried and assigned genetic distance according to the map file. From that token, a [sparse Positional Burrows-Wheeler Transform (PBWT)](#sparse-pbwt) is prepared for querying a custom panel, in which variation from minor variants is alleviated enhancing accuracy for the next core imputation process.
 
 By the end, the data struture including PBWT accessory data, genetic distance, and region information is written down to a binary format featuring accessibility in the next step.    
 
