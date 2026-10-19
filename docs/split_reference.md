@@ -38,19 +38,19 @@ Finally, the data structure including PBWT auxiliary data, genetic distances, an
 (reading-inputs)=
 ### Reading inputs
 
-Whole variants in reference panel (`--reference`) is read. Variants are categorized as either common or rare variants, which derived from the number of alternative allele (`AC` field), and the count of reference allele (`AN` field) on each variant. Specifically, a common variant is identified when its Minor Allele Frequency (MAF), Equation [](#maf-func), is equal or greater than the spare value (defined by `--sparse-maf` parameter, defaults 0.001). Reversely, it is determined as a rare variant.
+All variants in the reference panel (`--reference`) are read. Variants are categorized as either common or rare, based on the number of alternative alleles (`AC` field) and the count of reference alleles (`AN` field) for each variant. Specifically, a variant is classified as common when its Minor Allele Frequency (MAF), see Equation [](#maf-func), is greater than or equal to the threshold defined by the `--sparse-maf` parameter (defaulting to 0.001). Conversely, it is designated as a rare variant.
 
 ```{math}
 :label: maf-func
 \text{MAF} = \min\left( \frac{\text{AC}}{\text{AN}}, \frac{\text{AN} - \text{AC}}{\text{AN}} \right)
 ```
 
-Meanwhile, the map file provides genetic distances for variants in the panel. Initially, variants sharing the same position defined in the map file are assigned distance (centimorgan - cM) directly. Otherwise, depending to positions of variants in the panel compared with the position range in the map file, genetic distance are interpolated perspectively, which listed in [](#interpolate-geno-dis).
+Meanwhile, the map file provides genetic distances for variants in the panel. Initially, variants sharing the exact positions defined in the map file are directly assigned their genetic distances (in centimorgans, cM). Otherwise, depending on the variant position relative to the position range in the map file, genetic distances are interpolated respectively, as listed in [](#interpolate-geno-dis).
 
 :::{table} Interpolate genetic distances
 :label: interpolate-geno-dis
 :align: center
-| Residue condition  |   Interpolate formula   |
+| Position condition  |   Interpolation formula   |
 | :---------------   | :--------------------   |
 | $p_k < P_0$  |  $ \Large \frac{C_0 - c_k}{P_0 - p_k} = \frac{C_M - C_0}{P_M - P_0}$  |
 | $P_0 < p_k < P_M$   |  $ \Large \frac{c_k - C_{(n-1)}}{p_k - P_{(n-1)}} = \frac{C_n - C_{(n-1)}}{P_n - P_{(n-1)}}$  |
