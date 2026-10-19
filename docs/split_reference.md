@@ -82,6 +82,6 @@ The comprehensive code for this process can be found in the script [sparse_pbwt.
 
 ## Summary
 
-In conclusion, indexing reference panel using spare PBWT frosters query ability and enhancing accuracy by able to mitigate effects of rare variants which contributes to uncertainty in the latter imputation process.
+In conclusion, indexing the reference panel using a sparse PBWT fosters query capability and enhances accuracy by mitigating the effects of rare variants, which can otherwise contribute to uncertainty in downstream imputation steps.
 
-Noticeably, the regions provided in the command, and genetic distances do not directly affect the reference preparation. However, these are important information carried in the binary output to specify regions while performing imputation.
+Notably, the regions provided in the command and the genetic distances do not directly affect the reference preparation process itself. However, this critical information is stored in the binary output to specify regions for imputation performing.
