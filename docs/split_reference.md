@@ -29,6 +29,8 @@ Command explanation:
 :::
 ## Method
 
+
+
 ### Reading inputs
 
 Whole reference panel (`--reference`) is read for indexing. Variants are categorized as either common or rare variants, which derived from the number of alternative allele (`AC` field), and the count of reference allele (`AN` field) on each variant. Specifically, a common variant is identified when its Minor Allele Frequency (MAF), Equation [](#maf-func), is equal or greater than the spare value (defined by `--sparse-maf` parameter, defaults 0.001). Reversely, it is determined as a rare variant.
@@ -60,7 +62,7 @@ Notation:
 
 ### Sparse PBWT
 
-In the current setup, the identical new sparse PBWT is performed for whole variants in the reference panel for each input region. The process is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
+The process of building PBWT for whole variants is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
 
 ![](./static/split-ref_sparse-PBWT.png)
 
