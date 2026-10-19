@@ -46,7 +46,7 @@ Meanwhile, the map file provides genetic distances for variants in the panel. In
 | Residue condition  |   Interpolate formula   |
 | :---------------   | :--------------------   |
 | $p_k < P_0$  |  $ \Large \frac{C_0 - c_k}{P_0 - p_k} = \frac{C_M - C_0}{P_M - P_0}$  |
-| $P_{(n-1)} < p_k < P_n$   |  $ \Large \frac{c_k - C_{(n-1)}}{p_k - P_{(n-1)}} = \frac{C_n - C_{(n-1)}}{P_n - P_{(n-1)}}$  |
+| $P_0 < p_k < P_M$   |  $ \Large \frac{c_k - C_{(n-1)}}{p_k - P_{(n-1)}} = \frac{C_n - C_{(n-1)}}{P_n - P_{(n-1)}}$  |
 | $P_M < p_k$ | $ \Large \frac{c_k - C_M}{p_k - P_M} = \frac{C_M - C_0}{P_M - P_0}$ |
 
 :::
@@ -60,12 +60,16 @@ Notation:
 
 ### Sparse PBWT
 
+In the current setup, the identical new sparse PBWT is performed for whole variants in the reference panel for each input region. The process is based on [Algorithm 1](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_12.html) of genuine PBWT with modifying on treating common and rare variants at different scale of haplotypes. The demo of sparse PBWT is illustrated by the following figure.  
+
 ![](./static/split-ref_sparse-PBWT.png)
 
 Firstly, the variants in the genotype matrix are divided into segments of consecutive common and rare variants. On the haplotype (hap) axis, rare haps at a rare variant segment are haplotypes those obtain at least one rare allele from the beginning of the segment to the last variant in the genotype matrix. Rare alleles at a variant are either reference (`0`) or alternative (`1`) alleles, which occupied less proportion the other. For instance, hap $5,1,6$ at $k=2$ on the diagram.
 
-The process for sparse-PBWT is performed by sorting of haps at each variant while the cursor walks through all variants in the dataset. Simmilar to original PBWT algorithm, sorting is simply reordering current hap positions according to genotypes at the current variant, where haps possessing reference allele goes first and alternative allele carriers goes latter. Depending on variant-type (common or rare) zones, the sorting scale is different.
+The process for sparse PBWT is performed by sorting of haps at each variant while the cursor walks through all variants in the dataset. Simmilar to original PBWT algorithm, sorting is simply reordering current hap positions according to genotypes at the current variant, where haps possessing reference allele goes first and alternative allele carriers goes latter. Depending on variant-type (common or rare) zones, the sorting scale is different.
 
-When the cursor performs sorting haps at variants in common zones, all haps are reordered, such as where $k=0,1,4,5$ on the diagram. However, sorting only performed on rare-hap position once the cursor moves into rare zones. Noticeably, rare haps at the start of rare-variant blocks ($k=2$) are previously repositioned by original indices before really conducting sorting. Once rare haps are sorted by the end of rare-variant segments, rare haps are separated and placed after common haps, for example $k=3$ on the diagram.       
+When the cursor performs sorting haps at variants in common zones, all haps are reordered, such as where $k=0,1,4,5$ on the diagram. However, sorting only performed on rare-hap position once the cursor moves into rare zones. Noticeably, rare haps at the start of rare-variant blocks ($k=2$) are previously repositioned by original indices before really conducting sorting. Once rare haps are sorted by the end of rare-variant segments, rare haps are separated and placed after common haps, for example $k=3$ on the diagram.
+
+The comprehensive code of this process specifies in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py). 
 
 ## Summary
