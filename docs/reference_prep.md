@@ -3,7 +3,7 @@ numbering:
     math: true
 ---
 
-# Reference splitting
+# Panel Preparation
 
 ## Introduction
 

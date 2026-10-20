@@ -20,8 +20,10 @@ project:
       file: docs/index.md
     - title: Chunking
       file: docs/chunk.md 
-    - title: Reference splitting
-      file: docs/split_reference.md   
+    - title: Panel Preparation
+      file: docs/reference_prep.md
+    - title: Imputation
+      file: docs/imputation.md   
     - title: Concordance
       file: docs/concordance_header.md
 
