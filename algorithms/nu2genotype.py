@@ -34,6 +34,13 @@ class Nu2genotype:
                     self.brc[ii, m] += self.log10_err_div_three(qual)*n_identical_reads
                     self.brc[m,ii] = self.brc[ii, m]
 
+    def genotype_likelihood(self, ref_allele, alt_allele):
+        ref_homo = self.brc[ref_allele, ref_allele]
+        het = self.brc[ref_allele, alt_allele]
+        alt_homo = self.brc[alt_allele, alt_allele]
+
+        return {"ref_homo": ref_homo, "het": het, "alt_homo": alt_homo}
+
     
 
 
@@ -44,3 +51,13 @@ if __name__ == "__main__":
     base_handler = Nu2genotype(base_stack, q_scores)
     base_handler.read_base_stack()
     print("Contingency table: \n", base_handler.brc)
+
+    ## Estimate genotype likelihood (GL)
+    ref_allele = 2
+    alt_allele = 1
+    res = base_handler.genotype_likelihood(ref_allele, alt_allele)
+    
+    print("GL of G/G: ", res["ref_homo"])
+    print("GL of G/C: ", res["het"])
+    print("GL of C/C: ", res["alt_homo"])
+
