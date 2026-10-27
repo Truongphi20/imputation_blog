@@ -15,6 +15,41 @@ class Selection:
         ]
 
         self.n_tar_haps = 2
+        self.major_alleles = [1, 1, 0, 0, 1, 0]
+        self.rareTarHaps = []
+        self.pbwt_array_A = [3, 4, 8, 0, 7, 6, 2, 5, 1]
+        self.pbwt_small_A = []
+        self.pbwt_small_B = []
+        self.pbwt_small_V = []
+
+        self.SvarTar = [[],[],[1,5],[6],[],[]]
+
+
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:632
+    def init_rare(self, k, l):
+        A_small_idx_size = len(self.A_small_idx[l])
+
+        self.pbwt_small_A = [0 for _ in range(A_small_idx_size)]
+        for i in range(len(self.A_small_idx[l]))
+            self.pbwt_small_A[i] = self.pbwt_array_A[self.A_small_idx[l][i]]
+        
+        self.pbwt_small_B [0 for _ in range(A_small_idx_size)]
+        self.pbwt_small_V [0 for _ in range(A_small_idx_size+1)]
+
+        if A_small_idx_size <= 0:
+            return
+        
+        for kk in range(k, self.n_tot_sites):
+            if (self.flag_common[kk]):
+                break
+            self.rareTarHaps.extend(self.SvarTar[kk])
+
+        self.rareTarHaps = sorted(list(set(self.rareTarHaps)))
+        
+        for id_rare in range(len(self.rareTarHaps)):
+            htr = self.rareTarHaps[id_rare]
+            
+
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:562
     def init_common(self, k, l, prev_ref_rac_l_com):
@@ -29,6 +64,8 @@ class Selection:
     def select(self):
         ref_rac_l_com = 0
         prev_ref_rac_l_com = 0
+        ref_rac_l_rare=0
+        prev_ref_rac_l_rare=0
         l_hq = 0
         last_k = -1
         for k in range(self.n_tot_sites):
@@ -42,7 +79,12 @@ class Selection:
                 l_hq += 1
 
             else:
-                pass
+                if (last_k<0) or flag_common[last_k]:
+                    self.init_rare(k,l_hq) 
+                ref_rac_l_rare = self.vec_pos[k]["cref"] if self.major_alleles[k] else (len(A_small_idx[l_hq]) - self.vec_pos[k]["calt"])
+                # read_small_pbwt_av(pY, ref_rac_l_rare,rareTarHaps.size())
+                # select_rare_pd_fg(k, ref_rac_l_rare)
+                prev_ref_rac_l_rare = ref_rac_l_rare
             
             last_k = k
 
