@@ -1,4 +1,8 @@
 import numpy as np
+import bisect
+import random
+
+random.seed(42)
 
 class Selection:
     def __init__(self):
@@ -14,7 +18,8 @@ class Selection:
             {"cref": 6, "calt": 3},
         ]
 
-        self.n_tar_haps = 2
+        self.n_tar_haps = 4
+        self.n_ref_haps = 6
         self.major_alleles = [1, 1, 0, 0, 1, 0]
         self.rareTarHaps = []
         self.pbwt_array_A = [3, 4, 8, 0, 7, 6, 2, 5, 1]
@@ -23,6 +28,12 @@ class Selection:
         self.pbwt_small_V = []
 
         self.SvarTar = [[],[],[1,5],[6],[],[]]
+        self.f_k = [0 for _ in range(self.n_tar_haps)]
+        self.g_k = [self.n_ref_haps for _ range(self.n_tar_haps)]
+        self.last_reset = [0 for _ in range(self.n_tar_haps)]
+        self.pbwt_index = [random.randint(0, self.n_ref_haps-1) for _ in range(self.n_tar_haps)]
+        self.f_k_small = [0 for _ in range(self.n_tar_haps)]
+        self.g_k_small = [0 for _ in range(self.n_tar_haps)]
 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:632
@@ -48,6 +59,19 @@ class Selection:
         
         for id_rare in range(len(self.rareTarHaps)):
             htr = self.rareTarHaps[id_rare]
+
+            f_dash = bisect.bisect_left(self.A_small_idx[l], self.f_k[htr])
+            g_dash = bisect.bisect_left(self.A_small_idx[l], self.g_k[htr])
+
+            if g_dash <= f_dash:
+                f_dash = 0
+                g_dash = len(A_small_idx[l])
+                self.last_reset[htr] = k
+            
+            self.pbwt_small_index[htr] = bisect.bisect_left(self.A_small_idx[l], self.pbwt_index[htr])
+
+            self.f_k_small[htr] = f_dash
+            self.g_k_small[htr] = g_dash
 
 
 
