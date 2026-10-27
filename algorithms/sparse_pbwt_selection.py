@@ -48,7 +48,7 @@ class Selection:
         
         for id_rare in range(len(self.rareTarHaps)):
             htr = self.rareTarHaps[id_rare]
-            
+
 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:562
@@ -103,9 +103,10 @@ if __name__ == "__main__":
     # [0,1,1,0,0,1,0,0,0] 
 
 
-    # Bam reads for 1 sample:
+    # Bam reads for 2 samples:
     #   |      |    |       |       |         |      <--- variants
-    #  ----------------
-    #         -----------------
-    #             -----------------------
-    #                             ----------------  
+    #  ----------------  S1
+    #         -----------------   S1
+    #             -----------------------  S2
+    #                             ----------------   S2
+    #                    -----------------    S2     
