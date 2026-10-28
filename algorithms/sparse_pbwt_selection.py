@@ -18,7 +18,8 @@ class Selection:
             {"cref": 6, "calt": 3},
         ]
 
-        self.n_tar_haps = 4
+        self.n_tar_samples = 2
+        self.n_tar_haps = self.n_tar_samples * 2
         self.n_ref_haps = 6
         self.major_alleles = [1, 1, 0, 0, 1, 0]
         self.rareTarHaps = []
@@ -41,6 +42,45 @@ class Selection:
         self.length_sel_gf = []
 
         self.pbwt_modulo_cm = 0.1  # default
+        self.tar_hap = [0 for _ in range(self.n_tar_haps)]
+        self.tar_hapid2ind = [0, 0, 1, 1]
+        self.K = 12 # default
+        self.pbwt_modulo_cm = 0.1 # default
+        self.n_com_sites = sum(self.flag_common)
+
+        self.nstored = len(self.pbwt_grp)
+        self._pbwt_states = None
+    
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:306
+    @property
+    def pbwt_states(self):
+        if not self._pbwt_states:
+            self._pbwt_states = []
+            for i in range(self.n_tar_samples):
+                self._pbwt_states.append([])
+                for j in range(self.K):
+                    self._pbwt_states[i].append([])
+        
+        return self._pbwt_states
+
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:289
+    @property
+    def pbwt_grp(self):
+        pbwt_grp = []
+        src = 0
+        for l_all in range(self.n_com_sites):
+            k = self.common2tot[l_all]
+            tmp = round(self.cm_pos[k] / self.pbwt_modulo_cm)
+            if src != tmp:
+                src = tmp
+                if l_hq > 0:
+                    pbwt_grp.append(l_hq)
+        
+        if pbwt_grp[-1] < self.n_com_sites:
+            pbwt_grp.append(n_com_sites_hq)
+        
+        return pbwt_grp
+
 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:632
@@ -80,7 +120,46 @@ class Selection:
             self.f_k_small[htr] = f_dash
             self.g_k_small[htr] = g_dash
 
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:682
+    def selectK(self, htr, pbwt_array, k0, a):
+        sample = self.tar_hapid2ind[htr]
+        pbwt_idx = self.pbwt_index[htr]
+        nh_up = 0
+        nh_down = 0
+        d_up = self.pbwt_index[htr]-self.f_k[htr]
+        d_down = self.g_k[htr]-self.pbwt_index[htr]
 
+        k1 = self.K if k0<=0 else k0
+
+        if (d_up < k1) and (d_down < k1):
+            nh_up = d_up
+            nh_down = d_down
+        
+        elif (d_up >= k1) and (d_down >= k1):
+            nh_up = k1
+            nh_down = k1
+        
+        elif d_up < k1:
+            nh_down += k1-d_up
+        elif d_down < k1:
+            nh_up += k1-d_down
+
+        max_hh = max(nh_up, nh_down)
+        
+        od=0
+        ou=0
+        for o in range(max_hh):
+            if od < nh_down:
+                idx = pbwt_idx + od
+                if (idx < n_ref_haps) and ((idx >= ref_rac_l) == a):
+                    self.pbwt_states[sample][o].append(pbwt_array[idx])
+                    od += 1
+            
+            if ou < nh_up:
+                idx = pbwt_idx-(ou+1)
+                if idx >= 0 and ((idx >= ref_rac_l) == a):
+                    self.pbwt_states[sample][o].append(pbwt_array[idx])
+                    ou += 1
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:562
     def init_common(self, k, l, prev_ref_rac_l_com):
