@@ -34,6 +34,13 @@ class Selection:
         self.pbwt_index = [random.randint(0, self.n_ref_haps-1) for _ in range(self.n_tar_haps)]
         self.f_k_small = [0 for _ in range(self.n_tar_haps)]
         self.g_k_small = [0 for _ in range(self.n_tar_haps)]
+        self.counter_sel_gf = 0
+
+        self.common2tot = [0, 1, 4, 5]
+        self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22]
+        self.length_sel_gf = []
+
+        self.pbwt_modulo_cm = 0.1  # default
 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:632
@@ -65,7 +72,7 @@ class Selection:
 
             if g_dash <= f_dash:
                 f_dash = 0
-                g_dash = len(A_small_idx[l])
+                g_dash = len(self.A_small_idx[l])
                 self.last_reset[htr] = k
             
             self.pbwt_small_index[htr] = bisect.bisect_left(self.A_small_idx[l], self.pbwt_index[htr])
@@ -82,7 +89,37 @@ class Selection:
             f_dash = 0
             g_dash = 0
             idx = 0
-        pass
+            if (j < len(self.rareTarHaps)) and (htr == self.rareTarHaps[j]):
+                idx = self.n_ref_haps - len(self.A_small_idx[l]) + self.pbwt_small_index[self.rareTarHaps[j]]
+                f_dash = 0 if (self.last_reset[htr] >= self.last_rare[htr]) else (self.n_ref_haps - len(self.A_small_idx[l]) + self.f_k_small[self.rareTarHaps[j]])
+                g_dash = self.n_ref_haps - len(self.A_small_idx[l]) + self.g_k_small[self.rareTarHaps[j]]
+
+                if g_dash < f_dash:
+                    self.counter_sel_gf += 1
+                    # selectK(htr, common2tot[l-1], prev_ref_rac_l_com, pbwt_array_A, K, tar_hap[htr])
+                    self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
+
+                    f_dash = 0
+                    g_dash = n_ref_haps
+                    self.last_reset[htr] = k-1
+                
+                j+=1
+            else:
+                idx = self.pbwt_index[htr] - bisect.bisect_left(self.A_small_idx[l], self.pbwt_index[htr])
+                f_dash = self.f_k[htr] - bisect.bisect_left(self.A_small_idx[l], self.f_k[htr])
+                g_dash = self.g_k[htr] - bisect.bisect_left(self.A_small_idx[l], self.g_k[htr])
+
+                if g_dash <= f_dash:
+                    self.counter_sel_gf += 1
+                    if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/5.0:
+                        self.counter_sel_gf += 1
+                        # selectK(htr, common2tot[l-1], prev_ref_rac_l_com, pbwt_array_A, K, tar_hap[htr])
+                        self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
+                    
+                    f_dash = 0
+                    g_dash = self.n_ref_haps - len(self.A_small_idx[l])
+                    self.last_reset[htr] = self.common2tot[l-1]
+
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:317
     def select(self):
