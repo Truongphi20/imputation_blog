@@ -50,6 +50,13 @@ class Selection:
 
         self.nstored = len(self.pbwt_grp)
         self._pbwt_states = None
+        self.Ypacked = [
+            [0, 1], [1, 2], [0, 2], [1, 3], [0, 1], 
+            [1, 1], [0, 3], [1, 2], [0, 1], [1, 2], 
+            [1, 2], [0, 1], [1, 1], [0, 2], [0, 2], 
+            [1, 2], [0, 1], [1, 2], [0, 1], [1, 1], 
+            [0, 2], [1, 2], [0, 3], [1, 1], [0, 1]
+        ]
     
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:306
     @property
