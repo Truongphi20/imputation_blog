@@ -38,6 +38,7 @@ class Selection:
         self.f_k_small = [0 for _ in range(self.n_tar_haps)]
         self.g_k_small = [0 for _ in range(self.n_tar_haps)]
         self.counter_sel_gf = 0
+        self.counter_gf=0
 
         self.common2tot = [0, 1, 4, 5]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22]
@@ -50,6 +51,7 @@ class Selection:
         self.pbwt_modulo_cm = 0.1 # default
         self.n_com_sites = sum(self.flag_common)
 
+        self._pbwt_grp = []
         self.nstored = len(self.pbwt_grp)
         self._pbwt_states = None
         self.Ypacked = [
@@ -60,6 +62,7 @@ class Selection:
             [0, 2], [1, 2], [0, 3], [1, 1], [0, 1]
         ]
         self.HvarTar = np.zeros((self.n_com_sites, self.n_tar_haps))
+        self._pbwt_stored = None
     
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:306
     @property
@@ -76,21 +79,33 @@ class Selection:
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:289
     @property
     def pbwt_grp(self):
-        pbwt_grp = []
-        src = 0
-        for l_all in range(self.n_com_sites):
-            k = self.common2tot[l_all]
-            tmp = round(self.cm_pos[k] / self.pbwt_modulo_cm)
-            if src != tmp:
-                src = tmp
-                if l_hq > 0:
-                    pbwt_grp.append(l_hq)
-        
-        if pbwt_grp[-1] < self.n_com_sites:
-            pbwt_grp.append(n_com_sites_hq)
+        if not self._pbwt_grp:
+            src = 0
+            for l_all in range(self.n_com_sites):
+                k = self.common2tot[l_all]
+                tmp = round(self.cm_pos[k] / self.pbwt_modulo_cm)
+                if src != tmp:
+                    src = tmp
+                    if l_hq > 0:
+                        self._pbwt_grp.append(l_hq)
+            
+            if self._pbwt_grp[-1] < self.n_com_sites:
+                self._pbwt_grp.append(n_com_sites)
         
         return pbwt_grp
 
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:335
+    @property
+    def pbwt_stored(self):
+        if not self._pbwt_stored:
+            self._pbwt_stored = [0 for _ in range(self.n_com_sites)]
+            loffset = 0
+            for idx in range(len(self.pbwt_grp)):
+                state = random.randint(loffset, self.pbwt_grp[idx]-1)
+                self._pbwt_stored[state] = 1
+                loffset=self.pbwt_grp[idx]
+        
+        return self._pbwt_stored
 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:632
@@ -131,7 +146,7 @@ class Selection:
             self.g_k_small[htr] = g_dash
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:682
-    def selectK(self, htr, k0, a):
+    def selectK(self, htr, ref_rac_l, k0, pbwt_array, a):
         sample = self.tar_hapid2ind[htr]
         pbwt_idx = self.pbwt_index[htr]
         nh_up = 0
@@ -162,13 +177,13 @@ class Selection:
             if od < nh_down:
                 idx = pbwt_idx + od
                 if (idx < n_ref_haps) and ((idx >= ref_rac_l) == a):
-                    self.pbwt_states[sample][o].append(self.pbwt_array_A[idx])
+                    self.pbwt_states[sample][o].append(pbwt_array[idx])
                     od += 1
             
             if ou < nh_up:
                 idx = pbwt_idx-(ou+1)
                 if idx >= 0 and ((idx >= ref_rac_l) == a):
-                    self.pbwt_states[sample][o].append(self.pbwt_array_A[idx])
+                    self.pbwt_states[sample][o].append(pbwt_array[idx])
                     ou += 1
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:562
@@ -185,7 +200,7 @@ class Selection:
 
                 if g_dash < f_dash:
                     self.counter_sel_gf += 1
-                    self.selectK(htr, self.K, tar_hap[htr])
+                    self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.K, tar_hap[htr])
                     self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
 
                     f_dash = 0
@@ -202,7 +217,7 @@ class Selection:
                     self.counter_sel_gf += 1
                     if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/5.0:
                         self.counter_sel_gf += 1
-                        self.selectK(htr, self.K, tar_hap[htr])
+                        self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.K, tar_hap[htr])
                         self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
                     
                     f_dash = 0
@@ -233,7 +248,7 @@ class Selection:
         self.pbwt_array_A = self.pbwt_array_B.copy()
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:445
-    def select_common_pd_fg(self, l_all, ref_rac_l):
+    def select_common_pd_fg(self, k, l_all, ref_rac_l):
         for htr in range(self.n_tar_haps):
             reset = False
             prev_hap = self.tar_hap[htr]
@@ -245,7 +260,26 @@ class Selection:
         
         if g_dash <= f_dash:
             self.counter_gf+=1
-        pass 
+            if (self.pbwt_stored[l_hq]) or ((self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/2.0):
+                self.counter_sel_gf += 1
+                self.selectK(htr, k-1, prev_ref_rac_l, self.pbwt_array_B, K, prev_hap)
+                self.length_sel_gf.append(self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]])
+            f_dash = self.tar_hap[htr] * ref_rac_l
+            g_dash = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
+
+            self.last_reset[htr] = k
+            reset = True
+
+        self.pbwt_index[htr] = idx 
+        self.f_k[htr] = f_dash
+        self.g_k[htr] = g_dash
+
+        if (not reset) and (self.pbwt_stored[l_hq]):
+			self.selectK(htr, k, ref_rac_l, self.pbwt_array_A, K, tar_hap[htr])
+			self.length_sel_mod.append(self.cm_pos[k] - self.cm_pos[self.last_reset[htr]])
+			self.f_k[htr] = self.tar_hap[htr] * ref_rac_l
+			self.g_k[htr] = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
+			self.last_reset[htr] = k
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:317
     def select(self):
@@ -261,7 +295,7 @@ class Selection:
                     self.init_common(k, l_hq, prev_ref_rac_l_com)
                 ref_rac_l_com = self.vec_pos[k]["cref"]
                 self.read_full_pbwt_av(ref_rac_l_com)
-                # select_common_pd_fg(k, l_hq, l_all, ref_rac_l_com,prev_ref_rac_l_com)
+                self.select_common_pd_fg(k, l_all, ref_rac_l_com)
                 prev_ref_rac_l_com = ref_rac_l_com
                 l_hq += 1
 
