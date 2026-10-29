@@ -59,6 +59,7 @@ class Selection:
             [1, 2], [0, 1], [1, 2], [0, 1], [1, 1], 
             [0, 2], [1, 2], [0, 3], [1, 1], [0, 1]
         ]
+        self.HvarTar = np.zeros((self.n_com_sites, self.n_tar_haps))
     
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:306
     @property
@@ -230,6 +231,21 @@ class Selection:
             occ[z] += n
         
         self.pbwt_array_A = self.pbwt_array_B.copy()
+
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:445
+    def select_common_pd_fg(self, l_all, ref_rac_l):
+        for htr in range(self.n_tar_haps):
+            reset = False
+            prev_hap = self.tar_hap[htr]
+            self.tar_hap[htr] = self.HvarTar[l_all,htr]
+
+            idx = self.tar_hap[htr] * (ref_rac_l + self.pbwt_array_V[self.pbwt_index[htr]]) + (1-self.tar_hap[htr]) * (self.pbwt_index[htr] - self.pbwt_array_V[self.pbwt_index[htr]])
+            f_dash = self.tar_hap[htr] * (ref_rac_l + self.pbwt_array_V[f_k[htr]]) + (1-self.tar_hap[htr]) * (self.f_k[htr] - self.pbwt_array_V[self.f_k[htr]])
+            g_dash = self.tar_hap[htr] * (ref_rac_l + self.pbwt_array_V[g_k[htr]]) + (1-self.tar_hap[htr]) * (self.g_k[htr] - self.pbwt_array_V[self.g_k[htr]])
+        
+        if g_dash <= f_dash:
+            self.counter_gf+=1
+        pass 
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:317
     def select(self):
