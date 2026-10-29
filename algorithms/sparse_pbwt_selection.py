@@ -121,7 +121,7 @@ class Selection:
             self.g_k_small[htr] = g_dash
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:682
-    def selectK(self, htr, pbwt_array, k0, a):
+    def selectK(self, htr, k0, a):
         sample = self.tar_hapid2ind[htr]
         pbwt_idx = self.pbwt_index[htr]
         nh_up = 0
@@ -152,13 +152,13 @@ class Selection:
             if od < nh_down:
                 idx = pbwt_idx + od
                 if (idx < n_ref_haps) and ((idx >= ref_rac_l) == a):
-                    self.pbwt_states[sample][o].append(pbwt_array[idx])
+                    self.pbwt_states[sample][o].append(self.pbwt_array_A[idx])
                     od += 1
             
             if ou < nh_up:
                 idx = pbwt_idx-(ou+1)
                 if idx >= 0 and ((idx >= ref_rac_l) == a):
-                    self.pbwt_states[sample][o].append(pbwt_array[idx])
+                    self.pbwt_states[sample][o].append(self.pbwt_array_A[idx])
                     ou += 1
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:562
@@ -175,7 +175,7 @@ class Selection:
 
                 if g_dash < f_dash:
                     self.counter_sel_gf += 1
-                    # selectK(htr, common2tot[l-1], prev_ref_rac_l_com, pbwt_array_A, K, tar_hap[htr])
+                    self.selectK(htr, self.K, tar_hap[htr])
                     self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
 
                     f_dash = 0
@@ -192,7 +192,7 @@ class Selection:
                     self.counter_sel_gf += 1
                     if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/5.0:
                         self.counter_sel_gf += 1
-                        # selectK(htr, common2tot[l-1], prev_ref_rac_l_com, pbwt_array_A, K, tar_hap[htr])
+                        self.selectK(htr, self.K, tar_hap[htr])
                         self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
                     
                     f_dash = 0
