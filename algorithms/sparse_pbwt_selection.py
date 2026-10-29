@@ -20,10 +20,12 @@ class Selection:
 
         self.n_tar_samples = 2
         self.n_tar_haps = self.n_tar_samples * 2
-        self.n_ref_haps = 6
+        self.n_ref_haps = 9
         self.major_alleles = [1, 1, 0, 0, 1, 0]
         self.rareTarHaps = []
         self.pbwt_array_A = [3, 4, 8, 0, 7, 6, 2, 5, 1]
+        self.pbwt_array_B = [0 for _ in range(self.n_ref_haps)]
+        self.pbwt_array_V = [0 for _ in range(self.n_ref_haps+1)]
         self.pbwt_small_A = []
         self.pbwt_small_B = []
         self.pbwt_small_V = []
@@ -206,6 +208,28 @@ class Selection:
                     g_dash = self.n_ref_haps - len(self.A_small_idx[l])
                     self.last_reset[htr] = self.common2tot[l-1]
 
+    # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:396
+    def read_full_pbwt_av(self, ref_rac_l):
+        occ = [0, ref_rac_l]
+        m = 0
+        t = 0
+        self.pbwt_array_V[0]=0;
+        while m < self.n_ref_haps:
+            z = self.Ypacked[t][0]
+            n = self.Ypacked[t][1]
+            t+=1
+
+            mm = n + m
+            self.pbwt_array_B[occ[z]:occ[z]+mm-m] = self.pbwt_array_A[m:mm]
+            if z:
+                self.pbwt_array_V[m+1:mm+1] = range(occ[1]-ref_rac_l+1, occ[1]-ref_rac_l+1 + (mm-m))
+            else:
+                self.pbwt_array_V[m+1:mm+1] = [(occ[1]-ref_rac_l) for _ in range(mm-m)]
+
+            m = mm
+            occ[z] += n
+        
+        self.pbwt_array_A = self.pbwt_array_B.copy()
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:317
     def select(self):
@@ -220,7 +244,7 @@ class Selection:
                 if (len(A_small_idx[l_hq]) > 0) and (not (last_k>=0 and flag_common[last_k])):
                     self.init_common(k, l_hq, prev_ref_rac_l_com)
                 ref_rac_l_com = self.vec_pos[k]["cref"]
-                # read_full_pbwt_av(pY, ref_rac_l_com)
+                self.read_full_pbwt_av(ref_rac_l_com)
                 # select_common_pd_fg(k, l_hq, l_all, ref_rac_l_com,prev_ref_rac_l_com)
                 prev_ref_rac_l_com = ref_rac_l_com
                 l_hq += 1
