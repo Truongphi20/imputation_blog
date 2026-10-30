@@ -85,16 +85,13 @@ class Selection:
     def pbwt_grp(self):
         if not self._pbwt_grp:
             src = 0
-            l_hq = 0
             for l_all in range(self.n_com_sites):
                 k = self.common2tot[l_all]
                 tmp = round(self.cm_pos[k] / self.pbwt_modulo_cm)
                 if src != tmp:
                     src = tmp
-                    if l_hq > 0:
-                        self._pbwt_grp.append(l_hq)
-                
-                l_hq += 1
+                    if l_all > 0:
+                        self._pbwt_grp.append(l_all)
             
             if self._pbwt_grp[-1] < self.n_com_sites:
                 self._pbwt_grp.append(self.n_com_sites)
