@@ -304,7 +304,7 @@ class Selection:
 
             if update_v:
                 if z:
-                    self.pbwt_small_V[m+1:mm+1] = range(occ[1] - ref_rac_l + 1, v - ref_rac_l + 1 + (mm - m))
+                    self.pbwt_small_V[m+1:mm+1] = range(occ[1] - ref_rac_l + 1, occ[1] - ref_rac_l + 1 + (mm - m))
                 else:
                     self.pbwt_small_V[m+1:mm+1] = [occ[1] - ref_rac_l] * (mm - m)
 
