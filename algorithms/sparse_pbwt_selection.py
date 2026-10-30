@@ -31,7 +31,7 @@ class Selection:
         self.pbwt_small_V = []
         self.pbwt_small_index = [0 for _ in range(self.n_tar_haps)]
 
-        self.SvarTar = [[],[],[1,5],[6],[],[]]
+        self.SvarTar = [[],[],[],[],[],[]]
         self.f_k = [0 for _ in range(self.n_tar_haps)]
         self.g_k = [self.n_ref_haps for _ in range(self.n_tar_haps)]
         self.last_reset = [0 for _ in range(self.n_tar_haps)]
