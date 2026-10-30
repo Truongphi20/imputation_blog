@@ -233,10 +233,9 @@ class Selection:
                     self.last_reset[htr] = self.common2tot[l-1]
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:396
-    def read_full_pbwt_av(self, ref_rac_l):
+    def read_full_pbwt_av(self, ref_rac_l, t):
         occ = [0, ref_rac_l]
         m = 0
-        t = 0
         self.pbwt_array_V[0]=0
         while m < self.n_ref_haps:
             z = self.Ypacked[t][0]
@@ -290,13 +289,11 @@ class Selection:
             self.last_reset[htr] = k
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:421
-    def read_small_pbwt_av(self, ref_rac_l, update_v):
+    def read_small_pbwt_av(self, ref_rac_l, update_v, t):
         m = 0
         size_a = len(self.pbwt_small_A)
         occ = [0, ref_rac_l]
         self.pbwt_small_V[0] = 0
-
-        t = 0
         while m < size_a:
             z = self.Ypacked[t][0]
             n = self.Ypacked[t][1]
@@ -386,12 +383,13 @@ class Selection:
         prev_ref_rac_l_rare=0
         l_hq = 0
         last_k = -1
+        t = 0
         for k in range(self.n_tot_sites):
             if self.flag_common[k]:
                 if (len(self.A_small_idx[l_hq]) > 0) and (not (last_k>=0 and self.flag_common[last_k])):
                     self.init_common(k, l_hq, prev_ref_rac_l_com)
                 ref_rac_l_com = self.vec_pos[k]["cref"]
-                self.read_full_pbwt_av(ref_rac_l_com)
+                self.read_full_pbwt_av(ref_rac_l_com, t)
                 self.select_common_pd_fg(k, l_hq, ref_rac_l_com)
                 prev_ref_rac_l_com = ref_rac_l_com
                 l_hq += 1
@@ -400,7 +398,7 @@ class Selection:
                 if (last_k<0) or self.flag_common[last_k]:
                     self.init_rare(k,l_hq) 
                 ref_rac_l_rare = self.vec_pos[k]["cref"] if self.major_alleles[k] else (len(self.A_small_idx[l_hq]) - self.vec_pos[k]["calt"])
-                self.read_small_pbwt_av(ref_rac_l_rare, len(self.rareTarHaps))
+                self.read_small_pbwt_av(ref_rac_l_rare, len(self.rareTarHaps), t)
                 self.select_rare_pd_fg(k, ref_rac_l_rare)
                 prev_ref_rac_l_rare = ref_rac_l_rare
             
@@ -431,3 +429,4 @@ if __name__ == "__main__":
 
     s =  Selection()
     s.select()
+    print("The final PBWT indices: ", s.pbwt_array_A)
