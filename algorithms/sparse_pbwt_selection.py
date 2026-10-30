@@ -290,18 +290,16 @@ class Selection:
             self.last_reset[htr] = k
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:421
-    def read_small_pbwt_av(self, ref_rac_l, update_v, y_chunk_slice):
-        u = 0
-        v = ref_rac_l
+    def read_small_pbwt_av(self, ref_rac_l, update_v):
         m = 0
         size_a = len(self.pbwt_small_A)
-        occ = [u, v]
+        occ = [0, ref_rac_l]
         self.pbwt_small_V[0] = 0
 
         t = 0
         while m < size_a:
-            z = y_chunk_slice[t][0]
-            n = y_chunk_slice[t][1]
+            z = self.Ypacked[t][0]
+            n = self.Ypacked[t][1]
             t += 1
 
             mm = m + n
@@ -309,9 +307,9 @@ class Selection:
 
             if update_v:
                 if z:
-                    self.pbwt_small_V[m+1:mm+1] = range(v - ref_rac_l + 1, v - ref_rac_l + 1 + (mm - m))
+                    self.pbwt_small_V[m+1:mm+1] = range(occ[1] - ref_rac_l + 1, v - ref_rac_l + 1 + (mm - m))
                 else:
-                    self.pbwt_small_V[m+1:mm+1] = [v - ref_rac_l] * (mm - m)
+                    self.pbwt_small_V[m+1:mm+1] = [occ[1] - ref_rac_l] * (mm - m)
 
             m = mm
             occ[z] += n
@@ -390,7 +388,7 @@ class Selection:
         last_k = -1
         for k in range(self.n_tot_sites):
             if self.flag_common[k]:
-                if (len(self.A_small_idx[l_hq]) > 0) and (not (last_k>=0 and flag_common[last_k])):
+                if (len(self.A_small_idx[l_hq]) > 0) and (not (last_k>=0 and self.flag_common[last_k])):
                     self.init_common(k, l_hq, prev_ref_rac_l_com)
                 ref_rac_l_com = self.vec_pos[k]["cref"]
                 self.read_full_pbwt_av(ref_rac_l_com)
@@ -402,7 +400,7 @@ class Selection:
                 if (last_k<0) or self.flag_common[last_k]:
                     self.init_rare(k,l_hq) 
                 ref_rac_l_rare = self.vec_pos[k]["cref"] if self.major_alleles[k] else (len(self.A_small_idx[l_hq]) - self.vec_pos[k]["calt"])
-                self.read_small_pbwt_av(pY, ref_rac_l_rare, rareTarHaps.size())
+                self.read_small_pbwt_av(ref_rac_l_rare, len(self.rareTarHaps))
                 self.select_rare_pd_fg(k, ref_rac_l_rare)
                 prev_ref_rac_l_rare = ref_rac_l_rare
             
