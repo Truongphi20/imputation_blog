@@ -264,28 +264,28 @@ class Selection:
             f_dash = self.tar_hap[htr] * (ref_rac_l + self.pbwt_array_V[int(self.f_k[htr])]) + (1-self.tar_hap[htr]) * (self.f_k[htr] - self.pbwt_array_V[int(self.f_k[htr])])
             g_dash = self.tar_hap[htr] * (ref_rac_l + self.pbwt_array_V[int(self.g_k[htr])]) + (1-self.tar_hap[htr]) * (self.g_k[htr] - self.pbwt_array_V[int(self.g_k[htr])])
         
-        if g_dash <= f_dash:
-            self.counter_gf+=1
-            if (self.pbwt_stored[l_all]) or ((self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/2.0):
-                self.counter_sel_gf += 1
-                self.selectK(htr, k-1, prev_ref_rac_l, self.pbwt_array_B, prev_hap)
-                self.length_sel_gf.append(self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]])
-            f_dash = self.tar_hap[htr] * ref_rac_l
-            g_dash = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
+            if g_dash <= f_dash:
+                self.counter_gf+=1
+                if (self.pbwt_stored[l_all]) or ((self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/2.0):
+                    self.counter_sel_gf += 1
+                    self.selectK(htr, k-1, prev_ref_rac_l, self.pbwt_array_B, prev_hap)
+                    self.length_sel_gf.append(self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]])
+                f_dash = self.tar_hap[htr] * ref_rac_l
+                g_dash = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
 
-            self.last_reset[htr] = k
-            reset = True
+                self.last_reset[htr] = k
+                reset = True
 
-        self.pbwt_index[htr] = idx 
-        self.f_k[htr] = f_dash
-        self.g_k[htr] = g_dash
+            self.pbwt_index[htr] = idx 
+            self.f_k[htr] = f_dash
+            self.g_k[htr] = g_dash
 
-        if (not reset) and (self.pbwt_stored[l_all]):
-            self.selectK(htr, k, ref_rac_l, self.pbwt_array_A, self.tar_hap[htr])
-            self.length_sel_mod.append(self.cm_pos[k] - self.cm_pos[self.last_reset[htr]])
-            self.f_k[htr] = self.tar_hap[htr] * ref_rac_l
-            self.g_k[htr] = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
-            self.last_reset[htr] = k
+            if (not reset) and (self.pbwt_stored[l_all]):
+                self.selectK(htr, k, ref_rac_l, self.pbwt_array_A, self.tar_hap[htr])
+                self.length_sel_mod.append(self.cm_pos[k] - self.cm_pos[self.last_reset[htr]])
+                self.f_k[htr] = self.tar_hap[htr] * ref_rac_l
+                self.g_k[htr] = self.tar_hap[htr] * self.n_ref_haps + (1-self.tar_hap[htr])*ref_rac_l
+                self.last_reset[htr] = k
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:421
     def read_small_pbwt_av(self, ref_rac_l, update_v, t):
