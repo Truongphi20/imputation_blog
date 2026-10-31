@@ -23,7 +23,7 @@ class Selection:
         self.n_ref_haps = 9
         self.major_alleles = [1, 1, 0, 0, 1, 0]
         self.rareTarHaps = []
-        self.pbwt_array_A = [3, 4, 8, 0, 7, 6, 2, 5, 1]
+        self.pbwt_array_A = list(range(self.n_ref_haps))
         self.pbwt_array_B = [0 for _ in range(self.n_ref_haps)]
         self.pbwt_array_V = [0 for _ in range(self.n_ref_haps+1)]
         self.pbwt_small_A = []
