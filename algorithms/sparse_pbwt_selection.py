@@ -249,7 +249,7 @@ class Selection:
             m = mm
             occ[z] += n
         
-        self.pbwt_array_A = self.pbwt_array_B.copy()
+        self.pbwt_array_A, self.pbwt_array_B = self.pbwt_array_B.copy(), self.pbwt_array_A.copy()
 
         return t
 
@@ -310,7 +310,7 @@ class Selection:
             m = mm
             occ[z] += n
 
-        self.pbwt_small_A = self.pbwt_small_B.copy()
+        self.pbwt_small_A, self.pbwt_small_B = self.pbwt_small_B.copy(), self.pbwt_small_A.copy()
 
         return t
 
