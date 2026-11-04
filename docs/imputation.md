@@ -26,4 +26,10 @@ Command explanation:
 
 ## Method
 
+### Genotype likelihood estimation 
+
+### Sparse PBWT selection
+
+### Phasing loops
+
 ## Summary
