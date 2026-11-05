@@ -35,8 +35,8 @@ Command explanation:
 \begin{aligned}
 
 \epsilon_k &= 10^{-0.1Q_k} \\
-M_{n,n} &= D_n \cdot \sum_{k \in \{n\} }{\log(1-\epsilon_k)} \\
-M_{n,m} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3} \right)}
+L_{(n,n)} &= \sum_{k \in \{n\} }{D_k \log(1-\epsilon_k)} + \sum_{k \notin \{n\}}{D_k \log \left(\frac{\epsilon_k}{3} \right)} \\
+L_{(n,m)} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3} \right)} + \sum_{k\notin \{n,m\}}{D_k \log \left(\frac{\epsilon_k}{3} \right)}
 
 \end{aligned}
 \end{cases}
