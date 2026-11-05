@@ -24,18 +24,74 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.0217435"
-     inkscape:cx="498.65744"
-     inkscape:cy="453.147"
+     inkscape:zoom="2.043487"
+     inkscape:cx="1590.6634"
+     inkscape:cy="318.57311"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
      inkscape:window-y="27"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1"
-     inkscape:export-bgcolor="#ffffffff" />
+     inkscape:export-bgcolor="#ffffffff">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="297"
+       height="210"
+       id="page1"
+       margin="0"
+       bleed="0" />
+    <inkscape:page
+       x="353.01419"
+       y="40.649815"
+       width="131.78433"
+       height="88.031433"
+       id="page2"
+       margin="0"
+       bleed="0"
+       inkscape:export-filename="genotype_likelihood.png"
+       inkscape:export-xdpi="150"
+       inkscape:export-ydpi="150" />
+  </sodipodi:namedview>
   <defs
      id="defs1">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect47"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,1.7077541,0,1 @ F,0,0,1,0,0,0,1"
+       radius="0"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
     <g
        id="g9078">
       <symbol
@@ -229,7 +285,7 @@
        xml:space="preserve"><tspan
          x="16.894531"
          y="32.887005"
-         id="tspan1">A</tspan></text>
+         id="tspan25">A</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.46205,66.042116)"
@@ -239,7 +295,7 @@
        xml:space="preserve"><tspan
          x="21.86511"
          y="32.887005"
-         id="tspan2">T</tspan></text>
+         id="tspan26">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.519093,66.042116)"
@@ -249,7 +305,7 @@
        xml:space="preserve"><tspan
          x="26.572487"
          y="32.887005"
-         id="tspan3">A</tspan></text>
+         id="tspan27">A</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.951026,66.042116)"
@@ -259,7 +315,7 @@
        xml:space="preserve"><tspan
          x="31.387348"
          y="32.887005"
-         id="tspan4">T</tspan></text>
+         id="tspan28">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(27.119158,66.042116)"
@@ -269,7 +325,7 @@
        xml:space="preserve"><tspan
          x="36.250443"
          y="32.887005"
-         id="tspan5">C</tspan></text>
+         id="tspan35">C</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.081636,66.042116)"
@@ -279,7 +335,7 @@
        xml:space="preserve"><tspan
          x="16.894531"
          y="38.813667"
-         id="tspan6">A</tspan></text>
+         id="tspan36">A</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.46205,66.042116)"
@@ -289,7 +345,7 @@
        xml:space="preserve"><tspan
          x="21.86511"
          y="38.813667"
-         id="tspan7">T</tspan></text>
+         id="tspan40">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.178186,66.042116)"
@@ -299,7 +355,7 @@
        xml:space="preserve"><tspan
          x="26.728205"
          y="38.813667"
-         id="tspan8">C</tspan></text>
+         id="tspan41">C</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.015479,66.042116)"
@@ -309,7 +365,7 @@
        xml:space="preserve"><tspan
          x="32.321655"
          y="38.813667"
-         id="tspan9">T</tspan></text>
+         id="tspan42">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.081636,66.042116)"
@@ -319,7 +375,7 @@
        xml:space="preserve"><tspan
          x="37.184753"
          y="38.813667"
-         id="tspan10">G</tspan></text>
+         id="tspan43">G</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.230464,66.042116)"
@@ -329,7 +385,7 @@
        xml:space="preserve"><tspan
          x="16.894531"
          y="44.74033"
-         id="tspan11">T</tspan></text>
+         id="tspan44">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.569472,66.042116)"
@@ -339,7 +395,7 @@
        xml:space="preserve"><tspan
          x="21.757626"
          y="44.74033"
-         id="tspan12">T</tspan></text>
+         id="tspan45">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.626515,66.042116)"
@@ -349,7 +405,7 @@
        xml:space="preserve"><tspan
          x="26.464998"
          y="44.74033"
-         id="tspan13">A</tspan></text>
+         id="tspan51">A</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.674182,66.042116)"
@@ -359,7 +415,7 @@
        xml:space="preserve"><tspan
          x="31.330849"
          y="44.74033"
-         id="tspan14">C</tspan></text>
+         id="tspan53">C</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.292573,66.042116)"
@@ -369,7 +425,7 @@
        xml:space="preserve"><tspan
          x="36.975288"
          y="44.74033"
-         id="tspan15">G</tspan></text>
+         id="tspan54">G</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.081636,66.042116)"
@@ -379,7 +435,7 @@
        xml:space="preserve"><tspan
          x="16.894531"
          y="50.666992"
-         id="tspan16">A</tspan></text>
+         id="tspan55">A</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.46205,66.042116)"
@@ -389,7 +445,7 @@
        xml:space="preserve"><tspan
          x="21.86511"
          y="50.666992"
-         id="tspan17">T</tspan></text>
+         id="tspan56">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.562452,66.042116)"
@@ -399,7 +455,7 @@
        xml:space="preserve"><tspan
          x="26.677217"
          y="50.666992"
-         id="tspan18">T</tspan></text>
+         id="tspan57">T</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.463244,66.042116)"
@@ -409,7 +465,7 @@
        xml:space="preserve"><tspan
          x="31.540312"
          y="50.666992"
-         id="tspan19">C</tspan></text>
+         id="tspan58">C</tspan></text>
     <text
        style="font-size:5.64444px;line-height:1.05;font-family:Arial;-inkscape-font-specification:Arial;white-space:pre;inline-size:56.8431;display:inline;stroke-width:0.264583"
        transform="translate(26.081636,66.042116)"
@@ -419,7 +475,7 @@
        xml:space="preserve"><tspan
          x="37.184753"
          y="50.666992"
-         id="tspan20">G</tspan></text>
+         id="tspan59">G</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:3.9574px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.247337"
@@ -13124,9 +13180,235 @@
        transform="translate(33.052548,48.724686)"><tspan
          x="65.737793"
          y="40.484867"
-         id="tspan22">The probability of crossover event between reference </tspan><tspan
+         id="tspan62">The probability of crossover event between reference </tspan><tspan
          x="65.737793"
          y="44.294864"
-         id="tspan23">haplotypes across positions.</tspan></text>
+         id="tspan63">haplotypes across positions.</tspan></text>
+    <path
+       style="fill:#999999;stroke:#999999;stroke-width:1.20619;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle)"
+       d="m 375.0896,61.251262 h 93.29529"
+       id="path4"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:none;stroke:#999999;stroke-width:0.581223;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 388.19847,58.871092 v 5.17882"
+       id="path5" />
+    <path
+       style="fill:none;stroke:#999999;stroke-width:0.581223;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 404.07285,58.871092 v 5.17882"
+       id="path7" />
+    <path
+       style="fill:none;stroke:#999999;stroke-width:0.581223;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 429.8687,58.871092 v 5.17882"
+       id="path8" />
+    <path
+       style="fill:none;stroke:#999999;stroke-width:0.581223;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 450.3731,58.871092 v 5.17882"
+       id="path9" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.1457px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.19433"
+       x="453.02618"
+       y="53.965717"
+       id="text34"><tspan
+         sodipodi:role="line"
+         id="tspan24"
+         style="stroke-width:0.19433"
+         x="453.02618"
+         y="53.965717">reference genome</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.80188px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.178213"
+       x="382.33765"
+       y="49.035557"
+       id="text35"><tspan
+         sodipodi:role="line"
+         id="tspan34"
+         style="stroke-width:0.178213"
+         x="382.33765"
+         y="49.035557">panel variant</tspan></text>
+    <rect
+       style="fill:#b3b3b3;stroke:#000000;stroke-width:0.124994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect42"
+       width="61.772114"
+       height="1.942059"
+       x="381.45947"
+       y="70.509018" />
+    <rect
+       style="fill:#b3b3b3;stroke:#000000;stroke-width:0.124994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect41"
+       width="32.934048"
+       height="1.9420569"
+       x="394.24777"
+       y="66.254356" />
+    <rect
+       style="fill:#b3b3b3;stroke:#000000;stroke-width:0.124994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect43"
+       width="55.422939"
+       height="1.942059"
+       x="397.86966"
+       y="79.817055"
+       ry="0" />
+    <rect
+       style="fill:#ffffff;stroke:#000000;stroke-width:0.10879;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect46"
+       width="3.7327287"
+       height="18.663645"
+       x="402.24664"
+       y="64.870628" />
+    <text
+       xml:space="preserve"
+       style="font-size:2.85737px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.13394"
+       x="404.0314"
+       y="72.549271"
+       id="text38"><tspan
+         sodipodi:role="line"
+         id="tspan38"
+         style="stroke-width:0.13394"
+         x="404.0314"
+         y="72.549271">C</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:2.85737px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.13394"
+       x="404.05933"
+       y="81.775276"
+       id="text39"><tspan
+         sodipodi:role="line"
+         id="tspan39"
+         style="stroke-width:0.13394"
+         x="404.05933"
+         y="81.775276">G</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:2.85737px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.13394"
+       x="404.05933"
+       y="68.148155"
+       id="text37"><tspan
+         sodipodi:role="line"
+         id="tspan37"
+         style="stroke-width:0.13394"
+         x="404.05933"
+         y="68.148155">G</tspan></text>
+    <rect
+       style="fill:#b3b3b3;stroke:#000000;stroke-width:0.124994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect44"
+       width="47.735283"
+       height="1.942059"
+       x="416.80896"
+       y="74.777145" />
+    <rect
+       style="fill:#b3b3b3;stroke:#000000;stroke-width:0.124994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect45"
+       width="25.907825"
+       height="1.942059"
+       x="375.46732"
+       y="84.160965" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.43749px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.161133"
+       x="367.46268"
+       y="76.010674"
+       id="text46"><tspan
+         sodipodi:role="line"
+         id="tspan46"
+         style="stroke-width:0.161133"
+         x="367.46268"
+         y="76.010674">bam read</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.46005px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.16219"
+       x="413.30359"
+       y="93.077911"
+       id="text47"><tspan
+         sodipodi:role="line"
+         id="tspan47"
+         style="stroke-width:0.16219"
+         x="413.30359"
+         y="93.077911">base stack</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:0.264583, 0.264583;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 395.01507,76.404762 c 0,0 -0.31619,0.923353 -0.54731,1.926007 -0.21136,0.91693 -0.17283,2.467378 0.20264,3.326319 0.37089,0.848472 0.8413,1.565167 0.8413,1.565167"
+       id="path47"
+       sodipodi:nodetypes="ccc"
+       inkscape:path-effect="#path-effect47"
+       inkscape:original-d="m 395.01507,76.404762 c 0,0 -0.80059,2.337923 -0.78511,3.613116 0.0155,1.275193 1.28174,3.204377 1.28174,3.204377"
+       transform="matrix(1.2499426,0,0,1.2499426,-89.871175,-11.575867)" />
+    <rect
+       style="fill:#ffe6d5;stroke:#000000;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect47"
+       width="28.247993"
+       height="20.947964"
+       x="365.26822"
+       y="102.19855" />
+    <text
+       xml:space="preserve"
+       style="font-size:4.62289px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.216698"
+       x="378.92166"
+       y="107.40751"
+       id="text48"><tspan
+         sodipodi:role="line"
+         id="tspan48"
+         style="font-weight:bold;stroke-width:0.216698"
+         x="378.92166"
+         y="107.40751">base stack</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.00972px;line-height:1.15;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;text-anchor:start;stroke-width:0.187955"
+       x="366.23746"
+       y="114.06367"
+       id="text49"><tspan
+         sodipodi:role="line"
+         id="tspan49"
+         style="line-height:1.15;stroke-width:0.187955"
+         x="366.23746"
+         y="114.06367">- base calls</tspan><tspan
+         sodipodi:role="line"
+         style="line-height:1.15;stroke-width:0.187955"
+         x="366.23746"
+         y="118.67484"
+         id="tspan50">- base quality</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.330714px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Triangle)"
+       d="m 397.85843,111.21481 h 30.63663"
+       id="path50"
+       sodipodi:nodetypes="cc" />
+    <rect
+       style="fill:#ffd5d5;stroke:#000000;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect50"
+       width="44.605145"
+       height="8.2394543"
+       x="431.64587"
+       y="107.05582" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.92298px;line-height:0;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;white-space:pre;inline-size:42.935;display:inline;stroke-width:0.183889"
+       x="415.6806"
+       y="95.476128"
+       id="text51"
+       transform="matrix(1.2499426,0,0,1.2499426,-65.696426,-6.6943536)"><tspan
+         x="415.6806"
+         y="95.476128"
+         id="tspan65"><tspan
+           style="line-height:0.95"
+           id="tspan64">genotype estimate</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.20272px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.197002"
+       x="413.08044"
+       y="109.21734"
+       id="text61"><tspan
+         sodipodi:role="line"
+         id="tspan61"
+         style="stroke-width:0.197002"
+         x="413.08044"
+         y="109.21734">variant alleles</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:0.26458299,0.26458299;stroke-dashoffset:0"
+       d="m 367.45402,77.167932 7.89805,6.344343"
+       id="path61" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:0.26458299,0.26458299;stroke-dashoffset:0"
+       d="m 382.60274,50.495795 5.04959,8.027535"
+       id="path62" />
   </g>
 </svg>

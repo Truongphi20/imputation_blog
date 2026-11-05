@@ -28,6 +28,8 @@ Command explanation:
 
 ### Genotype likelihood estimation 
 
+![](./static/genotype_likelihood.png)
+
 ### Sparse PBWT selection
 
 ### Phasing loops
