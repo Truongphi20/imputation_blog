@@ -30,6 +30,18 @@ Command explanation:
 
 ![](./static/genotype_likelihood.png)
 
+:::{math}
+\begin{cases}
+\begin{aligned}
+
+\epsilon_k &= 10^{-0.1Q_k} \\
+M_{n,n} &= D_n \cdot \sum_{k \in \{n\} }{\log(1-\epsilon_k)} \\
+M_{n,m} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3} \right)}
+
+\end{aligned}
+\end{cases}
+:::
+
 ### Sparse PBWT selection
 
 ### Phasing loops
