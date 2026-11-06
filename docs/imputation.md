@@ -30,7 +30,10 @@ Command explanation:
 
 ![](./static/genotype_likelihood.png)
 
+According to positions of variants in reference panel, base stacks are determined by base calls of reads in the bam file, which were already mapped on the same reference genome, at that positions. Each base call in the stack carrying quality score ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score)) through sequencing process. Both base calls and quality score are ultilized to estimate genotypes for sample at these variant positions.  
+
 :::{math}
+:label: geno-llh
 \begin{cases}
 \begin{aligned}
 
@@ -42,8 +45,12 @@ L_{(n,m)} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3
 \end{cases}
 :::
 
-### Sparse PBWT selection
+The genotype likelihood scores of homogenous genotype - $L_{(n,n)}$, and heterogenous genotype - $L_{(n,m)}$, where $n,m \in \{\text{A},\text{T},\text{G},\text{C}\}$, are introduced by Equation [](#geno-llh). In each base stack, error probability of the base $k$ ($\epsilon_k$) representing the chance that calling this base is wrong, derives directly from its Phred score ($Q_k$). Similarly, both types of likelihood scores include two addends, the probability that base $k$ comes from this genotype and the chance that it comes from the other genotypes. Additionally, $D_k$ is the frequency of base $k$ in the stack, which strengthens signal of highly frequent calls. Note that $L_{(n,m)} = L_{(m,n)}$.
+
+Based on alleles (reference and alternative) of variants on the panel, genotype likelihood (GL) of three genotypes at each variant is called out. The completed prototype of this method can be found in [nu2genotype.py](https://github.com/Truongphi20/imputation_blog/blob/phase/algorithms/nu2genotype.py).  
 
 ### Phasing loops
+
+#### Sparse PBWT selection
 
 ## Summary
