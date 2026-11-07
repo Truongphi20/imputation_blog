@@ -45,9 +45,9 @@ L_{(n,m)} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3
 \end{cases}
 :::
 
-The genotype likelihood scores of homogenous genotype - $L_{(n,n)}$, and heterogenous genotype - $L_{(n,m)}$, where $n,m \in \{\text{A},\text{T},\text{G},\text{C}\}$, are introduced by Equation [](#geno-llh). In each base stack, error probability of the base $k$ ($\epsilon_k$) representing the chance that calling this base is wrong, derives directly from its Phred score ($Q_k$). Similarly, both types of likelihood scores include two addends, the probability that base $k$ comes from this genotype and the chance that it comes from the other genotypes. Additionally, $D_k$ is the frequency of base $k$ in the stack, which strengthens signal of highly frequent calls. Note that $L_{(n,m)} = L_{(m,n)}$.
+The genotype likelihood scores of homogenous genotype - $L_{(n,n)}$, and heterogenous genotype - $L_{(n,m)}$, where $n,m \in \{\text{A},\text{T},\text{G},\text{C}\}$, are introduced by Equation [](#geno-llh). In each base stack, error probability of the base $k$ ($\epsilon_k$) representing the chance that the call of this base is wrong, is derived directly from its Phred score ($Q_k$). Similarly, both types of likelihood scores include two addends, the probability that base $k$ originates from this genotype and the chance that it originates from the other possible genotypes. Notably, $D_k$ is the frequency of base $k$ in the stack, which strengthens signal of highly frequent calls. Note that $L_{(n,m)} = L_{(m,n)}$.
 
-Based on alleles (reference and alternative) of variants on the panel, genotype likelihood (GL) of three genotypes at each variant is called out. The completed prototype of this method can be found in [nu2genotype.py](https://github.com/Truongphi20/imputation_blog/blob/phase/algorithms/nu2genotype.py).  
+Based on alleles (reference and alternative) of variants on the panel, genotype likelihood (GL) of three genotypes at each variant is called out. The completed prototype of this method can be found in [nu2genotype.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/nu2genotype.py).  
 
 ### Phasing loops
 
