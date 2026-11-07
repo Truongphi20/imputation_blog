@@ -31,7 +31,7 @@ class Selection:
         self.pbwt_small_V = []
         self.pbwt_small_index = [0 for _ in range(self.n_tar_haps)]
 
-        self.SvarTar = [[],[],[],[],[],[]]
+        self.SvarTar = [[],[],[2,3],[0,1,3],[],[]]
         self.f_k = [0 for _ in range(self.n_tar_haps)]
         self.g_k = [self.n_ref_haps for _ in range(self.n_tar_haps)]
         self.last_reset = [0 for _ in range(self.n_tar_haps)]
@@ -420,13 +420,13 @@ if __name__ == "__main__":
     # [0,1,1,0,0,1,0,0,0] 
 
 
-    # Bam reads for 2 samples:
-    #   |      |    |       |       |         |      <--- variants
-    #  ----------------  S1
-    #         -----------------   S1
-    #             -----------------------  S2
-    #                             ----------------   S2
-    #                    -----------------    S2     
+    # Haplotypes of 2 samples:
+    # [0, 1, 0, 0],
+    # [1, 0, 0, 0],
+    # [0, 0, 1, 1],
+    # [1, 1, 0, 1],
+    # [1, 0, 0, 0],
+    # [0, 0, 1, 0] 
 
     s =  Selection()
     s.select()
