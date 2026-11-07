@@ -67,6 +67,8 @@ class Selection:
         self._pbwt_stored = None
         self.n_haps_small = len(self.pbwt_small_A)
         self.n_tar_rare = len(self.rareTarHaps)
+        self.last_rare = [0 for _ in range(self.n_tar_haps)]
+        self.counter_rare_restarts = 0
     
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:306
     @property
