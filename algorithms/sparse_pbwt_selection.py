@@ -65,8 +65,6 @@ class Selection:
         ]
         self.HvarTar = np.zeros((self.n_com_sites, self.n_tar_haps))
         self._pbwt_stored = None
-        self.n_haps_small = len(self.pbwt_small_A)
-        self.n_tar_rare = len(self.rareTarHaps)
         self.last_rare = [0 for _ in range(self.n_tar_haps)]
         self.counter_rare_restarts = 0
     
@@ -322,6 +320,8 @@ class Selection:
             return
 
         id_rare = 0
+        n_tar_rare = len(self.rareTarHaps)
+        n_haps_small = len(self.pbwt_small_A)
         
         for j in range(len(self.SvarTar[k])):
             htr = self.SvarTar[k][j]
@@ -333,7 +333,7 @@ class Selection:
 
             if g_dash <= f_dash:
                 f_dash = ref_rac_l
-                g_dash = self.n_haps_small
+                g_dash = n_haps_small
                 self.last_reset[htr] = k
                 self.counter_rare_restarts += 1
 
@@ -341,7 +341,7 @@ class Selection:
             self.f_k_small[htr] = f_dash
             self.g_k_small[htr] = g_dash
 
-            while id_rare < self.n_tar_rare and self.rareTarHaps[id_rare] < htr:
+            while id_rare < n_tar_rare and self.rareTarHaps[id_rare] < htr:
                 htr2 = self.rareTarHaps[id_rare]
                 small_idx2 = self.pbwt_small_index[htr2] + self.pbwt_small_V[self.pbwt_small_index[htr2]]
                 f_dash2 = self.f_k_small[htr2] + self.pbwt_small_V[self.f_k_small[htr2]]
@@ -358,10 +358,10 @@ class Selection:
                 self.g_k_small[htr2] = g_dash2
                 id_rare += 1
 
-            if id_rare < self.n_tar_rare and self.rareTarHaps[id_rare] == htr:
+            if id_rare < n_tar_rare and self.rareTarHaps[id_rare] == htr:
                 id_rare += 1
 
-        while id_rare < self.n_tar_rare:
+        while id_rare < n_tar_rare:
             htr2 = self.rareTarHaps[id_rare]
             small_idx2 = self.pbwt_small_index[htr2] + self.pbwt_small_V[self.pbwt_small_index[htr2]]
             f_dash2 = self.f_k_small[htr2] + self.pbwt_small_V[self.f_k_small[htr2]]
