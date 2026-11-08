@@ -344,9 +344,9 @@ class Selection:
 
             while id_rare < n_tar_rare and self.rareTarHaps[id_rare] < htr:
                 htr2 = self.rareTarHaps[id_rare]
-                small_idx2 = self.pbwt_small_index[htr2] + self.pbwt_small_V[self.pbwt_small_index[htr2]]
-                f_dash2 = self.f_k_small[htr2] + self.pbwt_small_V[self.f_k_small[htr2]]
-                g_dash2 = self.g_k_small[htr2] + self.pbwt_small_V[self.g_k_small[htr2]]
+                small_idx2 = self.pbwt_small_index[htr2] - self.pbwt_small_V[self.pbwt_small_index[htr2]]
+                f_dash2 = self.f_k_small[htr2] - self.pbwt_small_V[self.f_k_small[htr2]]
+                g_dash2 = self.g_k_small[htr2] - self.pbwt_small_V[self.g_k_small[htr2]]
 
                 if g_dash2 <= f_dash2:
                     f_dash2 = 0
@@ -364,9 +364,9 @@ class Selection:
 
         while id_rare < n_tar_rare:
             htr2 = self.rareTarHaps[id_rare]
-            small_idx2 = self.pbwt_small_index[htr2] + self.pbwt_small_V[self.pbwt_small_index[htr2]]
-            f_dash2 = self.f_k_small[htr2] + self.pbwt_small_V[self.f_k_small[htr2]]
-            g_dash2 = self.g_k_small[htr2] + self.pbwt_small_V[self.g_k_small[htr2]]
+            small_idx2 = self.pbwt_small_index[htr2] - self.pbwt_small_V[self.pbwt_small_index[htr2]]
+            f_dash2 = self.f_k_small[htr2] - self.pbwt_small_V[self.f_k_small[htr2]]
+            g_dash2 = self.g_k_small[htr2] - self.pbwt_small_V[self.g_k_small[htr2]]
 
             if g_dash2 <= f_dash2:
                 f_dash2 = 0
