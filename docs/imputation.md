@@ -53,7 +53,7 @@ Based on alleles (reference and alternative) of variants on the panel, genotype 
 ### Phasing loops
 
 
-#### State selection
+#### Querying haplotypes
 
 ```{figure} ./static/imputation_selection_rules.png
 :label: imputation_selection_rules
@@ -69,12 +69,14 @@ haha
 
 The process is likewise the flow of performing of spare PBWT. Exeptionally, the narrow-down way of query zones is specified according to the stages throughout the variants, which shown in the [](#imputation_selection_rules).
 
-a. Travel through common variants 
+**a. Travel through common variants**: When query process travels within common variants, the query zone narrows down to ensure happlotypes in the zone match with the target haplotype in the next common variant.     
 
-b. Reach a rare variant chunk
+**b. Reach a rare variant chunk**: Once the cursor, where the sorting is going to happen, from a common chunk reaches the first rare variant, the rare haplotypes are reordered by original indices. By then, only zones of rare target haplotypes (contain at least one rare allele throughout variants) participate, where their zones are left merged with rare reference haplotypes.      
 
-c. Travel through rare variants 
+**c. Travel through rare variants**: Within the chunk of rare variants, by where rare target haplotypes carry minor allele, their zones shrink toward 1s carriers after rare-haplotype sorting. Otherwise, the query zones narrow down towards 0s for major allele carriers.  
 
-d. Tranform from a rare chunk to a common chunk
+**d. Tranform from a rare chunk to a common chunk**: When the cursor moves out of the rare variant chunk, rare reference haplotypes are ordered after common haplotypes. The query zones of rare target haplotypes are retained while the others (which was not be through the previous rare chunk) detach the part sticks to rare haplotypes.
+
+### State selection
 
 ## Summary
