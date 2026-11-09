@@ -184,3 +184,4 @@ if __name__ == "__main__":
     s_pbwt.build_sparsePBWT()
 
     print("The final PBWT indices: ", s_pbwt.pbwt_array_A)
+    print("Caching tokens: ", *s_pbwt.Ypacked )

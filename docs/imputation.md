@@ -1,6 +1,7 @@
 ---
 numbering:
     math: true
+    figure: true
 ---
 
 # Imputation
@@ -51,8 +52,29 @@ Based on alleles (reference and alternative) of variants on the panel, genotype 
 
 ### Phasing loops
 
-![](./static/imputation_selection_rules.png)
 
-#### Sparse PBWT selection
+#### State selection
+
+```{figure} ./static/imputation_selection_rules.png
+:label: imputation_selection_rules
+
+The changes of query zones along reading the sparse PBWT structure across target haplotypes. (a) Transforming while reading through common variants (green bands), (b) being at the transition border between a common chunk and the next rare chunk (red bands), (c) query zones narrow down in rare variants, (d) Transformations go from a rare chunk to the next common chunk.  
+```
+
+Based on the data structure which compressed allele type and length of identical intervals across haplotypes in the reference panel while performing sparse PBWT in [](#panel-preparation) section, the PBWT structure is quickly cached while tracking query zones included selected reference haplotypes for each target haplotypes (estimated from the bam file reads). "query zone" is the group of selected reference haplotypes homologous with the target haplotype at a interval of the variants during querying, which is altered from [PBWT algorithm 5](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_25.html) [@durbinEfficientHaplotypeMatching2014].
+
+:::{tip} How sparse PBWT is cached?
+haha
+:::
+
+The process is likewise the flow of performing of spare PBWT. Exeptionally, the narrow-down way of query zones is specified according to the stages throughout the variants, which shown in the [](#imputation_selection_rules).
+
+a. Travel through common variants 
+
+b. Reach a rare variant chunk
+
+c. Travel through rare variants 
+
+d. Tranform from a rare chunk to a common chunk
 
 ## Summary
