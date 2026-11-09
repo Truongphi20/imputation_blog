@@ -51,6 +51,8 @@ Based on alleles (reference and alternative) of variants on the panel, genotype 
 
 ### Phasing loops
 
+![](./static/imputation_selection_rules.png)
+
 #### Sparse PBWT selection
 
 ## Summary
