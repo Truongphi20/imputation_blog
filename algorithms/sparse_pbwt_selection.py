@@ -18,6 +18,11 @@ class Selection:
             {"cref": 6, "calt": 3},
         ]
 
+        self.default = {
+            "pbwt_modulo_cm": 0.1,
+            "K": 12 
+        }
+
         self.n_tar_samples = 2
         self.n_tar_haps = self.n_tar_samples * 2
         self.n_ref_haps = 9
@@ -46,11 +51,8 @@ class Selection:
         self.length_sel_gf = []
         self.length_sel_mod = []
 
-        self.pbwt_modulo_cm = 0.1  # default
         self.tar_hap = [0 for _ in range(self.n_tar_haps)]
         self.tar_hapid2ind = [0, 0, 1, 1]
-        self.K = 12 # default
-        self.pbwt_modulo_cm = 0.1 # default
         self.n_com_sites = sum(self.flag_common)
 
         self._pbwt_grp = []
@@ -76,7 +78,7 @@ class Selection:
             self._pbwt_states = []
             for i in range(self.n_tar_samples):
                 self._pbwt_states.append([])
-                for j in range(self.K):
+                for j in range(self.default["K"]):
                     self._pbwt_states[i].append([])
         
         return self._pbwt_states
@@ -88,7 +90,7 @@ class Selection:
             src = 0
             for l_all in range(self.n_com_sites):
                 k = self.common2tot[l_all]
-                tmp = round(self.cm_pos[k] / self.pbwt_modulo_cm)
+                tmp = round(self.cm_pos[k] / self.default["pbwt_modulo_cm"])
                 if src != tmp:
                     src = tmp
                     if l_all > 0:
@@ -160,7 +162,7 @@ class Selection:
         d_up = self.pbwt_index[htr]-self.f_k[htr]
         d_down = self.g_k[htr]-self.pbwt_index[htr]
 
-        k1 = self.K if k0<=0 else k0
+        k1 = self.default["K"] if k0<=0 else k0
 
         if (d_up < k1) and (d_down < k1):
             nh_up = d_up
@@ -206,7 +208,7 @@ class Selection:
 
                 if g_dash < f_dash:
                     self.counter_sel_gf += 1
-                    self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.K, tar_hap[htr])
+                    self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.default["K"], tar_hap[htr])
                     self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
 
                     f_dash = 0
@@ -221,9 +223,9 @@ class Selection:
 
                 if g_dash <= f_dash:
                     self.counter_sel_gf += 1
-                    if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/5.0:
+                    if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.default["pbwt_modulo_cm"]/5.0:
                         self.counter_sel_gf += 1
-                        self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.K, tar_hap[htr])
+                        self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.default["K"], tar_hap[htr])
                         self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
                     
                     f_dash = 0
@@ -282,7 +284,7 @@ class Selection:
         
             if g_dash <= f_dash:
                 self.counter_gf+=1
-                if (self.pbwt_stored[l_all]) or ((self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]]) > self.pbwt_modulo_cm/2.0):
+                if (self.pbwt_stored[l_all]) or ((self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]]) > self.default["pbwt_modulo_cm"]/2.0):
                     self.counter_sel_gf += 1
                     self.selectK(htr, k-1, prev_ref_rac_l, self.pbwt_array_B, prev_hap)
                     self.length_sel_gf.append(self.cm_pos[k-1] - self.cm_pos[self.last_reset[htr]])
