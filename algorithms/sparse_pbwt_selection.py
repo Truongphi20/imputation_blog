@@ -5,28 +5,21 @@ import random
 random.seed(42)
 
 class Selection:
-    def __init__(self):
-        self.A_small_idx = [[], [], [5,3,7], [], []]
-        self.flag_common = [True,True,False,False,True,True]
-        self.n_tot_sites = 6
-        self.vec_pos = [
-            {"cref": 4, "calt": 5},
-            {"cref": 4, "calt": 5},
-            {"cref": 7, "calt": 2},
-            {"cref": 8, "calt": 1},
-            {"cref": 4, "calt": 5},
-            {"cref": 6, "calt": 3},
-        ]
+    def __init__(self, spbwt_struct, n_tar_samples, tar_hapid2ind):
+        self.A_small_idx = spbwt_struct.A_small_idx
+        self.flag_common = spbwt_struct.flag_common
+        self.n_tot_sites = len(self.flag_common)
+        self.vec_pos = spbwt_struct.vec_pos
 
         self.default = {
             "pbwt_modulo_cm": 0.1,
             "K": 12 
         }
 
-        self.n_tar_samples = 2
+        self.n_tar_samples = n_tar_samples
         self.n_tar_haps = self.n_tar_samples * 2
-        self.n_ref_haps = 9
-        self.major_alleles = [1, 1, 0, 0, 1, 0]
+        self.n_ref_haps = spbwt_struct.n_ref_haps
+        self.major_alleles = spbwt_struct.major_alleles
         self.rareTarHaps = []
         self.pbwt_array_A = list(range(self.n_ref_haps))
         self.pbwt_array_B = [0 for _ in range(self.n_ref_haps)]
@@ -36,7 +29,7 @@ class Selection:
         self.pbwt_small_V = []
         self.pbwt_small_index = [0 for _ in range(self.n_tar_haps)]
 
-        self.SvarTar = [[],[],[2,3],[0,1,3],[],[]]
+        self.SvarTar = spbwt_struct.SvarTar
         self.f_k = [0 for _ in range(self.n_tar_haps)]
         self.g_k = [self.n_ref_haps for _ in range(self.n_tar_haps)]
         self.last_reset = [0 for _ in range(self.n_tar_haps)]
@@ -46,26 +39,19 @@ class Selection:
         self.counter_sel_gf = 0
         self.counter_gf=0
 
-        self.common2tot = [0, 1, 4, 5]
-        self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22]
+        self.common2tot = spbwt_struct.common2tot
+        self.cm_pos = spbwt_struct.cm_pos
         self.length_sel_gf = []
         self.length_sel_mod = []
 
         self.tar_hap = [0 for _ in range(self.n_tar_haps)]
-        self.tar_hapid2ind = [0, 0, 1, 1]
+        self.tar_hapid2ind = tar_hapid2ind
         self.n_com_sites = sum(self.flag_common)
 
         self._pbwt_grp = []
         self.nstored = len(self.pbwt_grp)
         self._pbwt_states = None
-        self.Ypacked = [
-            [0, 1], [1, 2], [0, 2], [1, 3], [0, 1], 
-            [1, 1], [0, 3], [1, 2], [0, 1], [1, 2], 
-            [1, 2], [0, 1], 
-            [1, 1], [0, 2], 
-            [0, 2], [1, 2], [0, 1], [1, 2], [0, 1], [1, 1], 
-            [0, 2], [1, 2], [0, 3], [1, 1], [0, 1]
-        ]
+        self.Ypacked = spbwt_struct.Ypacked
         self.HvarTar = np.zeros((self.n_com_sites, self.n_tar_haps))
         self._pbwt_stored = None
         self.last_rare = [0 for _ in range(self.n_tar_haps)]
@@ -208,11 +194,11 @@ class Selection:
 
                 if g_dash < f_dash:
                     self.counter_sel_gf += 1
-                    self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.default["K"], tar_hap[htr])
+                    self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr])  # Fixed: self.tar_hap & argument order
                     self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
 
                     f_dash = 0
-                    g_dash = n_ref_haps
+                    g_dash = self.n_ref_haps  # Fixed: self.n_ref_haps
                     self.last_reset[htr] = k-1
                 
                 j+=1
@@ -225,7 +211,7 @@ class Selection:
                     self.counter_sel_gf += 1
                     if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.default["pbwt_modulo_cm"]/5.0:
                         self.counter_sel_gf += 1
-                        self.selectK(htr, prev_ref_rac_l_com, self.pbwt_array_A, self.default["K"], tar_hap[htr])
+                        self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr])  # Fixed: self.tar_hap & argument order
                         self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
                     
                     f_dash = 0
@@ -425,19 +411,15 @@ class Selection:
             
             last_k = k
 
-
-
-
-
-
 if __name__ == "__main__":
     # Reference panel (6 variants x 9 haps):
+
     # [0,1,1,0,0,1,1,1,0],
     # [1,1,1,0,0,0,1,1,0],
     # [0,1,0,0,0,1,0,0,0],
     # [0,0,0,0,0,0,1,0,0],
     # [1,1,0,0,0,0,1,1,1],
-    # [0,1,1,0,0,1,0,0,0] 
+    # [0,1,1,0,0,1,0,0,0]
 
 
     # Haplotypes of 2 samples:
@@ -446,8 +428,38 @@ if __name__ == "__main__":
     # [0, 0, 1, 1],
     # [1, 1, 0, 1],
     # [1, 0, 0, 0],
-    # [0, 0, 1, 0] 
+    # [0, 0, 1, 0]
 
-    s =  Selection()
+    n_tar_samples = 2
+    tar_hapid2ind = [0, 0, 1, 1]
+
+    ## Cached from a sparse PBWT structure 
+    class spbwt_struct:
+        A_small_idx = [[], [], [5,3,7], [], []]
+        flag_common = [True,True,False,False,True,True]
+        vec_pos = [
+            {"cref": 4, "calt": 5},
+            {"cref": 4, "calt": 5},
+            {"cref": 7, "calt": 2},
+            {"cref": 8, "calt": 1},
+            {"cref": 4, "calt": 5},
+            {"cref": 6, "calt": 3},
+        ]
+        n_ref_haps = 9
+        major_alleles = [1, 1, 0, 0, 1, 0]
+        SvarTar = [[],[],[2,3],[0,1,3],[],[]]
+        common2tot = [0, 1, 4, 5]
+        cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22]
+        Ypacked = [
+            [0, 1], [1, 2], [0, 2], [1, 3], [0, 1], 
+            [1, 1], [0, 3], [1, 2], [0, 1], [1, 2], 
+            [1, 2], [0, 1], 
+            [1, 1], [0, 2], 
+            [0, 2], [1, 2], [0, 1], [1, 2], [0, 1], [1, 1], 
+            [0, 2], [1, 2], [0, 3], [1, 1], [0, 1]
+        ]
+
+    struct = spbwt_struct
+    s = Selection(struct, n_tar_samples, tar_hapid2ind)
     s.select()
     print("The final PBWT indices: ", s.pbwt_array_A)
