@@ -85,7 +85,14 @@ Noticably, if the query zone collapsed and shrunk down to lengthen 1, it restart
 
 Common variants are grouped according to frequency recombination (cM), which read from the binary file, with the accuracy level associated to  the parameter `--pbwt-modulo-cm` (default: 0.1). In each group, a variant is arbitrarily selected as a variant state.
 
-The selections of haplotype states only happens on the stages of Figure 1a, 1d, where the cursor hovering on common variants. In which, while traveling through common variants, state selections of haplotype occur either at the selected variant states, or the query zones width ($w$) horizontally collapse or shrink down to 1 ($w \le 1$) and their genetic distance ($\Delta$cM) exceeds 0.05 cM (by default, `pbwt-modulo-cm`/2). Likewise, happlotype state selection is also ignited once the query zones shrink off with rare target haplotypes, or $w \le 1$ with the other target haplotypes while reforming order.
+The selections of haplotype states only happens on the stages of Figure 1a, 1d, where the cursor hovering on common variants. The occurring conditions of haplotype selection are listed as the following table. 
+
+| Stage       | Occurring conditions  |
+| :-----      | :------------------   |
+|  Figure 1a  |  Occurring either at the selected variant states, or the query zones width ($w$) horizontally collapse or shrink down to 1 ($w \le 1$) along with their genetic distance ($\Delta$cM) exceeds 0.05 cM (`pbwt-modulo-cm`/2)   |
+|  Figure 1d  |  Occurring either when query zones shrink off with rare target haplotypes ($w = 0$), or $w \le 1$ along with their genetic distance ($\Delta$cM) exceeds 0.02 cM (`pbwt-modulo-cm`/5) with the other target haplotypes while reordering  |
+
+
 
 The reference haplotypes had existed within the query zone right before the state selection occured are chosen ensuring the maximum number of selected haplotypes is 12 (defined by `--pbwt-depth`) and obtaining the allele matching with the target haplotype after the query zone adjustment.  
 
