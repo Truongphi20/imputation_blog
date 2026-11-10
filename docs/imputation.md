@@ -61,22 +61,24 @@ Based on alleles (reference and alternative) of variants on the panel, genotype 
 The changes of query zones along reading the sparse PBWT structure across target haplotypes. (a) Transforming while reading through common variants (green bands), (b) being at the transition border between a common chunk and the next rare chunk (red bands), (c) query zones narrow down in rare variants, (d) Transformations go from a rare chunk to the next common chunk.  
 ```
 
-Based on the data structure which compressed allele type and length of identical intervals across haplotypes in the reference panel while performing sparse PBWT in [](#panel-preparation) section, the PBWT structure is quickly cached while tracking query zones included selected reference haplotypes for each target haplotypes (estimated from the bam file reads). "query zone" is the group of selected reference haplotypes homologous with the target haplotype at a interval of the variants during querying, which is altered from [PBWT algorithm 5](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_25.html) [@durbinEfficientHaplotypeMatching2014].
+Based on the data structure from [](#panel-preparation) section, the PBWT structure is cached while tracking query zones included selected reference haplotypes for each target haplotypes (estimated from the bam file reads). "query zone" is the group of selected reference haplotypes homologous with the target haplotype at an interval of the variants during querying, which is altered from [PBWT algorithm 5](https://truongphi20.github.io/pbwt/posts/pbwt-core/algorithm_25.html) [@durbinEfficientHaplotypeMatching2014].
 
-:::{tip} How sparse PBWT is cached?
-haha
+:::{tip} How is sparse PBWT cached?
+In the data structure from constructing of sparse PBWT, the information of allele type, length of intervals across haplotypes, and the numbers of rare haplotypes across rare variants are utilized to reconstruct sparse PBWT without finding the haplotype intervals. 
+
+The length and allele type of haplotype intervals helps subsequently sent them to correct site (0s-site or 1s-site) while performing sorting with a certain number of haplotypes participate in.   
 :::
 
 The process is likewise the flow of performing of spare PBWT. Exeptionally, the narrow-down way of query zones is specified according to the stages throughout the variants, which shown in the [](#imputation_selection_rules).
 
 **a. Travel through common variants**: When query process travels within common variants, the query zone narrows down to ensure happlotypes in the zone match with the target haplotype in the next common variant.     
 
-**b. Reach a rare variant chunk**: Once the cursor, where the sorting is going to happen, from a common chunk reaches the first rare variant, the rare haplotypes are reordered by original indices. By then, only zones of rare target haplotypes (contain at least one rare allele throughout variants) participate, where their zones are left merged with rare reference haplotypes.      
+**b. Reach a new rare variant chunk**: Once the cursor, where the sorting is going to happen, from a common chunk reaches the first rare variant, the rare haplotypes are reordered by original indices. By then, only zones of rare target haplotypes (contain at least one rare allele throughout variants) participate, where their zones are left merged with rare reference haplotypes.      
 
 **c. Travel through rare variants**: Within the chunk of rare variants, by where rare target haplotypes carry minor allele, their zones shrink toward 1s carriers after rare-haplotype sorting. Otherwise, the query zones narrow down towards 0s for major allele carriers.  
 
-**d. Tranform from a rare chunk to a common chunk**: When the cursor moves out of the rare variant chunk, rare reference haplotypes are ordered after common haplotypes. The query zones of rare target haplotypes are retained while the others (which was not be through the previous rare chunk) detach the part sticks to rare haplotypes.
+**d. Reach a new common variant chunk**: When the cursor moves out of the rare variant chunk, rare reference haplotypes are ordered after common haplotypes. The query zones of rare target haplotypes are retained while the others (which was not be through the previous rare chunk) detach the part sticks to rare haplotypes.
 
-### State selection
+#### State selection
 
 ## Summary
