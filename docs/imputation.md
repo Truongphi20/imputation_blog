@@ -79,6 +79,12 @@ The process is likewise the flow of performing of spare PBWT. Exeptionally, the 
 
 **d. Reach a new common variant chunk**: When the cursor moves out of the rare variant chunk, rare reference haplotypes are ordered after common haplotypes. The query zones of rare target haplotypes are retained while the others (which was not be through the previous rare chunk) detach the part sticks to rare haplotypes.
 
+Noticably, if the query zone collapsed and shrunk down to lengthen 1, it restarts again to the size of haplotype participants.   
+
 #### State selection
+
+Common variants are grouped according to frequency recombination (cM), which read from the binary file, with the accuracy level associated to  the parameter `--pbwt-modulo-cm` (default: 0.1). In each group, a variant is arbitrarily selected as a variant state.
+
+The selections of haplotype states only happens on the stages of Figure 1a, 1d, where the cursor hovering on common variants. In which, while traveling through common variants, state selections of haplotype occur at the selected variant states or the query zones horizontally collapse and their genetic distance ($\Delta$cM) exceeds 0.05 cM (by default, `pbwt-modulo-cm`/2). Likewise, happlotype state selection is also ignited once the query zones shrink off while reforming order of haplotype types.       
 
 ## Summary
