@@ -255,7 +255,7 @@ class Selection:
         return t
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:445
-    def select_common_pd_fg(self, k, l_all, ref_rac_l):
+    def select_common_pd_fg(self, k, l_all, ref_rac_l, prev_ref_rac_l):
         for htr in range(self.n_tar_haps):
             reset = False
             prev_hap = self.tar_hap[htr]
@@ -394,7 +394,7 @@ class Selection:
                     self.init_common(k, l_hq, prev_ref_rac_l_com)
                 ref_rac_l_com = self.vec_pos[k]["cref"]
                 t = self.read_full_pbwt_av(ref_rac_l_com, t)
-                self.select_common_pd_fg(k, l_hq, ref_rac_l_com)
+                self.select_common_pd_fg(k, l_hq, ref_rac_l_com, prev_ref_rac_l_com)
                 prev_ref_rac_l_com = ref_rac_l_com
                 l_hq += 1
 
