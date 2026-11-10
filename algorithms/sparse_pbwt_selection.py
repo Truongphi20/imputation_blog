@@ -230,6 +230,21 @@ class Selection:
                     g_dash = self.n_ref_haps - len(self.A_small_idx[l])
                     self.last_reset[htr] = self.common2tot[l-1]
 
+        map_big_small = [True for _ in range(self.n_ref_haps)]
+        small_idx = sorted(self.A_small_idx[l])
+        for htr in range(len(small_idx)):
+            map_big_small[small_idx[htr]] = False
+        
+        n_zeros = small_idx[0]
+        for htr in range(n_zeros+1,self.n_ref_haps):
+            if map_big_small[htr]:
+                self.pbwt_array_A[n_zeros] = self.pbwt_array_A[htr]
+                n_zeros += 1
+        for htr in range(len(self.pbwt_small_A)):
+            self.pbwt_array_A[n_zeros] = self.pbwt_small_A[htr]
+            n_zeros += 1
+
+
     # commands/glimpse2/GLIMPSE/phase/src/containers/haplotype_set.cpp:396
     def read_full_pbwt_av(self, ref_rac_l, t):
         occ = [0, ref_rac_l]
