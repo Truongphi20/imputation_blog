@@ -96,4 +96,6 @@ The selections of haplotype states only happens on the stages of Figure 1a, 1d, 
 
 The reference haplotypes had existed within the query zone right before the state selection occured are chosen ensuring the maximum number of selected haplotypes is 12 (defined by `--pbwt-depth`) and obtaining the allele matching with the target haplotype after the query zone adjustment.  
 
+A comprehensive prototype for querying haplotypes and perform state selection is shown at [sparse_pbwt_selection.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt_selection.py).
+
 ## Summary

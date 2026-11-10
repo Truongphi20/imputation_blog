@@ -194,11 +194,11 @@ class Selection:
 
                 if g_dash < f_dash:
                     self.counter_sel_gf += 1
-                    self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr])  # Fixed: self.tar_hap & argument order
+                    self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr])
                     self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
 
                     f_dash = 0
-                    g_dash = self.n_ref_haps  # Fixed: self.n_ref_haps
+                    g_dash = self.n_ref_haps
                     self.last_reset[htr] = k-1
                 
                 j+=1
@@ -211,7 +211,7 @@ class Selection:
                     self.counter_sel_gf += 1
                     if (self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]]) > self.default["pbwt_modulo_cm"]/5.0:
                         self.counter_sel_gf += 1
-                        self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr])  # Fixed: self.tar_hap & argument order
+                        self.selectK(htr, prev_ref_rac_l_com, self.default["K"], self.pbwt_array_A, self.tar_hap[htr]) 
                         self.length_sel_gf.append(self.cm_pos[self.common2tot[l-1]] - self.cm_pos[self.last_reset[htr]])
                     
                     f_dash = 0
