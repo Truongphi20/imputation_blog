@@ -98,4 +98,10 @@ The reference haplotypes had existed within the query zone right before the stat
 
 A comprehensive prototype for querying haplotypes and perform state selection is shown at [sparse_pbwt_selection.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt_selection.py).
 
+#### Backward algorithm
+
+
+#### Forward algorithm
+
+
 ## Summary
