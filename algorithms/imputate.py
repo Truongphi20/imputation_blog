@@ -22,6 +22,7 @@ class Impute:
         self.VAR_TYP = [1, 2, 0, 2, -1, 2, -2]
         self.VAR_ABS = [0, 2, 3, 4,  5, 7,  9]
         self.VAR_REL = [0, 1, 2, 3,  4, 5,  6]
+        self.VAR_ALT = [0, 1, 1, 0,  1, 0,  0]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
 
         self.n_eff_haps = 100
@@ -33,7 +34,7 @@ class Impute:
         self.prob = np.zeros((self.n_states, self.HAP_NUMBER))
         self.probSumH = np.zeros(self.HAP_NUMBER)
         self.probSumT = 0
-        self.probSumK = np.zeros(self.HAP_NUMBER)
+        self.probSumK = np.zeros(self.n_states)
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
     def getTransition(self, prev_abs_idx, next_abs_idx):
@@ -72,7 +73,46 @@ class Impute:
 
         for k in range(self.n_states):
             ah = self.Hvar[curr_rel_locus, k]
-            self.prob[k,:] = (_nt * self.probSumK + _tFreq)*emits[ah]
+            self.prob[k,:] = (_nt * self.probSumK[k] + _tFreq)*emits[ah]
+
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:168
+    def INIT_PEAK_HOM(self, ag):
+        emits = [1 * np.ones(self.HAP_NUMBER), self.ed_phs/self.ee_phs * np.ones(self.HAP_NUMBER)]
+
+        for k in range(self.n_states):
+            ag_ah = 0 if self.Hvar[curr_rel_locus, k] != ag else 1
+            self.prob[k,:] = emits[ag_ah]
+
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:235
+    def RUN_PEAK_HOM(self, ag, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+        _mism = (self.ed_phs/self.ee_phs) * np.ones(self.HAP_NUMBER)
+        for k in range(self.n_states):
+            ah = self.Hvar[curr_rel_locus, k]
+            self.prob[k,:] = (_nt * self.prob[k,:] + _tFreq)
+            if ah != ag:
+                self.prob[k,:] = self.prob[k,:] * _mism
+
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:319
+    def COLLAPSE_PEAK_HOM(self, ag, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+        _mism = (self.ed_phs/self.ee_phs) * np.ones(self.HAP_NUMBER)
+        for k in range(self.n_states):
+            ah = self.Hvar[curr_rel_locus, k]
+            self.prob[k,:] = (_nt * self.probSumK[k] + _tFreq)
+            if ah != ag:
+                self.prob[k,:] = self.prob[k,:] * _mism
 
         self.probSumH = np.sum(self.prob, axis=0)
         self.probSumT = sum(self.probSumH)
@@ -100,6 +140,15 @@ class Impute:
                     self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus], yt, nt)
                 else:
                     self.COLLAPSE_PEAK_HET(VAR_TYP[curr_idx_locus], yt, nt)
+            elif self.VAR_TYP[curr_idx_locus] == -1: # homogenous genotype
+                if curr_idx_locus == 0:
+                    self.INIT_PEAK_HOM(self.VAR_ALT[curr_idx_locus])
+                elif curr_segment_locus != 0:
+                    self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+                else:
+                    self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+                
+
 
 
 
