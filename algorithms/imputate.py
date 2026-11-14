@@ -36,6 +36,8 @@ class Impute:
         self.probSumH = np.zeros(self.HAP_NUMBER)
         self.probSumT = 0
         self.probSumK = np.zeros(self.n_states)
+        self.phasingProb = np.zeros((len(self.segments)*self.n_states, self.HAP_NUMBER))
+        self.HProbs = np.zeros((self.HAP_NUMBER, self.HAP_NUMBER))
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
     def getTransition(self, prev_abs_idx, next_abs_idx):
@@ -146,6 +148,38 @@ class Impute:
         self.probSumH = np.sum(self.prob, axis=0)
         self.probSumT = sum(self.probSumH)
 
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:370
+    def SUMK(self):
+        for k in range(self.n_states):
+            self.probSumK[k] = sum(self.prob[k,:])
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:376
+    def TRANS_HAP(self, curr_idx_locus, curr_segment_index):
+        sumHProbs = 0
+        yt = self.getTransition(self.VAR_ABS[curr_idx_locus], self.VAR_ABS[curr_idx_locus+1])
+        nt = 1-yt
+        _fact2 = nt / self.probSumT
+
+        for h1 in range(self.HAP_NUMBER):
+            _fact1 = (self.probSumH[h1]/probSumT)*yt/self.n_states
+            _sum = np.zeros(self.HAP_NUMBER)
+            for k in range(self.n_states):
+                _sum += (self.prob[k,h1]*_fact2+_fact1) * self.phasingProb[(curr_segment_index+1)*k,:]
+            self.HProbs[h1, :] = _sum
+            sumHProbs += sum(_sum)
+
+        is_invalid = (
+            np.isnan(sumHProbs)
+            or np.isinf(sumHProbs)
+            or sumHProbs < np.finfo(np.float32).tiny
+        )
+
+        return is_invalid
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:400
+    def SAMPLE_DIP(self):
+        pass
+
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -185,6 +219,22 @@ class Impute:
                 else:
                     self.COLLAPSE_FLAT_HET(yt, nt)
 
+            if curr_segment_locus == (self.segments[curr_segment_index] - 1):
+                self.SUMK()
+
+            # PHASE COMMON HETS
+            if (curr_segment_locus == (self.segments[curr_segment_index] - 1)) and (curr_idx_locus != len(self.VAR_TYP)-1):
+                ret1 = self.TRANS_HAP(curr_idx_locus, curr_segment_index)
+                assert ret1
+                ret2 = self.SAMPLE_DIP()
+                assert ret2
+
+            # PHASE RARE HETS
+            if (self.VAR_TYP[curr_idx_locus] == -2):
+                self.IMPUTE_FLAT_HET()
+                curr_missing_locus += 1
+
+            # UPDATE ITERATORS
             curr_segment_locus += 1
             if (curr_segment_locus >= self.segments[curr_segment_index]):
                 curr_segment_index += 1
