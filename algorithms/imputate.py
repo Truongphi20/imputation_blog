@@ -1,0 +1,79 @@
+import numpy as np 
+
+np.random.seed(42)
+
+class Impute:
+    def __init__(self):
+        self.ed_phs = 0.0001
+        self.ee_phs = 1 - self.ed_phs
+
+        self.EMIT0 = np.array([
+            [self.ed_phs, self.ed_phs, self.ed_phs, self.ed_phs, self.ee_phs, self.ee_phs, self.ee_phs, self.ee_phs],
+            [self.ed_phs, self.ed_phs, self.ee_phs, self.ee_phs, self.ed_phs, self.ed_phs, self.ee_phs, self.ee_phs],
+            [self.ed_phs, self.ee_phs, self.ed_phs, self.ee_phs, self.ed_phs, self.ee_phs, self.ed_phs, self.ee_phs]
+        ])
+
+        self.EMIT1 = np.array([
+            [self.ee_phs, self.ee_phs, self.ee_phs, self.ee_phs, self.ed_phs, self.ed_phs, self.ed_phs, self.ed_phs],
+            [self.ee_phs, self.ee_phs, self.ed_phs, self.ed_phs, self.ee_phs, self.ee_phs, self.ed_phs, self.ed_phs],
+            [self.ee_phs, self.ed_phs, self.ee_phs, self.ed_phs, self.ee_phs, self.ed_phs, self.ee_phs, self.ed_phs]
+        ])
+
+        self.VAR_TYP = [1, 2, 0, 2, -1, 2, -2]
+        self.VAR_ABS = [0, 2, 3, 4,  5, 7,  9]
+        self.VAR_REL = [0, 1, 2, 3,  4, 5,  6]
+        self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
+
+        self.n_eff_haps = 100
+        self.n_ref_haps = 20
+        self.n_states = 11
+        self.n_polymorphic_sites = len(self.VAR_TYP)
+        self.Hvar = np.random.randint(0, 2, size=(self.n_polymorphic_sites, self.n_states))
+        self.HAP_NUMBER = 8
+        self.prob = np.zeros((self.n_states, self.HAP_NUMBER))
+        self.probSumH = np.zeros(self.HAP_NUMBER)
+        self.probSumT = 0
+
+    # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
+    def getTransition(self, prev_abs_idx, next_abs_idx):
+        nrho = (-0.04 * self.n_eff_haps) // self.n_ref_haps
+        return max(1e-7, min(1 - np.exp(nrho*(self.cm_pos[next_abs_idx]-self.cm_pos[prev_abs_idx])), 1-1e-7))
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:140
+    def INIT_PEAK_HET(self, curr_het, curr_rel_locus):
+        emits = [self.EMIT0[curr_het], self.EMIT1[curr_het]]
+
+        for k in range(self.n_states):
+            ah = self.Hvar[curr_rel_locus, k]
+            self.prob[k,:] = emits[ah]
+
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH) 
+        
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
+    def forward(self):
+
+        curr_segment_index = 0
+        curr_segment_locus = 0
+        curr_missing_locus = 0
+
+        for curr_idx_locus in range(len(self.VAR_TYP)):
+            curr_abs_locus = self.VAR_ABS[curr_idx_locus]
+            curr_rel_locus = self.VAR_REL[curr_idx_locus]
+
+            yt = 0
+            if curr_idx_locus:
+                yt = self.getTransition(self.VAR_ABS[curr_idx_locus-1], self.VAR_ABS[curr_idx_locus])
+            nt = 1.0 - yt
+
+            if (self.VAR_TYP[curr_idx_locus] >= 0):
+                if curr_idx_locus == 0:
+                    self.INIT_PEAK_HET(self.VAR_TYP[curr_idx_locus], curr_rel_locus)
+
+
+
+
+
+if __name__ == "__main__":
+    f = Impute()
+    f.forward()
