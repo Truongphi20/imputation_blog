@@ -23,6 +23,7 @@ class Impute:
         self.VAR_ABS = [0, 2, 3, 4,  5, 7,  9]
         self.VAR_REL = [0, 1, 2, 3,  4, 5,  6]
         self.VAR_ALT = [0, 1, 1, 0,  1, 0,  0]
+        self.segments = [3, 2, 2]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
 
         self.n_eff_haps = 100
@@ -53,7 +54,7 @@ class Impute:
         self.probSumT = sum(self.probSumH) 
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:203
-    def RUN_PEAK_HET(curr_het, yt, nt):
+    def RUN_PEAK_HET(self, curr_het, yt, nt, curr_rel_locus):
         _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
         _nt = nt / self.probSumT
         emits = [self.EMIT0[curr_het], self.EMIT1[curr_het]]
@@ -66,7 +67,7 @@ class Impute:
         self.probSumT = sum(self.probSumH)
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:287
-    def COLLAPSE_PEAK_HET(self, yt, nt):
+    def COLLAPSE_PEAK_HET(self, curr_het, yt, nt, curr_rel_locus):
         _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
         _nt = nt / self.probSumT
         emits = [self.EMIT0[curr_het], self.EMIT1[curr_het]]
@@ -90,7 +91,7 @@ class Impute:
         self.probSumT = sum(self.probSumH)
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:235
-    def RUN_PEAK_HOM(self, ag, yt, nt):
+    def RUN_PEAK_HOM(self, ag, yt, nt, curr_rel_locus):
         _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
         _nt = nt / self.probSumT
         _mism = (self.ed_phs/self.ee_phs) * np.ones(self.HAP_NUMBER)
@@ -116,6 +117,35 @@ class Impute:
 
         self.probSumH = np.sum(self.prob, axis=0)
         self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:196
+    def INIT_FLAT_HET(self):
+        self.prob.fill(1/(self.HAP_NUMBER * self.n_states))
+        self.probSumH.fill(1/self.HAP_NUMBER)
+        self.probSumT = 1
+    
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:271
+    def RUN_FLAT_HET(self, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+
+        for k in range(self.n_states):
+            self.prob[k,:] = _nt * self.prob[k,:] + _tFreq
+        
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:353
+    def COLLAPSE_FLAT_HET(self, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+
+        for k in range(self.n_states):
+            self.prob[k,:] = _nt * self.probSumK[k] + _tFreq
+        
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
+
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -137,16 +167,28 @@ class Impute:
                 if curr_idx_locus == 0:
                     self.INIT_PEAK_HET(self.VAR_TYP[curr_idx_locus], curr_rel_locus)
                 elif curr_segment_locus != 0:
-                    self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus], yt, nt)
+                    self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus], yt, nt, curr_rel_locus)
                 else:
-                    self.COLLAPSE_PEAK_HET(VAR_TYP[curr_idx_locus], yt, nt)
+                    self.COLLAPSE_PEAK_HET(self.VAR_TYP[curr_idx_locus], yt, nt, curr_rel_locus)
             elif self.VAR_TYP[curr_idx_locus] == -1: # homogenous genotype
                 if curr_idx_locus == 0:
                     self.INIT_PEAK_HOM(self.VAR_ALT[curr_idx_locus])
                 elif curr_segment_locus != 0:
-                    self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+                    self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
                 else:
                     self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+            elif self.VAR_TYP[curr_idx_locus] == -2: # flat heterogenous genotype
+                if curr_idx_locus == 0:
+                    self.INIT_FLAT_HET()
+                elif curr_segment_locus != 0:
+                    self.RUN_FLAT_HET(yt, nt)
+                else:
+                    self.COLLAPSE_FLAT_HET(yt, nt)
+
+            curr_segment_locus += 1
+            if (curr_segment_locus >= self.segments[curr_segment_index]):
+                curr_segment_index += 1
+                curr_segment_locus = 0
                 
 
 
