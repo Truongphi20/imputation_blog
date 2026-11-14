@@ -33,6 +33,7 @@ class Impute:
         self.prob = np.zeros((self.n_states, self.HAP_NUMBER))
         self.probSumH = np.zeros(self.HAP_NUMBER)
         self.probSumT = 0
+        self.probSumK = np.zeros(self.HAP_NUMBER)
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
     def getTransition(self, prev_abs_idx, next_abs_idx):
@@ -62,6 +63,19 @@ class Impute:
         
         self.probSumH = np.sum(self.prob, axis=0)
         self.probSumT = sum(self.probSumH)
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:287
+    def COLLAPSE_PEAK_HET(self, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+        emits = [self.EMIT0[curr_het], self.EMIT1[curr_het]]
+
+        for k in range(self.n_states):
+            ah = self.Hvar[curr_rel_locus, k]
+            self.prob[k,:] = (_nt * self.probSumK + _tFreq)*emits[ah]
+
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -79,11 +93,13 @@ class Impute:
                 yt = self.getTransition(self.VAR_ABS[curr_idx_locus-1], self.VAR_ABS[curr_idx_locus])
             nt = 1.0 - yt
 
-            if (self.VAR_TYP[curr_idx_locus] >= 0):
+            if (self.VAR_TYP[curr_idx_locus] >= 0):  # heterogenous genotype (0, 1, 2)
                 if curr_idx_locus == 0:
                     self.INIT_PEAK_HET(self.VAR_TYP[curr_idx_locus], curr_rel_locus)
                 elif curr_segment_locus != 0:
-                    self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus])
+                    self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus], yt, nt)
+                else:
+                    self.COLLAPSE_PEAK_HET(VAR_TYP[curr_idx_locus], yt, nt)
 
 
 
