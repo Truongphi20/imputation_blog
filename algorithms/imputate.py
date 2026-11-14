@@ -49,6 +49,19 @@ class Impute:
 
         self.probSumH = np.sum(self.prob, axis=0)
         self.probSumT = sum(self.probSumH) 
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:203
+    def RUN_PEAK_HET(curr_het, yt, nt):
+        _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
+        _nt = nt / self.probSumT
+        emits = [self.EMIT0[curr_het], self.EMIT1[curr_het]]
+
+        for k in range(self.n_states):
+            ah = self.Hvar[curr_rel_locus, k]
+            self.prob[k,:] = (_nt * self.prob[k,:] + _tFreq)*emits[ah] 
+        
+        self.probSumH = np.sum(self.prob, axis=0)
+        self.probSumT = sum(self.probSumH)
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -69,6 +82,8 @@ class Impute:
             if (self.VAR_TYP[curr_idx_locus] >= 0):
                 if curr_idx_locus == 0:
                     self.INIT_PEAK_HET(self.VAR_TYP[curr_idx_locus], curr_rel_locus)
+                elif curr_segment_locus != 0:
+                    self.RUN_PEAK_HET(self.VAR_TYP[curr_idx_locus])
 
 
 
