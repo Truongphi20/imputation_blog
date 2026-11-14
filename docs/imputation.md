@@ -98,10 +98,30 @@ The reference haplotypes had existed within the query zone right before the stat
 
 A comprehensive prototype for querying haplotypes and perform state selection is shown at [sparse_pbwt_selection.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt_selection.py).
 
+#### Forward algorithm
+
+```{math}
+:label: forward-algorithm
+\begin{cases}
+\begin{aligned}
+
+\rho_i &= 1 - \exp \left( \frac{-0.04N_e \Delta d_i}{K} \right)  \\
+F_{ij}^{(k+1)} &= \left[ F_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
+
+\end{aligned}
+\end{cases}
+```
+
+|  Current sample genotype |   Emission ($E_{ij}$)  |
+| :----------- | :------------------  |
+| Heterogeneous | State allele: <br> - Reference: $E_{ij}=\delta$; <br> - Alternative:  $E_{ij}=1-\delta$  |
+| Homologous   | Compare state allele with the first allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
+| Flat         |  $E_{ij}=1$         |
+
+
 #### Backward algorithm
 
 
-#### Forward algorithm
 
 
 ## Summary
