@@ -23,11 +23,14 @@ class Impute:
 
         self.VAR_TYP = [1, 2, 0, 2, -1, 2, -2]
         self.VAR_ABS = [0, 2, 3, 4,  5, 7,  9]
-        self.VAR_REL = [0, 1, 2, 3,  4, 5,  6]
-        self.VAR_ALT = [0, 1, 1, 0,  1, 0,  0]
+        self.H0 = [0,0,1,1,0,1,0,1,1,0,1,1,0,0,1]
+        self.H1 = [1,1,0,0,1,1,1,0,0,1,0,0,1,1,0]
+        self.monomorphic_index = [1,6,8,10,11,12,13,14]
         self.segments = [3, 2, 2]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
 
+        self.VAR_ALT = [self.H0[k] for k in self.VAR_ABS]
+        self.VAR_REL = list(range(len(self.VAR_TYP)))
         self.n_segs = len(self.segments)
         self.n_eff_haps = 100
         self.n_ref_haps = 20
@@ -346,7 +349,8 @@ class Impute:
                 curr_segment_index -= 1
                 curr_segment_locus = self.segments[curr_segment_index] - 1
 
-
+    def ALLELE(self, hap, pos):
+        return hap & (1 << pos)
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:247
     def rephaseHaplotypes(self):
@@ -358,7 +362,42 @@ class Impute:
 
         self.dip_sampled[0] = self.sample(self.DProbs, self.sumDProbs)
         self.forward()
-                
+
+        curr_segment_index = 0
+        curr_segment_locus = 0
+        curr_missing_locus = 0
+        for curr_idx_locus in range(len(self.VAR_TYP)):
+            if self.VAR_TYP[curr_idx_locus] >= 0:
+                idx_h0 = self.dip_sampled[curr_segment_index]
+                idx_h1 = self.HAP_NUMBER - self.dip_sampled[curr_segment_index] - 1
+                a0 = self.ALLELE(self.HAP_NUMBER - idx_h0 - 1, 2 - self.VAR_TYP[curr_idx_locus])
+                a1 = self.ALLELE(self.HAP_NUMBER - idx_h1 - 1, 2 - self.VAR_TYP[curr_idx_locus])
+                self.H0[self.VAR_ABS[curr_idx_locus]] = a0
+                self.H1[self.VAR_ABS[curr_idx_locus]] = a1
+            elif self.VAR_TYP[curr_idx_locus] == -2:
+                idx_h0 = self.dip_sampled[curr_segment_index]
+                idx_h1 = self.HAP_NUMBER - self.dip_sampled[curr_segment_index] - 1
+                h0a0 = 1 - self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h0]
+                h0a1 = self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h0]
+                h1a0 = 1 - self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h1]
+                h1a1 = self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h1]
+                p01 = (h0a0*self.ee_phs + h0a1*self.ed_phs) * (h1a1*self.ee_phs + h1a0*self.ed_phs)
+                p10 = (h0a1*self.ee_phs + h0a0*self.ed_phs) * (h1a0*self.ee_phs + h1a1*self.ed_phs)
+                sumk = p01+p10
+                p01 = min(0,max(1,p01/sumk))
+                p10 = min(0,max(1,p10/sumk))
+                rf = int(random.uniform(0, 1)*sumk < p01)
+                self.H0[self.VAR_ABS[curr_idx_locus]] = rf
+                self.H1[self.VAR_ABS[curr_idx_locus]] = 1-rf
+                curr_missing_locus += 1
+            
+            curr_segment_locus += 1
+            if curr_segment_locus >= self.segments[curr_segment_index]:
+                curr_segment_index += 1
+                curr_segment_locus = 0
+        
+        # Shuffling het at monomorphic
+
 
 
 
