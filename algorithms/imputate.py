@@ -25,7 +25,7 @@ class Impute:
         self.VAR_ABS = [0, 2, 3, 4,  5, 7,  9]
         self.H0 = [0,0,1,1,0,1,0,1,1,0,1,1,0,0,1]
         self.H1 = [1,1,0,0,1,1,1,0,0,1,0,0,1,1,0]
-        self.monomorphic_index = [1,6,8,10,11,12,13,14]
+        self.monomorphic_sites = [1,6,8,10,11,12,13,14]
         self.segments = [3, 2, 2]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
 
@@ -377,10 +377,10 @@ class Impute:
             elif self.VAR_TYP[curr_idx_locus] == -2:
                 idx_h0 = self.dip_sampled[curr_segment_index]
                 idx_h1 = self.HAP_NUMBER - self.dip_sampled[curr_segment_index] - 1
-                h0a0 = 1 - self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h0]
-                h0a1 = self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h0]
-                h1a0 = 1 - self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h1]
-                h1a1 = self.imputeProbOf1s[curr_missing_locus*self.HAP_NUMBER+idx_h1]
+                h0a0 = 1 - self.imputeProbOf1s[curr_missing_locus,idx_h0]
+                h0a1 = self.imputeProbOf1s[curr_missing_locus,idx_h0]
+                h1a0 = 1 - self.imputeProbOf1s[curr_missing_locus,idx_h1]
+                h1a1 = self.imputeProbOf1s[curr_missing_locus,idx_h1]
                 p01 = (h0a0*self.ee_phs + h0a1*self.ed_phs) * (h1a1*self.ee_phs + h1a0*self.ed_phs)
                 p10 = (h0a1*self.ee_phs + h0a0*self.ed_phs) * (h1a0*self.ee_phs + h1a1*self.ed_phs)
                 sumk = p01+p10
@@ -397,10 +397,19 @@ class Impute:
                 curr_segment_locus = 0
         
         # Shuffling het at monomorphic
-
+        for l in range(len(self.monomorphic_sites)):
+            if self.H0[self.monomorphic_sites[l]] != self.H1[self.monomorphic_sites[l]]:
+                rf = int(random.uniform(0, 1) < 0.5)
+                self.H0[self.monomorphic_sites[l]] = rf
+                self.H1[self.monomorphic_sites[l]] = 1-rf
 
 
 
 if __name__ == "__main__":
     f = Impute()
+    print("original H0: ", f.H0)
+    print("original H1: ", f.H1)
+    
     f.rephaseHaplotypes()
+    print("updated  H0: ", f.H0)
+    print("updated  H1: ", f.H1)
