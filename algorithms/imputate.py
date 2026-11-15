@@ -1,6 +1,8 @@
 import numpy as np 
+import random
 
 np.random.seed(42)
+random.seed(42)
 
 class Impute:
     def __init__(self):
@@ -26,6 +28,7 @@ class Impute:
         self.segments = [3, 2, 2]
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.62, 4.88, 5.02, 5.42]
 
+        self.n_segs = len(self.segments)
         self.n_eff_haps = 100
         self.n_ref_haps = 20
         self.n_states = 11
@@ -36,8 +39,12 @@ class Impute:
         self.probSumH = np.zeros(self.HAP_NUMBER)
         self.probSumT = 0
         self.probSumK = np.zeros(self.n_states)
-        self.phasingProb = np.zeros((len(self.segments)*self.n_states, self.HAP_NUMBER))
+        self.phasingProb = np.zeros((self.n_segs*self.n_states, self.HAP_NUMBER))
         self.HProbs = np.zeros((self.HAP_NUMBER, self.HAP_NUMBER))
+        self.dip_sampled = [-1 for _ in range(self.n_segs)]
+        self.DProbs = np.zeros(self.HAP_NUMBER)
+        self.sumHProbs = 0
+        self.sumDProbs = 0
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
     def getTransition(self, prev_abs_idx, next_abs_idx):
@@ -155,7 +162,7 @@ class Impute:
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:376
     def TRANS_HAP(self, curr_idx_locus, curr_segment_index):
-        sumHProbs = 0
+        self.sumHProbs = 0
         yt = self.getTransition(self.VAR_ABS[curr_idx_locus], self.VAR_ABS[curr_idx_locus+1])
         nt = 1-yt
         _fact2 = nt / self.probSumT
@@ -166,20 +173,42 @@ class Impute:
             for k in range(self.n_states):
                 _sum += (self.prob[k,h1]*_fact2+_fact1) * self.phasingProb[(curr_segment_index+1)*k,:]
             self.HProbs[h1, :] = _sum
-            sumHProbs += sum(_sum)
+            self.sumHProbs += sum(_sum)
 
         is_invalid = (
-            np.isnan(sumHProbs)
-            or np.isinf(sumHProbs)
-            or sumHProbs < np.finfo(np.float32).tiny
+            np.isnan(self.sumHProbs)
+            or np.isinf(self.sumHProbs)
+            or self.sumHProbs < np.finfo(np.float32).tiny
         )
 
         return is_invalid
 
-    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:400
-    def SAMPLE_DIP(self):
-        pass
+    # commands/glimpse2/GLIMPSE/common/src/utils/random_number.h:89
+    def sample(self, vec, suma):
+        csum = vec[0]
+        u = random.uniform(0, 1) * suma
+        for i in range(len(vec)-1):
+            if u <= csum:
+                return i
+            csum += vec[i+1]
+        return len(vec) - 1
 
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:400
+    def SAMPLE_DIP(self, curr_segment_index):
+        self.sumDProbs = 0
+        for d in range(self.HAP_NUMBER):
+            prev_h0 = self.dip_sampled[curr_segment_index]
+            prev_h1 = self.HAP_NUMBER - self.dip_sampled[curr_segment_index] - 1
+            DProbs[d] = (self.HProbs[prev_h0, d] / self.sumHProbs) * (HProbs[prev_h1, (self.HAP_NUMBER - d - 1)] / self.sumHProbs)
+            self.sumDProbs += DProbs[d]
+        
+        is_invalid = (
+            np.isnan(self.sumDProbs)
+            or np.isinf(self.sumDProbs)
+            or self.sumDProbs < np.finfo(np.float32).tiny
+        )
+        dip_sampled[curr_segment_index+1] = self.sample(DProbs, sumDProbs)
+        return is_invalid
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -226,7 +255,7 @@ class Impute:
             if (curr_segment_locus == (self.segments[curr_segment_index] - 1)) and (curr_idx_locus != len(self.VAR_TYP)-1):
                 ret1 = self.TRANS_HAP(curr_idx_locus, curr_segment_index)
                 assert ret1
-                ret2 = self.SAMPLE_DIP()
+                ret2 = self.SAMPLE_DIP(curr_segment_index)
                 assert ret2
 
             # PHASE RARE HETS
