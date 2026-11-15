@@ -45,6 +45,10 @@ class Impute:
         self.DProbs = np.zeros(self.HAP_NUMBER)
         self.sumHProbs = 0
         self.sumDProbs = 0
+        self.n_miss = sum([1 for i in self.VAR_TYP if i == -2])
+        self.imputeProbSum = np.zeros((self.n_miss, self.HAP_NUMBER))
+        self.imputeProb = np.zeros((self.n_miss*self.n_states, self.HAP_NUMBER))
+        self.imputeProbOf1s = np.zeros((self.n_miss, self.HAP_NUMBER))
 
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.h:102
     def getTransition(self, prev_abs_idx, next_abs_idx):
@@ -168,7 +172,7 @@ class Impute:
         _fact2 = nt / self.probSumT
 
         for h1 in range(self.HAP_NUMBER):
-            _fact1 = (self.probSumH[h1]/probSumT)*yt/self.n_states
+            _fact1 = (self.probSumH[h1]/self.probSumT)*yt/self.n_states
             _sum = np.zeros(self.HAP_NUMBER)
             for k in range(self.n_states):
                 _sum += (self.prob[k,h1]*_fact2+_fact1) * self.phasingProb[(curr_segment_index+1)*k,:]
@@ -199,16 +203,31 @@ class Impute:
         for d in range(self.HAP_NUMBER):
             prev_h0 = self.dip_sampled[curr_segment_index]
             prev_h1 = self.HAP_NUMBER - self.dip_sampled[curr_segment_index] - 1
-            DProbs[d] = (self.HProbs[prev_h0, d] / self.sumHProbs) * (HProbs[prev_h1, (self.HAP_NUMBER - d - 1)] / self.sumHProbs)
-            self.sumDProbs += DProbs[d]
+            self.DProbs[d] = (self.HProbs[prev_h0, d] / self.sumHProbs) * (self.HProbs[prev_h1, (self.HAP_NUMBER - d - 1)] / self.sumHProbs)
+            self.sumDProbs += self.DProbs[d]
         
         is_invalid = (
             np.isnan(self.sumDProbs)
             or np.isinf(self.sumDProbs)
             or self.sumDProbs < np.finfo(np.float32).tiny
         )
-        dip_sampled[curr_segment_index+1] = self.sample(DProbs, sumDProbs)
+        self.dip_sampled[curr_segment_index+1] = self.sample(self.DProbs, self.sumDProbs)
         return is_invalid
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:414
+    def IMPUTE_FLAT_HET(self, curr_missing_locus, curr_rel_locus):
+        _scaleR = 1/self.imputeProbSum[curr_missing_locus,:]
+        _scaleL = 1/self.probSumH
+        sums = [np.zeros(self.HAP_NUMBER),np.zeros(self.HAP_NUMBER)]
+
+        for k in range(self.n_states):
+            ah =  self.Hvar[curr_rel_locus, k]
+            sums[ah] += sums[ah] \
+                            + (self.imputeProb[curr_missing_locus*self.n_states + k,:] * _scaleR) \
+                            + (self.prob[k,:] * _scaleL)
+        
+        _norm_sum = sums[1] / (sums[0] + sums[1])
+        self.imputeProbOf1s[curr_missing_locus,:] = np.maximum(0, np.minimum(1, _norm_sum))
         
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:142
     def forward(self):
@@ -260,7 +279,7 @@ class Impute:
 
             # PHASE RARE HETS
             if (self.VAR_TYP[curr_idx_locus] == -2):
-                self.IMPUTE_FLAT_HET()
+                self.IMPUTE_FLAT_HET(curr_missing_locus, curr_rel_locus)
                 curr_missing_locus += 1
 
             # UPDATE ITERATORS
@@ -268,6 +287,11 @@ class Impute:
             if (curr_segment_locus >= self.segments[curr_segment_index]):
                 curr_segment_index += 1
                 curr_segment_locus = 0
+
+    # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:247
+    def rephaseHaplotypes(self):
+        self.dip_sampled[0] = self.sample(self.DProbs, self.sumDProbs)
+        self.forward()
                 
 
 
@@ -277,4 +301,4 @@ class Impute:
 
 if __name__ == "__main__":
     f = Impute()
-    f.forward()
+    f.rephaseHaplotypes()
