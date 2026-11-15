@@ -297,7 +297,7 @@ class Impute:
         curr_segment_locus = self.segments[-1] - 1
         curr_missing_locus = self.n_miss - 1
 
-        for curr_idx_locus in range(len(self.VAR_TYP)-1, 0, -1):
+        for curr_idx_locus in range(len(self.VAR_TYP)-1, -1, -1):
             curr_abs_locus = self.VAR_ABS[curr_idx_locus]
             curr_rel_locus = self.VAR_REL[curr_idx_locus]
 
