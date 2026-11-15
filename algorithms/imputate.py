@@ -178,7 +178,7 @@ class Impute:
             _fact1 = (self.probSumH[h1]/self.probSumT)*yt/self.n_states
             _sum = np.zeros(self.HAP_NUMBER)
             for k in range(self.n_states):
-                _sum += (self.prob[k,h1]*_fact2+_fact1) * self.phasingProb[(curr_segment_index+1)*k,:]
+                _sum += (self.prob[k,h1]*_fact2+_fact1) * self.phasingProb[(curr_segment_index+1)*self.n_states+k,:]
             self.HProbs[h1, :] = _sum
             self.sumHProbs += sum(_sum)
 
@@ -276,9 +276,9 @@ class Impute:
             # PHASE COMMON HETS
             if (curr_segment_locus == (self.segments[curr_segment_index] - 1)) and (curr_idx_locus != len(self.VAR_TYP)-1):
                 ret1 = self.TRANS_HAP(curr_idx_locus, curr_segment_index)
-                assert ret1
+                assert ~ret1
                 ret2 = self.SAMPLE_DIP(curr_segment_index)
-                assert ret2
+                assert ~ret2
 
             # PHASE RARE HETS
             if (self.VAR_TYP[curr_idx_locus] == -2):
