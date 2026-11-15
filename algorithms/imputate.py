@@ -328,23 +328,23 @@ class Impute:
                 else:
                     self.COLLAPSE_FLAT_HET(yt, nt)
 
-        if curr_segment_locus == 0:
-            self.SUMK()
-            self.phasingProb[0:curr_segment_index*self.n_states, 0:self.HAP_NUMBER] = self.prob
-            self.phasingProbSum[curr_segment_index,:] = self.probSumH
-            self.phasingProbSumSum[curr_segment_index] = self.probSumT
+            if curr_segment_locus == 0:
+                self.SUMK()
+                self.phasingProb[curr_segment_index*self.n_states:(curr_segment_index+1)*self.n_states, 0:self.HAP_NUMBER] = self.prob
+                self.phasingProbSum[curr_segment_index,:] = self.probSumH
+                self.phasingProbSumSum[curr_segment_index] = self.probSumT
 
-        # STORE PROBS FOR PHASING RARE HETS
-        if self.VAR_TYP[curr_idx_locus] == -2:
-            self.imputeProb[0:curr_missing_locus*self.n_states, 0:self.HAP_NUMBER] = self.prob
-            self.imputeProbSum[curr_segment_index,:] = self.probSumH
-            self.imputeProbSumSum[curr_segment_index] = self.probSumT
-            curr_missing_locus -= 1
-        
-        curr_segment_locus -= 1
-        if (curr_segment_locus < 0) and (curr_segment_index > 0):
-            curr_segment_index -= 1
-            curr_segment_locus = self.segments[curr_segment_index] - 1
+            # STORE PROBS FOR PHASING RARE HETS
+            if self.VAR_TYP[curr_idx_locus] == -2:
+                self.imputeProb[curr_missing_locus*self.n_states:(curr_missing_locus+1)*self.n_states, 0:self.HAP_NUMBER] = self.prob
+                self.imputeProbSum[curr_missing_locus,:] = self.probSumH
+                self.imputeProbSumSum[curr_missing_locus] = self.probSumT
+                curr_missing_locus -= 1
+            
+            curr_segment_locus -= 1
+            if (curr_segment_locus < 0) and (curr_segment_index > 0):
+                curr_segment_index -= 1
+                curr_segment_locus = self.segments[curr_segment_index] - 1
 
 
 
