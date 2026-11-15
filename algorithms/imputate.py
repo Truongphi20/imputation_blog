@@ -49,6 +49,7 @@ class Impute:
         self.imputeProbSum = np.zeros((self.n_miss, self.HAP_NUMBER))
         self.imputeProb = np.zeros((self.n_miss*self.n_states, self.HAP_NUMBER))
         self.imputeProbOf1s = np.zeros((self.n_miss, self.HAP_NUMBER))
+        self.phasingProbSum = np.zeros((self.n_segs, self.HAP_NUMBER))
         self.phasingProbSumSum = np.zeros(self.n_segs)
         self.imputeProbSumSum = np.zeros(self.n_miss)
 
@@ -120,7 +121,7 @@ class Impute:
         self.probSumT = sum(self.probSumH)
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.h:319
-    def COLLAPSE_PEAK_HOM(self, ag, yt, nt):
+    def COLLAPSE_PEAK_HOM(self, ag, yt, nt, curr_rel_locus):
         _tFreq = self.probSumH * yt / (self.n_states*self.probSumT)
         _nt = nt / self.probSumT
         _mism = (self.ed_phs/self.ee_phs) * np.ones(self.HAP_NUMBER)
@@ -260,7 +261,7 @@ class Impute:
                 elif curr_segment_locus != 0:
                     self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
                 else:
-                    self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+                    self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
             elif self.VAR_TYP[curr_idx_locus] == -2: # flat heterogenous genotype
                 if curr_idx_locus == 0:
                     self.INIT_FLAT_HET()
@@ -298,7 +299,7 @@ class Impute:
 
         for curr_idx_locus in range(len(self.VAR_TYP)-1, 0, -1):
             curr_abs_locus = self.VAR_ABS[curr_idx_locus]
-		    curr_rel_locus = self.VAR_REL[curr_idx_locus]
+            curr_rel_locus = self.VAR_REL[curr_idx_locus]
 
             yt = 0
             if curr_idx_locus < len(self.VAR_TYP)-1:
@@ -318,7 +319,7 @@ class Impute:
                 elif curr_segment_locus != (self.segments[curr_segment_index]-1):
                     self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
                 else:
-                    self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt)
+                    self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
             elif self.VAR_TYP[curr_idx_locus] == -2: # flat heterogenous genotype
                 if curr_idx_locus == len(self.VAR_TYP)-1:
                     self.INIT_FLAT_HET()
@@ -350,6 +351,11 @@ class Impute:
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:247
     def rephaseHaplotypes(self):
         self.backward()
+        self.sumDProbs = 0
+        for d in range(self.HAP_NUMBER):
+            self.DProbs[d] = (self.phasingProbSum[0,d] / self.phasingProbSumSum[0]) * (self.phasingProbSum[0,self.HAP_NUMBER - d - 1] / self.phasingProbSumSum[0])
+            self.sumDProbs += self.DProbs[d]
+
         self.dip_sampled[0] = self.sample(self.DProbs, self.sumDProbs)
         self.forward()
                 
