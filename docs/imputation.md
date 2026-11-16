@@ -38,7 +38,7 @@ According to positions of variants in reference panel, base stacks are determine
 \begin{cases}
 \begin{aligned}
 
-\epsilon_k &= 10^{-0.1Q_k} \\
+\log(\epsilon_k) &= -0.1Q_k \\
 L_{(n,n)} &= \sum_{k \in \{n\} }{D_k \log(1-\epsilon_k)} + \sum_{k \notin \{n\}}{D_k \log \left(\frac{\epsilon_k}{3} \right)} \\
 L_{(n,m)} &= \sum_{k\in\{n,m\}}{D_k \log \left(\frac{1}{2} - \frac{\epsilon_k}{3} \right)} + \sum_{k\notin \{n,m\}}{D_k \log \left(\frac{\epsilon_k}{3} \right)}
 
@@ -98,15 +98,15 @@ The reference haplotypes had existed within the query zone right before the stat
 
 A comprehensive prototype for querying haplotypes and perform state selection is shown at [sparse_pbwt_selection.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt_selection.py).
 
-#### Forward algorithm
+#### Backward algorithm
 
 ```{math}
-:label: forward-algorithm
+:label: backward-algorithm
 \begin{cases}
 \begin{aligned}
 
 \rho_i &= 1 - \exp \left( \frac{-0.04N_e \Delta d_i}{K} \right)  \\
-F_{ij}^{(k+1)} &= \left[ F_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
+B_{ij}^{(k-1)} &= \left[ B_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
 
 \end{aligned}
 \end{cases}
@@ -118,9 +118,10 @@ F_{ij}^{(k+1)} &= \left[ F_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_
 | Homologous   | Compare state allele with the first allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
 | Flat         |  $E_{ij}=1$         |
 
+#### Forward algorithm
 
-#### Backward algorithm
 
+#### Re-estimate haplotypes
 
 
 
