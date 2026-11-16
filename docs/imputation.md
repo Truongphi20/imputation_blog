@@ -100,8 +100,10 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 
 #### Backward algorithm
 
+![](./static/intro_fb.png)
+
 ```{math}
-:label: backward-algorithm
+:label: bw-algorithm
 \begin{cases}
 \begin{aligned}
 

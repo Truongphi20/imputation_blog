@@ -251,7 +251,7 @@ class Impute:
                 yt = self.getTransition(self.VAR_ABS[curr_idx_locus-1], self.VAR_ABS[curr_idx_locus])
             nt = 1.0 - yt
 
-            if (self.VAR_TYP[curr_idx_locus] >= 0):  # heterogenous genotype (0, 1, 2)
+            if (self.VAR_TYP[curr_idx_locus] >= 0):  # heterogeneous genotype (0, 1, 2)
                 if curr_idx_locus == 0:
                     self.INIT_PEAK_HET(self.VAR_TYP[curr_idx_locus], curr_rel_locus)
                 elif curr_segment_locus != 0:
@@ -265,7 +265,7 @@ class Impute:
                     self.RUN_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
                 else:
                     self.COLLAPSE_PEAK_HOM(self.VAR_ALT[curr_idx_locus], yt, nt, curr_rel_locus)
-            elif self.VAR_TYP[curr_idx_locus] == -2: # flat heterogenous genotype
+            elif self.VAR_TYP[curr_idx_locus] == -2: # flat heterogeneous genotype
                 if curr_idx_locus == 0:
                     self.INIT_FLAT_HET()
                 elif curr_segment_locus != 0:
