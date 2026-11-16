@@ -350,7 +350,7 @@ class Impute:
                 curr_segment_locus = self.segments[curr_segment_index] - 1
 
     def ALLELE(self, hap, pos):
-        return hap & (1 << pos)
+        return int(bool(hap & (1 << pos)))
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:247
     def rephaseHaplotypes(self):
