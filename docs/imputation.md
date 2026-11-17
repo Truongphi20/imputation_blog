@@ -107,7 +107,7 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 \begin{cases}
 \begin{aligned}
 
-\rho_i &= 1 - \exp \left( \frac{-0.04N_e \Delta d_i}{K} \right)  \\
+\rho_i &= 1 - \exp \left( \frac{-4N_e \Delta d_i}{K} \right)  \\
 B_{ij}^{(k-1)} &= \left[ B_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
 
 \end{aligned}
