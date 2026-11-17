@@ -108,7 +108,9 @@ After selecting states, polymorphic sites, including rare variants where any sta
 Introduction of the imputation model.
 ```
 
-Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained.  
+Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained. In the backward algorithm, the order of processing is from the last to the first site. Within a segment, there are eight hypothetical peaks which represent for eight possible strings of alleles at the three heterogeneous sites ($2^{3}=8$). 
+
+Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and other valid sites is derrived according to Equation [](#bw-algorithm).     
 
 ```{math}
 :label: bw-algorithm
