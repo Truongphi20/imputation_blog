@@ -108,6 +108,7 @@ After selecting states, polymorphic sites, including rare variants where any sta
 Introduction of the imputation model.
 ```
 
+Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained.  
 
 ```{math}
 :label: bw-algorithm
