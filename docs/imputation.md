@@ -117,11 +117,15 @@ B_{ij}^{(k-1)} &= \left[ B_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_
 |  Current sample genotype |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
 | Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
-| Homologous   | Compare state allele with the first allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
+| Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
 | Flat         |  $E_{ij}=1$         |
 
 #### Forward algorithm
 
+```{math}
+:label: fw-algorithm
+F_{ij}^{(k+1)} &= \left[ F_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
+```
 
 #### Re-estimate haplotypes
 
