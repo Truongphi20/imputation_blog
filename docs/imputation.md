@@ -107,8 +107,8 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 \begin{cases}
 \begin{aligned}
 
-\rho_i &= 1 - \exp \left( \frac{-4N_e \Delta d_i}{K} \right)  \\
-B_{ij}^{(k-1)} &= \left[ B_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
+\rho_i &= 1 - \exp \left( \frac{-4N_e \Delta d_i}{M} \right)  \\
+B_{ij}^{(k-1)} &= \frac{1}{\sum{B_{ij}^{(k)}}}\left[ B_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right] E_{ij}
 
 \end{aligned}
 \end{cases}
@@ -128,7 +128,7 @@ haha
 
 ```{math}
 :label: fw-algorithm
-F_{ij}^{(k+1)} &= \left[ F_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_i}{N S^{(k)}} \right] E_{ij}
+F_{ij}^{(k+1)} = \frac{1}{\sum{F_{ij}^{(k)}}}\left[ F_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right] E_{ij}
 ```
 
 #### Re-estimate haplotypes
