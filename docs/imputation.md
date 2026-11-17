@@ -114,6 +114,10 @@ B_{ij}^{(k-1)} &= \left[ B_{ij}^{(k)}\frac{1-\rho_i}{S^{(k)}} + s_{j}\frac{\rho_
 \end{cases}
 ```
 
+:::{tip} Explain recombination probability ($\rho_i$)
+haha
+:::
+
 |  Current sample genotype |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
 | Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
