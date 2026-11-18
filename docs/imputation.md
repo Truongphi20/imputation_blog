@@ -29,7 +29,11 @@ Command explanation:
 
 ### Genotype likelihood estimation 
 
-![](./static/genotype_likelihood.png)
+```{figure} ./static/genotype_likelihood.png
+:label: genotype_likelihood
+:width: 80%
+Genotype estimate based on sequencing reads
+```
 
 According to positions of variants in reference panel, base stacks are determined by base calls of reads in the bam file, which were already mapped on the same reference genome, at that positions. Each base call in the stack carrying quality score ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score)) through sequencing process. Both base calls and quality score are ultilized to estimate genotypes for sample at these variant positions.  
 
@@ -134,16 +138,16 @@ The recombination probability $\rho_i$ derived from the probability mass functio
 P(X = k) = \frac{\lambda^{k}e^{-\lambda}}{k!}
 ```
 
-Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens at a loci within the range lengthening $\Delta d$ between the two consecutive variants ($\Delta d$ in Morgan unit). Noteably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events at the loci for each haplotype gained by normalizing with the total number of haplotypes $M$.
+Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d$ between the two consecutive variants ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
 
-By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites is described by $\rho_i$.        
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites is described by $\rho_i$. Notably, $\rho_i$ is clamped in $[0,1]$.         
 :::
 
 |  Current sample genotype |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
 | Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
 | Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
-| heterogenous flat |  $E_{ij}=1$         |
+| Heterogenous flat |  $E_{ij}=1$         |
 
 #### Forward algorithm
 
