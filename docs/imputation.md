@@ -160,6 +160,12 @@ Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `
 F_{ij}^{(k+1)} = \frac{1}{\sum{F_{ij}^{(k)}}}\left[ F_{ij}^{(k)}(1-\rho_k) + s_{j}\frac{\rho_k}{N} \right] E_{ij}
 ```
 
+
+```{math}
+:label: trans-hap
+H_{pq}^{(t)} = \sum_{i=1}^{N}{ F_{ip} B_{iq} } 
+```
+
 #### Re-estimate haplotypes
 
 
