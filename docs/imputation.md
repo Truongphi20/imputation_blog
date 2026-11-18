@@ -110,22 +110,33 @@ Introduction of the imputation model.
 
 Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained. In the backward algorithm, the order of processing is from the last to the first site. Within a segment, there are eight hypothetical peaks which represent for eight possible strings of alleles at the three heterogeneous sites ($2^{3}=8$). 
 
-Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and homogeneous sites (genotypes of flat sites are not regarded) is derrived according to Equation [](#bw-algorithm).     
+Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and homogeneous sites (genotypes of flat sites are not regarded) is derrived utilizing the set of state haplotypes according to Equation [](#bw-algorithm).     
 
 ```{math}
 :label: bw-algorithm
 \begin{cases}
 \begin{aligned}
 
-\rho_i &= 1 - \exp \left( \frac{-4N_e \Delta d_i}{M} \right)  \\
+\rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right)  \\
 B_{ij}^{(k-1)} &= \frac{1}{\sum{B_{ij}^{(k)}}}\left[ B_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right] E_{ij}
 
 \end{aligned}
 \end{cases}
 ```
 
+Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happents at current site $k$, the backward probability includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $s_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$.
+
 :::{tip} Explain recombination probability ($\rho_i$)
-haha
+The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
+
+```{math}
+:label: posson-pmf
+P(X = k) = \frac{\lambda^{k}e^{-\lambda}}{k!}
+```
+
+Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens at a loci within the range lengthening $\Delta d$ between the two consecutive variants ($\Delta d$ in Morgan unit). Noteably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events at the loci for each haplotype gained by normalizing with the total number of haplotypes $M$.
+
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites is described by $\rho_i$.        
 :::
 
 |  Current sample genotype |   Emission ($E_{ij}$)  |
@@ -138,7 +149,7 @@ haha
 
 ```{math}
 :label: fw-algorithm
-F_{ij}^{(k+1)} = \frac{1}{\sum{F_{ij}^{(k)}}}\left[ F_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right] E_{ij}
+F_{ij}^{(k+1)} = \frac{1}{\sum{F_{ij}^{(k)}}}\left[ F_{ij}^{(k)}(1-\rho_k) + s_{j}\frac{\rho_k}{N} \right] E_{ij}
 ```
 
 #### Re-estimate haplotypes
