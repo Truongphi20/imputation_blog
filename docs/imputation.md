@@ -151,7 +151,7 @@ Especially, emission probability ($E_{ij}$) in Equation [](#bw-algorithm) is the
 | Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
 | Heterogenous flat |  $E_{ij}=1$         |
 
-Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `0.001`. 
+Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `0.001`. At the beginning of computing backward probability, only emission probability is accounted. Additionally, the total backward probability of pseudo chunks across states ($r_i = \sum_{j=1}^{8}{B_{ij}}$) when finishing a segment is utilized to prime the recursion for the next segment.       
 
 #### Forward algorithm
 
