@@ -110,7 +110,7 @@ Introduction of the imputation model.
 
 Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained. In the backward algorithm, the order of processing is from the last to the first site. Within a segment, there are eight hypothetical peaks which represent for eight possible strings of alleles at the three heterogeneous sites ($2^{3}=8$). 
 
-Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and other valid sites is derrived according to Equation [](#bw-algorithm).     
+Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and homogeneous sites (genotypes of flat sites are not regarded) is derrived according to Equation [](#bw-algorithm).     
 
 ```{math}
 :label: bw-algorithm
@@ -132,7 +132,7 @@ haha
 | :----------- | :------------------  |
 | Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
 | Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
-| Flat         |  $E_{ij}=1$         |
+| heterogenous flat |  $E_{ij}=1$         |
 
 #### Forward algorithm
 
