@@ -143,11 +143,15 @@ Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set b
 By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites is described by $\rho_i$. Notably, $\rho_i$ is clamped in $[0,1]$.         
 :::
 
-|  Current sample genotype |   Emission ($E_{ij}$)  |
+Especially, emission probability ($E_{ij}$) in Equation [](#bw-algorithm) is the dedicator while comparing allele between pseudo chunk $j$ and state $i$ at a certain valid site $k$. The estimation of $E_{ij}$ depending on the type of valid site is shown in the following table.  
+
+|  Valid site type |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
 | Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
 | Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
 | Heterogenous flat |  $E_{ij}=1$         |
+
+Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `0.001`. 
 
 #### Forward algorithm
 
