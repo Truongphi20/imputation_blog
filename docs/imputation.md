@@ -176,7 +176,7 @@ By performing forward probability, the segment-transiting probability ($H_{pq}^{
 D_o = \frac{H_{ro}H_{\bar{r}\bar{o}}}{(\sum{H})^2}
 ```
 
-Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment also is computed as Equation [](#dip-sample), which measures the possibility the current pseudo chunk $r$ switch to chunk $o$ at the joint to next next segment, ($1 \le \{o,r\} \le 8$). Noticeably, $\bar{r}$ and $\bar{o}$ are complements of chunk $r$ and $o$. Before the fist segment, $D_o$ is computed by the likelihood of chunk $o$ ($s_o$) at the end of fist segment from the backward performance.  
+Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment is also computed as Equation [](#dip-sample), which measures the possibility the current pseudo chunk $r$ switch to chunk $o$ at the joint to next next segment, ($1 \le \{o,r\} \le 8$). Noticeably, $\bar{r}$ and $\bar{o}$ are complements of chunk $r$ and $o$. Before the fist segment, $D_o$ is computed by the likelihood of chunk $o$ ($s_o$) at the end of fist segment from the backward performance.  
 
 #### Re-estimate haplotypes
 
