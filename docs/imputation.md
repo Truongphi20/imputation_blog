@@ -180,7 +180,14 @@ Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment
 
 ```{math}
 :label: impute-flat-het
-T_{uv}^{(k)} = \sum_{i=1}^{N} { \left( \frac{B_{iv}^{(k)}}{b^{(k)}_{v}} + \frac{F_{iv}^{(k)}}{f^{(k)}_{v}} \right)(1-u) }
+\begin{cases}
+\begin{aligned}
+
+T_{uv} &= \sum_{i=1}^{N} { \left( \frac{B_{iv}}{b_{v}} + \frac{F_{iv}}{f_{v}} \right)\left( \frac{1+(-1)^{s_i+u}}{2} \right) } \\
+I_v &= \frac{T_{1v}}{T_{0v}+T_{1v}}  
+
+\end{aligned}
+\end{cases}
 ```
 
 #### Re-estimate haplotypes
