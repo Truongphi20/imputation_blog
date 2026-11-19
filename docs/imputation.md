@@ -162,16 +162,21 @@ Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `
 F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + s_{j}\frac{\bar{\rho}_k}{N} \right] E_{ij}
 ```
 
+In constrast, forward probability ($F_{ij}^{(k)}$) for the likelihood allele of pseudo chunk $j$ at the site $k$ originating from the state $i$ is calculated in ascending order of valid sites, following Equation [](#fw-algorithm). The method is the same as backward probability excepting $\bar{\rho}_k$ measures the recombination probability between site $k$ and $k-1$.   
 
 ```{math}
 :label: trans-hap
-H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e+1}) + s_{p}\frac{\rho_{e+1}}{N} \right] B^{(e+1)}_{iq} } 
+H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + s_{p}\frac{\rho_{e}}{N} \right] B^{(e+1)}_{iq} } 
 ```
+
+By performing forward probability, the segment-transiting probability ($H_{pq}^{(t)}$) collected at the last valid site $e$ of segment $t$ ($ 1 \le t \le (S-1)$, $S$ is the number of segments) describes the transition likelihood of pseudo chunk $p$ to $q$ ($1 \le \{p,q\} \le 8$) from the segment $t$ to the segment $t+1$. Which is defined as Equation [](#trans-hap). 
 
 ```{math}
 :label: dip-sample
 D_o = \frac{H_{ro}H_{\bar{r}\bar{o}}}{(\sum{H})^2}
 ```
+
+Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment also is computed as Equation [](#dip-sample), which measures the possibility the current pseudo chunk $r$ switch to chunk $o$ at the joint to next next segment, ($1 \le \{o,r\} \le 8$). Noticeably, $\bar{r}$ and $\bar{o}$ are complements of chunk $r$ and $o$. Before the fist segment, $D_o$ is computed by the likelihood of chunk $o$ ($s_o$) at the end of fist segment from the backward performance.  
 
 #### Re-estimate haplotypes
 
