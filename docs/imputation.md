@@ -122,13 +122,13 @@ Along the segment, the likelihood of each pseudo chunks comprising possible alle
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right)  \\
-B_{ij}^{(k-1)} &= \frac{1}{\sum{B_{ij}^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right]}_{\text{Transition probability}} E_{ij}
+B_{ij}^{(k-1)} &= \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right]}_{\text{Transition probability}} E_{ij}
 
 \end{aligned}
 \end{cases}
 ```
 
-Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happents at current site $k$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $s_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total probability. 
+Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happens at the range from current site $k$ to $k+1$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $s_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total sum of backward probability ($\sum{B^{(k)}}$). 
 
 :::{tip} Explain recombination probability ($\rho_i$)
 The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
@@ -138,9 +138,9 @@ The recombination probability $\rho_i$ derived from the probability mass functio
 P(X = k) = \frac{\lambda^{k}e^{-\lambda}}{k!}
 ```
 
-Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d$ between the two consecutive variants ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
+Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d_k$ between the considered site $k$ and the next one $k+1$ ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
 
-By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites is described by $\rho_i$. Notably, $\rho_i$ is clamped in $[0,1]$.         
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_i$. Notably, $\rho_i$ is clamped in $[0,1]$.         
 :::
 
 Especially, emission probability ($E_{ij}$) in Equation [](#bw-algorithm) is the dedicator when comparing allele between pseudo chunk $j$ and state $i$ at a certain valid site $k$. The estimation of $E_{ij}$ depending on the type of valid site is shown in the following table.  
@@ -157,13 +157,13 @@ Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `
 
 ```{math}
 :label: fw-algorithm
-F_{ij}^{(k+1)} = \frac{1}{\sum{F_{ij}^{(k)}}}\left[ F_{ij}^{(k)}(1-\rho_k) + s_{j}\frac{\rho_k}{N} \right] E_{ij}
+F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + s_{j}\frac{\bar{\rho}_k}{N} \right] E_{ij}
 ```
 
 
 ```{math}
 :label: trans-hap
-H_{pq}^{(t)} = \sum_{i=1}^{N}{ F_{ip} B_{iq} } 
+H_{pq}^{(t)} = \sum_{i=1}^{N}{ \frac{1}{\sum{F^{(e)}}} \left[ F^{(e)}_{ip} (1-\rho_{e+1}) + s_{j}\frac{\rho_{e+1}}{N} \right] B^{(e)}_{iq} } 
 ```
 
 #### Re-estimate haplotypes
