@@ -124,13 +124,13 @@ Along the segment, the likelihood of each pseudo chunks comprising possible alle
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right)  \\
-B_{ij}^{(k-1)} &= \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + s_{j}\frac{\rho_i}{N} \right]}_{\text{Transition probability}} E_{ij}
+B_{ij}^{(k-1)} &= \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + b_{j}\frac{\rho_i}{N} \right]}_{\text{Transition probability}} E_{ij}
 
 \end{aligned}
 \end{cases}
 ```
 
-Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happens at the range from current site $k$ to $k+1$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $s_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total sum of backward probability ($\sum{B^{(k)}}$). 
+Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happens at the range from current site $k$ to $k+1$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $b_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total sum of backward probability ($\sum{B^{(k)}}$). 
 
 :::{tip} Explain recombination probability ($\rho_i$)
 The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
@@ -159,14 +159,14 @@ Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `
 
 ```{math}
 :label: fw-algorithm
-F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + s_{j}\frac{\bar{\rho}_k}{N} \right] E_{ij}
+F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + f_{j}\frac{\bar{\rho}_k}{N} \right] E_{ij}
 ```
 
-In constrast, forward probability ($F_{ij}^{(k)}$) for the likelihood allele of pseudo chunk $j$ at the site $k$ originating from the state $i$ is calculated in ascending order of valid sites, following Equation [](#fw-algorithm). The method is the same as backward probability excepting $\bar{\rho}_k$ measures the recombination probability between site $k$ and $k-1$.   
+In constrast, forward probability ($F_{ij}^{(k)}$) for the likelihood allele of pseudo chunk $j$ at the site $k$ originating from the state $i$ is calculated in ascending order of valid sites, following Equation [](#fw-algorithm). The method is the same as backward probability excepting $\bar{\rho}_k$ measures the recombination probability between site $k$ and $k-1$, and $f_j = \sum_{i=1}^{N}{F_{ij}}$.   
 
 ```{math}
 :label: trans-hap
-H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + s_{p}\frac{\rho_{e}}{N} \right] B^{(e+1)}_{iq} } 
+H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + f_{p}\frac{\rho_{e}}{N} \right] B^{(e+1)}_{iq} } 
 ```
 
 By performing forward probability, the segment-transiting probability ($H_{pq}^{(t)}$) collected at the last valid site $e$ of segment $t$ ($ 1 \le t \le (S-1)$, $S$ is the number of segments) describes the transition likelihood of pseudo chunk $p$ to $q$ ($1 \le \{p,q\} \le 8$) from the segment $t$ to the segment $t+1$. Which is defined as Equation [](#trans-hap). 
@@ -177,6 +177,11 @@ D_o = \frac{H_{ro}H_{\bar{r}\bar{o}}}{(\sum{H})^2}
 ```
 
 Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment is also computed as Equation [](#dip-sample), which measures the possibility the current pseudo chunk $r$ switch to chunk $o$ at the joint to next next segment, ($1 \le \{o,r\} \le 8$). Noticeably, $\bar{r}$ and $\bar{o}$ are complements of chunk $r$ and $o$. Before the fist segment, $D_o$ is computed by the likelihood of chunk $o$ ($s_o$) at the end of fist segment from the backward performance.  
+
+```{math}
+:label: impute-flat-het
+T_{uv}^{(k)} = \sum_{i=1}^{N} { \left( \frac{B_{iv}^{(k)}}{b^{(k)}_{v}} + \frac{F_{iv}^{(k)}}{f^{(k)}_{v}} \right)(1-u) }
+```
 
 #### Re-estimate haplotypes
 
