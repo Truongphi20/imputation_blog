@@ -163,7 +163,7 @@ F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + s_
 
 ```{math}
 :label: trans-hap
-H_{pq}^{(t)} = \sum_{i=1}^{N}{ \frac{1}{\sum{F^{(e)}}} \left[ F^{(e)}_{ip} (1-\rho_{e+1}) + s_{j}\frac{\rho_{e+1}}{N} \right] B^{(e)}_{iq} } 
+H_{pq}^{(t)} = \sum_{i=1}^{N}{ \frac{1}{\sum{F^{(e)}}} \left[ F^{(e)}_{ip} (1-\rho_{e+1}) + s_{p}\frac{\rho_{e+1}}{N} \right] B^{(e)}_{iq} } 
 ```
 
 #### Re-estimate haplotypes
