@@ -354,7 +354,7 @@ class Impute:
         (7 - peak-index), 0-basse index from the right, is the value of 3-bits het (down to up).
         Implement AND operate with 1-trailing of allele position to get the allele.
         """
-        return int(bool(hap & (1 << pos)))
+        return (hap & (1 << pos))>>pos
 
     # commands/glimpse2/GLIMPSE/phase/src/models/phasing_hmm.cpp:247
     def rephaseHaplotypes(self):
