@@ -199,8 +199,8 @@ While following along the right track of valid sites, the alternative-allele lik
 \begin{cases}
 \begin{aligned}
 
-f(u,i) &= \frac{1+(1-2\delta)(-1)^{u+i}}{2} \\ 
-p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)f(u,0) + I_k f(u,1) \right]}
+e(u,i) &= \frac{1+(1-2\delta)(-1)^{u+i}}{2} \\ 
+p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \right]}
 
 \end{aligned}
 \end{cases}
