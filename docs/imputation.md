@@ -192,7 +192,9 @@ I_v &= \frac{T_{1v}}{T_{0v}+T_{1v}}
 
 While following along the right track of valid sites, the alternative-allele likelihood ($I_v$) of pseudo chunk $v$ ($1 \le v \le 8$) is estimated according to Equation [](#impute-flat-het) whenever a heterogeneous flat site is hit. The sum of allele probability ($T_{uv}$) accounts for the probability contribution across states of the pseudo chunk $v$ classified by their alleles ($s_i$) at that heterogeneous flat site, $\{u,s_i\} \in \{0,1\}$. The $I_v$ is estimated by the ratio of alternative-allele probability over total allele probabilities.    
 
-#### Re-estimate haplotypes
+#### Re-estimate alleles
+
+The recalibration of sample alleles at sites is processed according to their category. With heterogeneous sites, the new genotype are depended on the most likelihood of the next pseudo chunk ($\max\{D_o\}$) recorded when jumping to the next segment. While the genotypes of homogeneous sites are retained, heterogeneous flat sites are applied Equation [](#het-flat-genotype-prob) to estimate the new genotype.    
 
 ```{math}
 :label: het-flat-genotype-prob
@@ -205,5 +207,9 @@ p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \
 \end{aligned}
 \end{cases}
 ```
+
+The probability of heterogenous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is calculated the product of allele probability on the pair of complement haplotype $v,\bar{v}$ ($1 \le v \le 8$) at the heterogeneous flat sites. In which, function $e(u,i)$ expresses emission probability when collating allele $u$ and $i$, $\{u,i\} \in {0,1}$. Subsequently, the current genotype is updated by the more likelihood genotype.
+
+At the end, heterogeneous genotypes of monomorphic sites, where genotypes is dominated my one allele type and none of states carrying rare allele, is suffled while homogenous genotypes are retained. 
 
 ## Summary
