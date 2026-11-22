@@ -208,8 +208,10 @@ p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \
 \end{cases}
 ```
 
-The probability of heterogenous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is calculated the product of allele probability on the pair of complement haplotype $v,\bar{v}$ ($1 \le v \le 8$) at the heterogeneous flat sites. In which, function $e(u,i)$ expresses emission probability when collating allele $u$ and $i$, $\{u,i\} \in {0,1}$. Subsequently, the current genotype is updated by the more likelihood genotype.
+The probability of heterogenous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is calculated the product of allele probability on the pair of complement haplotype $v,\bar{v}$ ($1 \le v \le 8$) at the heterogeneous flat sites. In which, function $e(u,i)$ expresses emission probability when collating allele $u$ and $i$, $\{u,i\} \in \{0,1\}$. Subsequently, the current genotype is updated by the more likelihood genotype.
 
 At the end, heterogeneous genotypes of monomorphic sites, where genotypes is dominated by one allele type and none of states carrying rare allele, is suffled while homogenous genotypes are retained. 
+
+A comprehesive prototype from forward-backward algorithms to allele recalibration is coded in [imputate.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/imputate.py).
 
 ## Summary
