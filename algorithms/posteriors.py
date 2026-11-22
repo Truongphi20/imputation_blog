@@ -27,6 +27,9 @@ class Posteriors:
         self._HL = None
         self.unphred = lambda x: 10**(-0.1*x)
         self.min_gl = 10**(-10)
+        self.Emissions = np.zeros((self.n_tot_sites, 2))
+        self.ed_phs = 0.0001
+        self.ee_phs = 1 - self.ed_phs
     
     @property 
     def GL(self):
@@ -96,11 +99,18 @@ class Posteriors:
 
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:61
     def init(self):
-        pass
+        for l in range(self.n_tot_sites):
+            p0 = self.HL[l,0] * self.ee_imp + self.HL[l,1] * self.ed_imp
+            p1 = self.HL[l,0] * self.ed_imp + self.HL[l,1] * self.ee_imp
+
+            Emissions[l,0] = p0 / (p0+p1)
+            Emissions[l,1] = p1 / (p0+p1)
     
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:73
     def computePosteriors(self):
-        pass
+        self.init()
+        self.forward()
+        self.backward()
 
 
 if __name__ == "__main__":
