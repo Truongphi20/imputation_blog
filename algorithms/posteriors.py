@@ -1,5 +1,5 @@
 import numpy as np
-from .nu2genotype import Nu2genotype
+from nu2genotype import Nu2genotype
 
 np.random.seed(42)
 
@@ -7,8 +7,8 @@ np.random.seed(42)
 # - Each site has unique position 
 class Posteriors:
     def __init__(self):
-        self.ed_phs = 0.0001
-        self.ee_phs = 1 - self.ed_phs
+        self.ed_imp = 1e-12
+        self.ee_imp = 1 - self.ed_imp
         self.n_tot_sites = 10
         self.base_stacks = [
             [2,3,1,2,0],
@@ -36,19 +36,19 @@ class Posteriors:
         ]
         self.monomorphic_sites = [6,7]
         self.polymorphic_sites = [0,1,2,3,4,5,8,9]
-        self.ref_genotypes = [[1,2],[0,1],[3,1],[1,0],[2,1],[0,1]]
+        self.ref_genotypes = [[1,2],[0,1],[3,1],[1,0],[2,1],[0,1],[2,1],[0,1],[1,1],[3,3]]
         self.n_states = 9
         self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.33, 5.02, 5.22, 5.66]
         self.Hvar = np.random.randint(0, 2, size=(self.n_tot_sites, self.n_states))
 
-        self._GL = None
-        self._HL = None
+        self._GL = np.array([])
+        self._HL = np.array([])
         self.unphred = lambda x: 10**(-0.1*x)
         self.min_gl = 10**(-10)
         self.Emissions = np.zeros((self.n_tot_sites, 2))
         self.ed_phs = 0.0001
         self.ee_phs = 1 - self.ed_phs
-        self.AlphaSum = np.zeros(self.polymorphic_sites)
+        self.AlphaSum = np.zeros(len(self.polymorphic_sites))
         self.Alpha = np.zeros((self.n_tot_sites, self.n_states))
         self.n_eff_haps = 100
         self.n_ref_haps = 20
@@ -71,13 +71,14 @@ class Posteriors:
     
     @property 
     def GL(self):
-        if not self._GL:
+        if self._GL.size == 0:
             self._GL = []
             for base_stack, q_stack, ref_genotype in zip(self.base_stacks, self.q_stacks, self.ref_genotypes):
                 self._GL.append(
-                    Nu2genotype(base_stack, q_stack).genotype_likelihood(*ref_genotype).values()
+                    list(Nu2genotype(base_stack, q_stack).genotype_likelihood(*ref_genotype).values())
                 )
-                self._GL = np.array(self._GL)
+            
+            self._GL = np.array(self._GL)
         
         return self._GL
     
@@ -94,7 +95,7 @@ class Posteriors:
     # commands/glimpse2/GLIMPSE/phase/src/objects/genotype.cpp:56
     @property
     def HL(self):
-        if not self._HL:
+        if self._HL.size == 0:
             self._HL = np.zeros((self.n_tot_sites, 2))
             tmp = [0,0,0]
             for l in range(self.n_tot_sites):
@@ -108,20 +109,20 @@ class Posteriors:
                     tmp[1] /= suma
                     tmp[2] /= suma
 
-                    HL[l,0] = 0.5 * tmp[1] + tmp[0]
-                    HL[l,1] = 0.5 * tmp[1] + tmp[2]
+                    self._HL[l,0] = 0.5 * tmp[1] + tmp[0]
+                    self._HL[l,1] = 0.5 * tmp[1] + tmp[2]
 
                 else:
-                    HL[l,0] = 0.5
-                    HL[l,1] = 0.5
+                    self._HL[l,0] = 0.5
+                    self._HL[l,1] = 0.5
                 
-                if HL[l,0] < min_gl:
-                    HL[l,0]=min_gl 
-                    HL[l,1]=1-min_gl
+                if self._HL[l,0] < self.min_gl:
+                    self._HL[l,0] = self.min_gl 
+                    self._HL[l,1] = 1-self.min_gl
                 
-                if HL[l,1] < min_gl:
-                    HL[l,0]=1-min_gl 
-                    HL[l,1]=min_gl
+                if self._HL[l,1] < self.min_gl:
+                    self._HL[l,0] = 1-self.min_gl 
+                    self._HL[l,1] = self.min_gl
         
         return self._HL
 
@@ -201,8 +202,8 @@ class Posteriors:
                 prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * HL[self.polymorphic_sites[l],0]
                 prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * HL[self.polymorphic_sites[l],1]
             
-            HP[2*self.polymorphic_sites[l]+0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
-            HP[2*self.polymorphic_sites[l]+1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
+            self.HP[self.polymorphic_sites[l],0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
+            self.HP[self.polymorphic_sites[l],1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
             betaSumNext = betaSum
         
         for l in range(len(self.monomorphic_sites)):
@@ -213,8 +214,8 @@ class Posteriors:
                 prob_obs[0] *= self.HL[self.monomorphic_sites[l],0]
                 prob_obs[1] *= self.HL[self.monomorphic_sites[l],1]
             
-            HP[self.monomorphic_sites[l],0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
-            HP[self.monomorphic_sites[l],1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
+            self.HP[self.monomorphic_sites[l],0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
+            self.HP[self.monomorphic_sites[l],1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
 
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:80
     def forward(self):
@@ -253,8 +254,8 @@ class Posteriors:
             p0 = self.HL[l,0] * self.ee_imp + self.HL[l,1] * self.ed_imp
             p1 = self.HL[l,0] * self.ed_imp + self.HL[l,1] * self.ee_imp
 
-            Emissions[l,0] = p0 / (p0+p1)
-            Emissions[l,1] = p1 / (p0+p1)
+            self.Emissions[l,0] = p0 / (p0+p1)
+            self.Emissions[l,1] = p1 / (p0+p1)
     
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:73
     def computePosteriors(self):
@@ -267,3 +268,4 @@ if __name__ == "__main__":
 
     p = Posteriors()
     p.computePosteriors()
+    print(p.HP)
