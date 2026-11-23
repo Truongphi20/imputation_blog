@@ -56,6 +56,18 @@ class Posteriors:
         self.nt = np.zeros(len(self.polymorphic_sites)-1)
         self.updateTransitions()
         self.Beta = np.zeros(self.n_states)
+        self.HP = np.zeros((self.n_tot_sites, 2))
+        self._major_alleles = None
+    
+    @property
+    def major_alleles(self):
+        if not self._major_alleles:
+            self._major_alleles = []
+            for v in self.Hvar:
+                values, counts = np.unique(v, return_counts=True)
+                common = values[counts.argmax()]
+                self._major_alleles.append(common)
+        return self._major_alleles
     
     @property 
     def GL(self):
@@ -188,10 +200,21 @@ class Posteriors:
                 prob_hid[1] /= emit[1]
                 prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * HL[self.polymorphic_sites[l],0]
                 prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * HL[self.polymorphic_sites[l],1]
+            
+            HP[2*self.polymorphic_sites[l]+0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
+            HP[2*self.polymorphic_sites[l]+1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
+            betaSumNext = betaSum
+        
+        for l in range(len(self.monomorphic_sites)):
+            prob_obs[self.major_alleles[self.monomorphic_sites[l]]] = self.ee_imp
+            prob_obs[1-self.major_alleles[self.monomorphic_sites[l]]] = self.ed_imp
 
-
-
-
+            if not self.flat[self.monomorphic_sites[l]]:
+                prob_obs[0] *= self.HL[self.monomorphic_sites[l],0]
+                prob_obs[1] *= self.HL[self.monomorphic_sites[l],1]
+            
+            HP[self.monomorphic_sites[l],0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
+            HP[self.monomorphic_sites[l],1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
 
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:80
     def forward(self):
