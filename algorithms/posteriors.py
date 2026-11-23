@@ -3,21 +3,24 @@ from .nu2genotype import Nu2genotype
 
 np.random.seed(42)
 
-# Assume: 
-# - n_polymorphic_sites = n_tot_sites
+# Assume:
 # - Each site has unique position 
 class Posteriors:
     def __init__(self):
         self.ed_phs = 0.0001
         self.ee_phs = 1 - self.ed_phs
-        self.n_tot_sites = 6
+        self.n_tot_sites = 10
         self.base_stacks = [
             [2,3,1,2,0],
             [0,0,1,2],
             [1,1,1,2,3],
             [2,1,1,3,2],
             [0,3,3,2,3],
-            [1,2,0,0]
+            [1,2,0,0],
+            [3,2,1,2,2],
+            [0,2,1],
+            [2,1,1,2,0],
+            [0,1,1,0,2,2]
         ]
         self.q_stacks = [
             [10,20,30,12,20],
@@ -25,11 +28,17 @@ class Posteriors:
             [30,10,20,20,30],
             [10,20,30,30,10],
             [30,20,10,10,20],
-            [10,10,20,20]
+            [10,10,20,20],
+            [25,10,30,30,10],
+            [15,10,20],
+            [30,10,10,20,30],
+            [20,10,20,20,20]
         ]
+        self.monomorphic_sites = [6,7]
+        self.polymorphic_sites = [0,1,2,3,4,5,8,9]
         self.ref_genotypes = [[1,2],[0,1],[3,1],[1,0],[2,1],[0,1]]
         self.n_states = 9
-        self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22]
+        self.cm_pos = [1.55, 2.03, 2.33, 3.02, 3.56, 4.22, 4.33, 5.02, 5.22, 5.66]
         self.Hvar = np.random.randint(0, 2, size=(self.n_tot_sites, self.n_states))
 
         self._GL = None
@@ -39,12 +48,12 @@ class Posteriors:
         self.Emissions = np.zeros((self.n_tot_sites, 2))
         self.ed_phs = 0.0001
         self.ee_phs = 1 - self.ed_phs
-        self.AlphaSum = np.zeros(self.n_tot_sites)
+        self.AlphaSum = np.zeros(self.polymorphic_sites)
         self.Alpha = np.zeros((self.n_tot_sites, self.n_states))
         self.n_eff_haps = 100
         self.n_ref_haps = 20
-        self.t = np.zeros(self.n_tot_sites-1)
-        self.nt = np.zeros(self.n_tot_sites-1)
+        self.t = np.zeros(len(self.polymorphic_sites)-1)
+        self.nt = np.zeros(len(self.polymorphic_sites)-1)
         self.updateTransitions()
         self.Beta = np.zeros(self.n_states)
     
@@ -107,8 +116,12 @@ class Posteriors:
     # commands/glimpse2/GLIMPSE/phase/src/containers/conditioning_set.cpp:184
     def updateTransitions(self):
         nrho = (-0.04 * self.n_eff_haps) // self.n_ref_haps
-        for l in range(1,self.n_tot_sites):
-            self.t[l-1] = max(1e-7, min(1 - np.exp(nrho*(self.cm_pos[l]-self.cm_pos[l-1])), 1-1e-7))
+        for l in range(1,len(self.polymorphic_sites)):
+            self.t[l-1] = max(1e-7, 
+                            min(
+                                1 - np.exp(nrho*(self.cm_pos[self.polymorphic_sites[l]]-self.cm_pos[self.polymorphic_sites[l-1]])), 
+                                1-1e-7
+                            ))
             self.nt[l-1] = 1-self.t[l-1]
 
 
@@ -120,13 +133,13 @@ class Posteriors:
         prob_hid = [0,0]
         prob_obs = [0,0]
 
-        for l in range(self.n_tot_sites-1, -1, -1):
+        for l in range(len(self.polymorphic_sites)-1, -1, -1):
             betaSum = 0
             prob_hid[0] = 0
             prob_hid[1] = 0
 
-            if self.flat[l]:
-                if l == self.n_tot_sites-1:
+            if self.flat[self.polymorphic_sites[l]]:
+                if l == len(self.polymorphic_sites)-1:
                     fact1 = 1/self.n_states
                     
                     for s in range(self.n_states):
@@ -150,8 +163,8 @@ class Posteriors:
                 prob_obs[1] = prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp
             
             else:
-                emiss = [self.Emissions[l,0], self.Emissions[l,1]]
-                if l == self.n_tot_sites-1:
+                emiss = [self.Emissions[self.polymorphic_sites[l],0], self.Emissions[self.polymorphic_sites[l],1]]
+                if l == len(self.polymorphic_sites)-1:
                     fact1 = 1/self.n_states
 
                     for s in range(self.n_states):
@@ -173,8 +186,8 @@ class Posteriors:
                 
                 prob_hid[0] /= emit[0]
                 prob_hid[1] /= emit[1]
-                prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * HL[l,0]
-                prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * HL[l,1]
+                prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * HL[self.polymorphic_sites[l],0]
+                prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * HL[self.polymorphic_sites[l],1]
 
 
 
@@ -182,9 +195,9 @@ class Posteriors:
 
     # commands/glimpse2/GLIMPSE/phase/src/models/imputation_hmm.cpp:80
     def forward(self):
-        for l in range(self.n_tot_sites):
+        for l in range(len(self.polymorphic_sites)):
             self.AlphaSum[l] = 0
-            if self.flat[l]:
+            if self.flat[self.polymorphic_sites[l]]:
                 if l == 0:
                     self.Alpha[0,:] = 1/self.n_states
                     self.AlphaSum[l] = 1
@@ -195,7 +208,7 @@ class Posteriors:
                     for s in range(self.n_states):
                         self.Alpha[l, s] = self.Alpha[l-1,s] * fact2 + fact1 
             else:
-                emiss = [self.Emissions[l,0], self.Emissions[l,1]]
+                emiss = [self.Emissions[self.polymorphic_sites[l],0], self.Emissions[self.polymorphic_sites[l],1]]
                 if l == 0:
                     fact1 = 1/self.n_states
                     for s in range(self.n_states):
