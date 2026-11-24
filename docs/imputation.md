@@ -102,9 +102,12 @@ The reference haplotypes had existed within the query zone right before the stat
 
 A comprehensive prototype for querying haplotypes and perform state selection is shown at [sparse_pbwt_selection.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt_selection.py).
 
-#### Backward algorithm
+#### Posterior 
 
 After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.  
+
+
+#### Backward algorithm
 
 ```{figure} ./static/intro_fb.png
 :label: intro_fb
