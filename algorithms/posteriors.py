@@ -74,9 +74,10 @@ class Posteriors:
         if self._GL.size == 0:
             self._GL = []
             for base_stack, q_stack, ref_genotype in zip(self.base_stacks, self.q_stacks, self.ref_genotypes):
-                self._GL.append(
-                    list(Nu2genotype(base_stack, q_stack).genotype_likelihood(*ref_genotype).values())
-                )
+                gt = Nu2genotype(base_stack, q_stack)
+                gt.read_base_stack()
+                gt_dict = gt.genotype_likelihood(*ref_genotype)
+                self._GL.append(list(gt_dict.values()))
             
             self._GL = np.array(self._GL)
         
@@ -197,10 +198,10 @@ class Posteriors:
                         self.Beta[s] *= emiss[ah]
                         betaSum += self.Beta[s]
                 
-                prob_hid[0] /= emit[0]
-                prob_hid[1] /= emit[1]
-                prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * HL[self.polymorphic_sites[l],0]
-                prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * HL[self.polymorphic_sites[l],1]
+                prob_hid[0] /= emiss[0]
+                prob_hid[1] /= emiss[1]
+                prob_obs[0] = (prob_hid[0]*self.ee_imp + prob_hid[1]*self.ed_imp) * self.HL[self.polymorphic_sites[l],0]
+                prob_obs[1] = (prob_hid[0]*self.ed_imp + prob_hid[1]*self.ee_imp) * self.HL[self.polymorphic_sites[l],1]
             
             self.HP[self.polymorphic_sites[l],0] = prob_obs[0] / (prob_obs[0] + prob_obs[1])
             self.HP[self.polymorphic_sites[l],1] = prob_obs[1] / (prob_obs[0] + prob_obs[1])
