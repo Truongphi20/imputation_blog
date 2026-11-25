@@ -108,6 +108,19 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 
 After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
 
+```{math}
+:label: allele-likelihood
+\begin{cases}
+\begin{aligned}
+
+p(x) &= 10^{-0.1x} \\
+l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{L_{0/0}+L_{0/1}+L_{1/1}} \\
+O(a)  &= (l_0-l_1)(2\delta_{\text{m}}a - a -\delta_{\text{m}}) + l_0 
+
+\end{aligned}
+\end{cases}
+```
+
 ##### Posterior alpha algorithm
 
 ```{math}
@@ -116,7 +129,7 @@ After selecting states, polymorphic sites, including rare variants where any sta
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{(k+1)i} &= \left[ \frac{\alpha_{ki}}{\sum\limits_{i}{\alpha_{ki}}}(1-\rho_{k}) + \frac{1}{N}\rho_{k} \right]e_{(k+1)}(h_{ki})
+\alpha_{i}^{(k+1)} &= \left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\rho_{k}) + \frac{1}{N}\rho_{k} \right]O_{(k+1)}(a_{ki})
 
 \end{aligned}
 \end{cases}
@@ -162,11 +175,11 @@ Especially, emission probability ($E_{ij}$) in Equation [](#bw-algorithm) is the
 
 |  Valid site type |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
-| Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta$; <br> - Mismatch:  $E_{ij}=\delta$  |
-| Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta/(1-\delta)$    |
+| Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta_{\text{p}}$; <br> - Mismatch:  $E_{ij}=\delta_{\text{p}}$  |
+| Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta_{\text{p}}/(1-\delta_{\text{p}})$    |
 | Heterogenous flat |  $E_{ij}=1$         |
 
-Noticeably, $\delta$ is the error rate, defined by `--err-phase` with defaults `0.001`. At the beginning of computing backward probability, only emission probability is accounted. Additionally, the total backward probability of pseudo chunks across states ($r_i = \sum_{j=1}^{8}{B_{ij}}$) when finishing a segment is utilized to prime the recursion for the next segment.       
+Noticeably, $\delta_{\text{p}}$ is the phasing error rate, defined by `--err-phase` with defaults `0.001`. At the beginning of computing backward probability, only emission probability is accounted. Additionally, the total backward probability of pseudo chunks across states ($r_i = \sum_{j=1}^{8}{B_{ij}}$) when finishing a segment is utilized to prime the recursion for the next segment.       
 
 #### Forward algorithm
 
