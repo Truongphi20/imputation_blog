@@ -139,7 +139,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{i}^{(k+1)} &= \left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\rho_{k}) + \frac{1}{N}\rho_{k} \right]O_{(k+1)}(a_{ki})
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition}}O_{(k+1)}(a_{ki})
 
 \end{aligned}
 \end{cases}
@@ -155,7 +155,9 @@ P(X = k) = \frac{\lambda^{k}e^{-\lambda}}{k!}
 
 Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d_k$ between the considered site $k$ and the next one $k+1$ ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
 
-By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_i$. Notably, $\rho_i$ is clamped in $[0,1]$.         
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_k$ clamped in $[0,1]$. 
+
+Similarly, $\bar{\rho}_k$ represents for recombination probability in the range of the previous site $k-1$ to the current site $i$. 
 :::
 
 ##### Posterior beta algorithm
