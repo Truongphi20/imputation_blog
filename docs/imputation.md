@@ -86,6 +86,7 @@ The process is likewise the flow of performing of spare PBWT. Exeptionally, the 
 
 Noticably, if the query zone collapsed and shrunk down to lengthen 1, it restarts again to the size of haplotype participants.   
 
+(state-selection)=
 #### State selection
 
 Common variants are grouped according to frequency recombination (cM), which read from the binary file, with the accuracy level associated to  the parameter `--pbwt-modulo-cm` (default: 0.1). In each group, a variant is arbitrarily selected as a variant state.
@@ -126,7 +127,7 @@ Especially, at flat sites (see the box [](#classifying-variants)), allele likeli
 
 (classifying-variants)=
 :::{caution} Classifying variants
-After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
+After [selecting states](#state-selection), polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
 
 Reminding, rare and common variants are assigned according to MAF values performed when [preparing reference panel](#reading-inputs). 
 :::
@@ -145,12 +146,17 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \end{cases}
 ```
 
-:::{tip} Explain recombination probability ($\rho_i$)
+Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) where the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
+
+Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{ki}$) in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).    
+
+(explain-rho)=
+:::{tip} Explain recombination probability ($\rho_k$)
 The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
 
 ```{math}
 :label: posson-pmf
-P(X = k) = \frac{\lambda^{k}e^{-\lambda}}{k!}
+P(X = x) = \frac{\lambda^{x}e^{-\lambda}}{x!}
 ```
 
 Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d_k$ between the considered site $k$ and the next one $k+1$ ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
