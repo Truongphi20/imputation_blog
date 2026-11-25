@@ -148,7 +148,9 @@ Reminding, rare and common variants are assigned according to MAF values perform
 
 Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) where the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
 
-Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{ki}$) in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).    
+Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{ki}$) in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
+
+Notably, alpha recursion is primed with only included emission probability, and emission is 1 when occuring at flat sites.    
 
 (explain-rho)=
 :::{tip} Explain recombination probability ($\rho_k$)
