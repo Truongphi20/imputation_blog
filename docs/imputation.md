@@ -27,6 +27,7 @@ Command explanation:
 
 ## Method
 
+(genotype-likelihood)=
 ### Genotype likelihood estimation 
 
 ```{figure} ./static/genotype_likelihood.png
@@ -106,20 +107,29 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 
 ##### Posterior emission
 
-After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
-
 ```{math}
 :label: allele-likelihood
 \begin{cases}
 \begin{aligned}
 
 p(x) &= 10^{-0.1x} \\
-l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{L_{0/0}+L_{0/1}+L_{1/1}} \\
+l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{p(L_{0/0})+p(L_{0/1})+p(L_{1/1})} \\
 O(a)  &= (l_0-l_1)(2\delta_{\text{m}}a - a -\delta_{\text{m}}) + l_0 
 
 \end{aligned}
 \end{cases}
 ```
+
+From [](#genotype-likelihood) section, allele emission - $O(a)$ of a certain site, are prepared as Equation [](#allele-likelihood) for the next posterior algorithms. In which, allele likelihood ($l_i$) ($i=0$, reference allele; or $i=1$, alternative allele) introduces allele frequency from its likelihood homogeneous and heterogeneous haplotypes, genotype likelihood is treated by unPred scaler $p(x)$. From that, $O(a)$ estimates the probability of observing allele $a$ ($a \in \{0,1\}$) from that base stack in the bam data. Noticeably, $\delta_{\text{m}}$ (default $10^{-12}$, clamped in $[10^{-12}, 10^{-3}]$) is imputation error rate whether the observe allele $a$ mismatches with the expected alleles. 
+
+Especially, at flat sites (see the box [](#classifying-variants)), allele likelihood $l_i$ is contributed equally between alleles ($l_0=l_1=0.5$), and capped by a minimum threshold (defined by `--min-gl`, defaults to $10^{-10}$).  
+
+(classifying-variants)=
+:::{caution} Classifying variants
+After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
+
+Reminding, rare and common variants are assigned according to MAF values performed when [preparing reference panel](#reading-inputs). 
+:::
 
 ##### Posterior alpha algorithm
 
