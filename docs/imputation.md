@@ -106,8 +106,9 @@ A comprehensive prototype for querying haplotypes and perform state selection is
 
 ##### Posterior emission
 
-##### Posterior alpha algorithm
 After selecting states, polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
+
+##### Posterior alpha algorithm
 
 ```{math}
 :label: alpha_formula
@@ -152,7 +153,7 @@ Along the segment, the likelihood of each pseudo chunks comprising possible alle
 
 ```{math}
 :label: bw-algorithm
-B_{ij}^{(k-1)} &= \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + \frac{b_{j}}{N}\rho_i \right]}_{\text{Transition probability}} E_{ij}
+B_{ij}^{(k-1)} = \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + \frac{b_{j}}{N}\rho_i \right]}_{\text{Transition probability}} E_{ij}
 ```
 
 Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happens at the range from current site $k$ to $k+1$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $b_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total sum of backward probability ($\sum{B^{(k)}}$). 

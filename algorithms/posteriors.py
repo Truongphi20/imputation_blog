@@ -1,7 +1,9 @@
 import numpy as np
 from nu2genotype import Nu2genotype
+import random
 
 np.random.seed(42)
+random.seed(42)
 
 # Assume:
 # - Each site has unique position 
@@ -77,7 +79,7 @@ class Posteriors:
                 gt = Nu2genotype(base_stack, q_stack)
                 gt.read_base_stack()
                 gt_dict = gt.genotype_likelihood(*ref_genotype)
-                self._GL.append(list(gt_dict.values()))
+                self._GL.append([gt_dict["ref_homo"], gt_dict["het"], gt_dict["alt_homo"]])
             
             self._GL = np.array(self._GL)
         
@@ -269,4 +271,4 @@ if __name__ == "__main__":
 
     p = Posteriors()
     p.computePosteriors()
-    print(p.HP)
+    print("Allele probability: \n", p.HP)
