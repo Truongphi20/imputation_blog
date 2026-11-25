@@ -139,7 +139,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition}}O_{(k+1)}(a_{ki})
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}O_{(k+1)}(a_{ki})
 
 \end{aligned}
 \end{cases}
