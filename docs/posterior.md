@@ -75,7 +75,7 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 \beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
 ```
 
-Subsequently, beta algorithm is performed in the reverse order of polymorphic sites. Likewise alpha algorithm, beta algorithm estimates prolonging probability of inheritting a haplotype from state reference haplotypes (recombination events may happen) in reverse direction. Particularly, $\beta^{(k)}_i$ measures the change chance that allele at polymorphic site $k$ originated from state $i$. The transition probability is operated by ahead recombination probability $\rho_k$, and emission is evaluated based on the next backward allele ($a_{(k-1)i}$).
+Subsequently, beta algorithm is performed in the reverse order of polymorphic sites. Likewise alpha algorithm, beta algorithm estimates prolonging probability of inheritting an allele from state reference haplotypes (recombination events may happen) in reverse direction. Particularly, $\beta^{(k)}_i$ measures the change chance that allele at polymorphic site $k$ originated from state $i$. The transition probability is operated by ahead recombination probability $\rho_k$, and emission is evaluated based on the next backward allele ($a_{(k-1)i}$).
 
 ```{math}
 :label: hidden-probability
