@@ -112,8 +112,8 @@ Finally, observe likelihood $O_u$ provides the general apperance probability of 
 :label: monomorphic_observe_prob
 O_u = 
     \begin{cases}
-        \delta_{\text{m}}l_u,   & (a_m \neq u) \\
-        (1-\delta_{\text{m}})l_u, & (a_m = u)
+        \delta_{\text{m}}l_u   & (a_m \neq u) \\
+        (1-\delta_{\text{m}})l_u & (a_m = u)
     \end{cases}
 ```
 
@@ -129,8 +129,8 @@ At monomorphic sites, observe likelihood is determined according the major allel
 X &\sim \mathcal{U}(0, 1) \\
 h &= 
     \begin{cases}
-        0, & (X > P_0) \\
-        1, & (X \le P_0)
+        0 & (X > P_0) \\
+        1 & (X \le P_0)
     \end{cases}
 
 \end{aligned}
