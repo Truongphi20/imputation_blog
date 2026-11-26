@@ -101,3 +101,5 @@ P_u    &= \frac{O_u}{O_0 + O_1}
 \end{aligned}
 \end{cases}
 ```
+
+## Sampling haplotype
