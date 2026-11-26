@@ -1,0 +1,71 @@
+---
+numbering:
+    math: true
+    figure: true
+---
+
+# Posterior 
+
+## Emission
+
+```{math}
+:label: allele-likelihood
+\begin{cases}
+\begin{aligned}
+
+p(x) &= 10^{-0.1x} \\
+l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{p(L_{0/0})+p(L_{0/1})+p(L_{1/1})} \\
+O(a)  &= (l_0-l_1)(2\delta_{\text{m}}a - a -\delta_{\text{m}}) + l_0 
+
+\end{aligned}
+\end{cases}
+```
+
+From [](#genotype-likelihood) section, allele emission - $O(a)$ of a certain site, are prepared as Equation [](#allele-likelihood) for the next posterior algorithms. In which, allele likelihood ($l_i$) ($i=0$, reference allele; or $i=1$, alternative allele) introduces allele frequency from its likelihood homogeneous and heterogeneous haplotypes, genotype likelihood is treated by unPred scaler $p(x)$. From that, $O(a)$ estimates the probability of observing allele $a$ ($a \in \{0,1\}$) from that base stack in the bam data. Noticeably, $\delta_{\text{m}}$ (default $10^{-12}$, clamped in $[10^{-12}, 10^{-3}]$) is imputation error rate whether the observe allele $a$ mismatches with the expected alleles. 
+
+Especially, at flat sites (see the box [](#classifying-variants)), allele likelihood $l_i$ is contributed equally between alleles ($l_0=l_1=0.5$), and capped by a minimum threshold (defined by `--min-gl`, defaults to $10^{-10}$).  
+
+(classifying-variants)=
+:::{caution} Classifying variants
+After [selecting states](#state-selection), polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
+
+Reminding, rare and common variants are assigned according to MAF values performed when [preparing reference panel](#reading-inputs). 
+:::
+
+## Alpha algorithm
+
+```{math}
+:label: alpha_formula
+\begin{cases}
+\begin{aligned}
+
+\rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}O_{(k+1)}(a_{ki})
+
+\end{aligned}
+\end{cases}
+```
+
+Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) where the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
+
+Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{ki}$) in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
+
+Notably, alpha recursion is primed with only included emission probability, and emission is 1 when occuring at flat sites.    
+
+(explain-rho)=
+:::{tip} Explain recombination probability ($\rho_k$)
+The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
+
+```{math}
+:label: posson-pmf
+P(X = x) = \frac{\lambda^{x}e^{-\lambda}}{x!}
+```
+
+Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d_k$ between the considered site $k$ and the next one $k+1$ ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
+
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_k$ clamped in $[0,1]$. 
+
+Similarly, $\bar{\rho}_k$ represents for recombination probability in the range of the previous site $k-1$ to the current site $i$. 
+:::
+
+## Beta algorithm

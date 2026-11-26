@@ -23,7 +23,19 @@ project:
     - title: Panel Preparation
       file: docs/reference_prep.md
     - title: Imputation
-      file: docs/imputation.md   
+      file: docs/imputation.md
+      children:
+        - title: Genotype estimate
+          file: docs/genotype_est.md
+        - title: Phasing loops
+          file: docs/phasing_loops.md
+          children:
+            - title: State selection
+              file: docs/state_selection.md
+            - title: Posterior
+              file: docs/posterior.md
+            - title: Forward-backward algorithms
+              file: docs/fb_algorithms.md   
     - title: Concordance
       file: docs/concordance_header.md
 
