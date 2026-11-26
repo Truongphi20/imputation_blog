@@ -77,6 +77,8 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 
 Subsequently, beta algorithm is performed in the reverse order of polymorphic sites. Likewise alpha algorithm, beta algorithm estimates prolonging probability of inheritting a next allele from state reference haplotypes (recombination events may happen) in reverse direction. Particularly, $\beta^{(k)}_i$ measures the change chance that allele at polymorphic site $k$ originated from state $i$. The transition probability is operated by ahead recombination probability $\rho_k$, and emission is evaluated based on the next backward allele ($a_{(k-1)i}$).
 
+Similar to alpha algorithm, standalone emission is utilized to primed beta probability and set equal to 1 at flat sites. 
+
 ```{math}
 :label: hidden-probability
 \begin{cases}
@@ -88,6 +90,8 @@ H_u &= \frac{1}{\mathcal{E}(u)} \sum_{i}^{N}{\mathbb{S}(s_i,u) \alpha_i \beta_i}
 \end{aligned}
 \end{cases}
 ```
+
+Next, hidden probability $H_u$ integrates alpha and beta probability across states to estimate the overall likelihood of allele $u$ obtained on the sample haplotype at a certain polymorphic site. Described in Equation [](#hidden-probability), where selector function $\mathbb{S}$ helps to sort out states whose allele $s_i$ matching with considering allele $u$, $\{u,s\} \in \{ 0,1\}$.
 
 ```{math}
 :label: observed-posterior-probability
@@ -101,5 +105,7 @@ P_u    &= \frac{O_u}{O_0 + O_1}
 \end{aligned}
 \end{cases}
 ```
+
+Finally, observe likelihood $O_u$ provides the general apperance probability of allele $u$ at a polymorphic site, accounting for the prolonging hidden probability and the occuring likelihood from bam reads. The normalise of $O_u$ is represented by $P_u$, both shown in Equation [](#observed-posterior-probability). Noticeably, $\delta_{\text{m}}$ is the imputation error rate that observe and expected alleles mismatch, set by `--err-imp` (default: $10^{-12}$ clamped in $[10^{-12}, 10^{-3}]$).  
 
 ## Sampling haplotype
