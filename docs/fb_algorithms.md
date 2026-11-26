@@ -83,7 +83,7 @@ The recalibration of sample alleles at sites is processed according to their cat
 \begin{cases}
 \begin{aligned}
 
-e(u,i) &= \frac{1+(1-2\delta)(-1)^{u+i}}{2} \\ 
+e(u,i) &= \frac{1+(1-2\delta_{\text{p}})(-1)^{u+i}}{2} \\ 
 p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \right]}
 
 \end{aligned}

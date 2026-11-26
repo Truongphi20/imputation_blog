@@ -40,7 +40,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum\limits_{i}{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}\mathcal{E}_{(k+1)}(a_{(k+1)i})
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum\limits_{i}^{N}{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}\mathcal{E}_{(k+1)}(a_{(k+1)i})
 
 \end{aligned}
 \end{cases}
@@ -72,5 +72,28 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 
 ```{math}
 :label: beta-formula
-\beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
+\beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
+```
+
+```{math}
+\begin{cases}
+\begin{aligned}
+
+\mathbb{S}(s,u) &= \frac{1+(-1)^{s+u}}{2} \\
+H_u &= \frac{1}{\mathcal{E}(u)} \sum_{i}^{N}{\mathbb{S}(s_i,u) \alpha_i \beta_i}
+
+\end{aligned}
+\end{cases}
+```
+
+```{math}
+\begin{cases}
+\begin{aligned}
+
+e(u,i) &= \frac{1+(1-2\delta_{\text{m}})(-1)^{u+i}}{2} \\ 
+O_u    &=  \left[ H_0 e(u,0) + H_1 e(u,1) \right] l_u \\
+P_u    &= \frac{O_u}{O_0 + O_1}
+
+\end{aligned}
+\end{cases}
 ```
