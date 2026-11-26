@@ -46,7 +46,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \end{cases}
 ```
 
-Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) where the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
+Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) performed across polymorphic sites, the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
 
 Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($\mathcal{E}$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{(k+1)i}$) at the next site $k+1$ on the state $i$ in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
 
@@ -75,7 +75,10 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 \beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
 ```
 
+Subsequently, beta algorithm is performed in the reverse order of polymorphic sites. Likewise alpha algorithm, beta algorithm estimates prolonging probability of inheritting a haplotype from state reference haplotypes (recombination events may happen) in reverse direction. Particularly, $\beta^{(k)}_i$ measures the change chance that allele at polymorphic site $k$ originated from state $i$. The transition probability is operated by ahead recombination probability $\rho_k$, and emission is evaluated based on the next backward allele ($a_{(k-1)i}$).
+
 ```{math}
+:label: hidden-probability
 \begin{cases}
 \begin{aligned}
 
@@ -87,6 +90,7 @@ H_u &= \frac{1}{\mathcal{E}(u)} \sum_{i}^{N}{\mathbb{S}(s_i,u) \alpha_i \beta_i}
 ```
 
 ```{math}
+:label: observed-posterior-probability
 \begin{cases}
 \begin{aligned}
 
