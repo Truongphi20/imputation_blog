@@ -108,4 +108,31 @@ P_u    &= \frac{O_u}{O_0 + O_1}
 
 Finally, observe likelihood $O_u$ provides the general apperance probability of allele $u$ at a polymorphic site, accounting for the prolonging hidden probability and the occuring likelihood from bam reads. The normalise of $O_u$ is represented by $P_u$, both shown in Equation [](#observed-posterior-probability). Noticeably, $\delta_{\text{m}}$ is the imputation error rate that observe and expected alleles mismatch, set by `--err-imp` (default: $10^{-12}$ clamped in $[10^{-12}, 10^{-3}]$).  
 
+```{math}
+:label: monomorphic_observe_prob
+O_u = 
+    \begin{cases}
+        \delta_{\text{m}}l_u,   & (a_m \neq u) \\
+        (1-\delta_{\text{m}})l_u, & (a_m = u)
+    \end{cases}
+```
+
+At monomorphic sites, observe likelihood is determined according the major allele ($a_m \in \{0,1\}$), which holds the greatest allele proportion of that site, shown in Equation [](#monomorphic_observe_prob).
+
 ## Sampling haplotype
+
+```{math}
+:label: sampling-allele
+\begin{cases}
+\begin{aligned}
+
+X &\sim \mathcal{U}(0, 1) \\
+h &= 
+    \begin{cases}
+        0, & (X > P_0) \\
+        1, & (X \le P_0)
+    \end{cases}
+
+\end{aligned}
+\end{cases}
+```
