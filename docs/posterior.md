@@ -40,7 +40,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}O_{(k+1)}(a_{ki})
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum\limits_{i}{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}O_{(k+1)}(a_{(k+1)i})
 
 \end{aligned}
 \end{cases}
@@ -48,7 +48,7 @@ Reminding, rare and common variants are assigned according to MAF values perform
 
 Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ originated from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) where the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
 
-Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{ki}$) in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
+Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($O$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{(k+1)i}$) at the next site $k+1$ on the state $i$ in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
 
 Notably, alpha recursion is primed with only included emission probability, and emission is 1 when occuring at flat sites.    
 
@@ -69,3 +69,8 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 :::
 
 ## Beta algorithm
+
+```{math}
+:label: beta-formula
+\beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] O_{(k-1)}(a_{(k-1)i})
+```
