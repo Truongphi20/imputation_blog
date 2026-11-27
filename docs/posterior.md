@@ -136,3 +136,7 @@ h &=
 \end{aligned}
 \end{cases}
 ```
+
+Ultimately, allele ($h$) on a sample haplotype at a certain site is determined following Equation [](#sampling-allele). In which, an allele dosage $X$ is sampled from uniform distribution ($\mathcal{U}$) in range $[0,1]$. The allele is assigned reference (`0`) if the random dosage exceed the normalised observe likelihood for reference allele $P_0$. Otherwise, alternative allele (`1`) is labelled.
+
+A completed code prototype of posterior process can be found in [posteriors.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/posteriors.py). 
