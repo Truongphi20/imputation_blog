@@ -74,9 +74,11 @@ I_v &= \frac{T_{1v}}{T_{0v}+T_{1v}}
 
 While following along the right track of valid sites, the alternative-allele likelihood ($I_v$) of pseudo chunk $v$ ($1 \le v \le 8$) is estimated according to Equation [](#impute-flat-het) whenever a heterogeneous flat site is hit. The sum of allele probability ($T_{uv}$) accounts for the probability contribution across states of the pseudo chunk $v$ classified by their alleles ($s_i$) at that heterogeneous flat site, $\{u,s_i\} \in \{0,1\}$. The $I_v$ is estimated by the ratio of alternative-allele probability over total allele probabilities.    
 
-## Re-estimate alleles
+## Allele recalibration
 
-The recalibration of sample alleles at sites is processed according to their category. With heterogeneous sites, the new genotype are depended on the most likelihood of the next pseudo chunk ($\max\{D_o\}$) recorded when jumping to the next segment. While the genotypes of homogeneous sites are retained, heterogeneous flat sites are applied Equation [](#het-flat-genotype-prob) to estimate the new genotype.    
+The recalibration of sample alleles at sites is processed according to their category. With heterogeneous sites, the new genotype are assigned by using weighted sampling which randomly selects the next pseudo chunk depending on the $D_o$ values as weights recorded when jumping to the next segment. A small illustration for weighted sampling can be seen in [randomness.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/randomness.py).  
+
+While the genotypes of homogeneous sites are retained, heterogeneous flat sites are applied Equation [](#het-flat-genotype-prob) to estimate the new genotype.    
 
 ```{math}
 :label: het-flat-genotype-prob
