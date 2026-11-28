@@ -23,7 +23,14 @@ l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{p(L_{0/0})+p(L_{0/1})+p(L
 
 From [](#genotype-likelihood) section, allele emission - $\mathcal{E}(a)$ of a certain site, are prepared as Equation [](#allele-likelihood) for the next posterior algorithms. In which, allele likelihood ($l_i$) ($i=0$, reference allele; or $i=1$, alternative allele) introduces allele frequency from its likelihood homogeneous and heterogeneous haplotypes, genotype likelihood is treated by unPred scaler $p(x)$. From that, $\mathcal{E}(a)$ estimates the probability of observing allele $a$ ($a \in \{0,1\}$) from that base stack in the bam data. Noticeably, $\delta_{\text{m}}$ (default $10^{-12}$, clamped in $[10^{-12}, 10^{-3}]$) is imputation error rate whether the observe allele $a$ mismatches with the expected alleles. 
 
-Especially, at flat sites (see the box [](#classifying-variants)), allele likelihood $l_i$ is contributed equally between alleles ($l_0=l_1=0.5$), and capped by a minimum threshold (defined by `--min-gl`, defaults to $10^{-10}$).  
+Especially, at flat sites (see the box [](#classifying-variants)), allele likelihood $l_i$ is contributed equally between alleles ($l_0=l_1=0.5$), and capped by a minimum threshold (defined by `--min-gl`, defaults to $10^{-10}$).
+
+```{math}
+:label: update-allele-likelihood
+l_i = \frac{p(L_{i/t})}{p(L_{0/t}) + p(L_{1/t})}
+```
+
+Moreover, in next iterations of the phasing loops, allele likelihood $l_i$ is updated according to allele $t$ ($t \in \{0,1\}$) of the complement strand at the site exclusively accounting for homogeneous $i$ and heterogenous genotypes (Equation [](#update-allele-likelihood)).
 
 (classifying-variants)=
 :::{caution} Classifying variants
