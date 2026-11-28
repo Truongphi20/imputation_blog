@@ -6,4 +6,4 @@ numbering:
 
 # Phasing loops
 
-
+![](./static/phase_loop_overview.png)

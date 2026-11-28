@@ -32,9 +32,9 @@ project:
           children:
             - title: State selection
               file: docs/state_selection.md
-            - title: Posterior
+            - title: Posteriors
               file: docs/posterior.md
-            - title: Forward-backward algorithms
+            - title: Rephasing haplotypes
               file: docs/fb_algorithms.md   
     - title: Concordance
       file: docs/concordance_header.md

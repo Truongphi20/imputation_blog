@@ -4,7 +4,7 @@ numbering:
     figure: true
 ---
 
-# Forward-backward algorithms
+# Rephasing haplotypes
 
 ## Backward algorithm
 
