@@ -36,7 +36,7 @@ The process is likewise the flow of performing of spare PBWT. Exeptionally, the 
 Noticably, if the query zone collapsed and shrunk down to lengthen 1, it restarts again to the size of haplotype participants. 
 
 
-(state-selection)=
+(selecting-states)=
 ## Selecting states
 
 Common variants are grouped according to frequency recombination (cM), which read from the binary file, with the accuracy level associated to  the parameter `--pbwt-modulo-cm` (default: 0.1). In each group, a variant is arbitrarily selected as a variant state.
