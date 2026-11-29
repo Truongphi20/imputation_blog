@@ -32,7 +32,7 @@ Only rare haplotype sets of uncertain variants, where the likelihood of major-al
 
 Thereafter, two haplotype strands, have not been stated, of the sample are separately sampled using forward-backward algorithms, a method for Hidden Markov Model (HMM). The strand gained after sampling is called [posterior](#posterior-content). In the model, the sample strand is assumed inheriting chunks of alleles from selected states when [recombination events](https://en.wikipedia.org/wiki/Genetic_recombination) occuring. By operating allele likelihood throughout the performance, alleles are weighted sampled obligating Gibbs scheme and reducing biases.
 
-Continuously, the genotypes are recalibrated ([rephasing haplotypes](#rephasing-haplotypes-content)) with a second run of forward-backward algorithms as diploid imputation. In which, the likelihood unit is scaled up to segments of alleles elevating the continuity of estimates while maintaining the fairness avoiding local optimum with Gibbs sampling in tracebacks. 
+Continuously, the genotypes are recalibrated ([rephasing haplotypes](#rephasing-haplotypes-content)) with a second run of forward-backward algorithms as diploid imputation. In which, the likelihood unit is scaled up to segments of alleles elevating the continuity of estimates while maintaining the fairness avoiding local optimum (only accounting for the most likelihood neigbour transition) with Gibbs sampling in tracebacks. 
 
 The new diplotype enters the next loop of the next stage.   
 
