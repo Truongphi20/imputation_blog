@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(rephasing-haplotypes-content)=
 # Rephasing haplotypes
 
 ## Backward algorithm

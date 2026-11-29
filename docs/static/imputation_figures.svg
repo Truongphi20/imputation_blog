@@ -27,9 +27,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.8397901"
-     inkscape:cx="661.76027"
-     inkscape:cy="1386.0277"
+     inkscape:zoom="7.3591606"
+     inkscape:cx="1678.3843"
+     inkscape:cy="908.11987"
      inkscape:window-width="1850"
      inkscape:window-height="1016"
      inkscape:window-x="70"
@@ -8020,7 +8020,7 @@
          x="674.36761"
          y="261.51556">8</tspan></text><g
        id="g291"
-       transform="matrix(0,0.31925281,0.31925281,0,682.95974,237.31996)"><path
+       transform="matrix(0,0.31925281,0.31925281,0,682.95974,236.79079)"><path
          style="fill:#bbbbbb;fill-opacity:0.768627;stroke:none;stroke-width:0.264999;paint-order:stroke fill markers"
          id="path238"
          sodipodi:type="arc"
@@ -8048,13 +8048,13 @@
        xml:space="preserve"
        style="font-size:1.802px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.0844689"
        x="693.59119"
-       y="255.69466"
+       y="255.1655"
        id="text291"><tspan
          sodipodi:role="line"
          id="tspan291"
          style="stroke-width:0.0844689"
          x="693.59119"
-         y="255.69466">8</tspan></text><text
+         y="255.1655">8</tspan></text><text
        xml:space="preserve"
        style="font-size:5.64444px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.264583"
        x="376.27078"
@@ -16916,7 +16916,7 @@
          id="tspan93"
          style="stroke-width:0.125843"
          x="383.31866"
-         y="230.49454">1/0</tspan></text><text
+         y="230.49454">1|0</tspan></text><text
        xml:space="preserve"
        style="font-size:2.68465px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.125843"
        x="383.31866"
@@ -16926,7 +16926,7 @@
          id="tspan95"
          style="stroke-width:0.125843"
          x="383.31866"
-         y="250.39557">1/0</tspan></text><text
+         y="250.39557">1|0</tspan></text><text
        xml:space="preserve"
        style="font-size:2.68465px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.125843"
        x="383.31866"
@@ -16936,7 +16936,7 @@
          id="tspan96"
          style="stroke-width:0.125843"
          x="383.31866"
-         y="259.08163">1/0</tspan></text><text
+         y="259.08163">1|0</tspan></text><text
        xml:space="preserve"
        style="font-size:2.68465px;line-height:1.35;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.125843"
        x="383.50089"
@@ -16946,7 +16946,7 @@
          id="tspan98"
          style="stroke-width:0.125843"
          x="383.50089"
-         y="240.44992">1/1</tspan></text><path
+         y="240.44992">1|1</tspan></text><path
        style="fill:#800080;stroke:#eb7aeb;stroke-width:0.581223;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
        d="m 378.1752,222.62314 h -5.17882"
        id="path98" /><text
@@ -16959,7 +16959,7 @@
          id="tspan99"
          style="stroke-width:0.125843"
          x="383.31866"
-         y="223.28445">1/0</tspan></text><text
+         y="223.28445">0|1</tspan></text><text
        xml:space="preserve"
        style="font-size:2.37151px;line-height:1.15;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;stroke-width:0.111164"
        x="393.97641"

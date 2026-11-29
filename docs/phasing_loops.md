@@ -28,8 +28,13 @@ y_{i/j} &= \left( \frac{3-(-1)^{i+j}}{2} \right) \frac{p(L_{i/j}) f_i f_j}{p(L_{
 ```
 The genotype likelihood proportions of triplet genotypes at each variant ($y_{i/j}$, $(i,j) \in \{(0,0),(0,1),(1,1)\}$) are computed following Equation [](#genotype-proportion) meaning the overall genotype likelihood from both sample and reference panel sides. In which, $p(x)$ is unPred function unscaling logaric likelihood, $L_{i/j}$ is likelihood genotype estimated from reads in the bam file, and $f_i$ stands for the frequency of allele $i$ at the variant.
 
-Only rare haplotype sets of uncertain variants, where the likelihood of major-allele homogenous genotype ($m/m$) are not dominant ($y_{m/m} < y_{0/1} + y_{(2-m)/(2-m)}$), are merged to become the initial states for imputation loops. Particularly, states are randomly sampled a subset from each rare haplotype set to ensure the fairness and the number of initial states is not exceed 80% of the expected number (set in `--Kinit`, default: `1,000`).     
+Only rare haplotype sets of uncertain variants, where the likelihood of major-allele homogenous genotype ($m/m$) are not dominant ($y_{m/m} < y_{0/1} + y_{(2-m)/(2-m)}$), are merged to become the initial states for imputation loops. Particularly, states are randomly sampled a subset from each rare haplotype set to ensure the fairness and the number of initial states is not exceed 80% of the expected number (set in `--Kinit`, default: `1,000`).
 
+Thereafter, two haplotype strands, have not been stated, of the sample are separately sampled using forward-backward algorithms, a method for Hidden Markov Model (HMM). The strand gained after sampling is called [posterior](#posterior-content). In the model, the sample strand is assumed inheriting chunks of alleles from selected states when [recombination events](https://en.wikipedia.org/wiki/Genetic_recombination) occuring. By operating allele likelihood throughout the performance, alleles are weighted sampled obligating Gibbs scheme and reducing biases.
+
+Continuously, the genotypes are recalibrated ([rephasing haplotypes](#rephasing-haplotypes-content)) with a second run of forward-backward algorithms as diploid imputation. In which, the likelihood unit is scaled up to segments of alleles elevating the continuity of estimates while maintaining the fairness with Gibbs sampling in tracebacks. 
+
+The new diplotype enters the next loop of the next stage.   
 
 ## Burn-in stage
 

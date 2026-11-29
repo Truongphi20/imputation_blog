@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(posterior-content)=
 # Posterior 
 
 ## Emission
