@@ -271,4 +271,16 @@ if __name__ == "__main__":
 
     p = Posteriors()
     p.computePosteriors()
-    print("Allele probability: \n", p.HP)
+
+    ## Sampling alleles
+    # commands/glimpse2/GLIMPSE/phase/src/objects/genotype.cpp:118
+    alleles = []
+    for k in p.HP:
+        x = random.uniform(0, 1)
+        if x > k[0]:
+            alleles.append(0)
+        else:
+            alleles.append(1)
+    
+    print("Allele sampling: ", alleles)
+
