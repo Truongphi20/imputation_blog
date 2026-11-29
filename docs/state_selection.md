@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(state-selection)=
 # State selection
 
 ## Querying haplotypes
