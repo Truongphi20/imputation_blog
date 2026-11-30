@@ -54,12 +54,3 @@ r_{i/j} &= \frac{1}{K}\left[ c_k + \sum_{i=k}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{
 \end{aligned}
 \end{cases}
 ```
-
-
-```{math}
-:label: phasing-heterogeneous
-0/1 \rightarrow \begin{cases}
-    0|1 & (l^{1}_{1} > l^{0}_{1}) \\
-    1|0 & (l^{1}_{1} \le l^{0}_{1})
-\end{cases}
-```

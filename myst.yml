@@ -35,7 +35,9 @@ project:
             - title: Posteriors
               file: docs/posterior.md
             - title: Rephasing haplotypes
-              file: docs/fb_algorithms.md   
+              file: docs/fb_algorithms.md
+        - title: Output attributes
+          file: docs/impu_attributes.md   
     - title: Concordance
       file: docs/concordance_header.md
 
