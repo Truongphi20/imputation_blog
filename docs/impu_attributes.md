@@ -54,6 +54,36 @@ At each variance, two types of alternative allele frequency are offered: (1) RAF
 ```{math}
 :label: info-formula
 
-\text{INFO} = 1- \frac{\sum\limits_{i=1}^{S}{  \left( r_{0/1} + 4r_{1/1} - \text{DS}_i^2 \right)  } }{2S \cdot \text{AF} (1 - \text{AF})}
+\text{INFO} = 1- \frac{\sum\limits_{i=1}^{S}{  \left( r^{i}_{0/1} + 4r^{i}_{1/1} - \text{DS}_i^2 \right)  } }{2S \cdot \text{AF} (1 - \text{AF})}
 
 ```
+
+Info-score (`INFO`) measures dispersion of genotype prediction across samples. The range of info-score from 0 - scatter prediction, to 1 - highly concentrating. This scalar has been commonly used in IMPUTE algorithms and as a filter layer for [GWAS](https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies-GWAS) calculation [@rubinacciGenotypeImputationMethods2020]. 
+
+:::{tip} INFO score deriving
+
+The numerator of info-score originates from alternative variance formula, Equation [](#info-score-formula), which measures how scatter variable $X$ distributed from the mean in the population. $\mathbb{E}$ is [expected value formula](https://en.wikipedia.org/wiki/Expected_value) for discrete random variable.
+
+```{math}
+:label: info-score-formula
+\text{Var}(X) = \mathbb{E}[X^2] - [\mathbb{E}(X)]^2
+```
+
+From which, the population here consists of sets of three genotype ($r_{0/0}$, $r_{0/1}$, $r_{1/1}$) predictions for appearance of alternative alleles across samples at a certain variant. The expansion follows Equation [](#numberator-prove).
+
+```{math}
+:label: numberator-prove
+\text{Var}(\{r^{i}_{0/0}, r^{i}_{0/1}, r^{i}_{1/1}\}) &= \sum\limits_{i=1}^{S}{\left( 1^2 r^{i}_{0/1} + 2^2 r^{i}_{1/1} \right)} + \sum\limits_{i=1}^{S}{\left( r^{i}_{0/1} + 2r^{i}_{1/1} \right)} \\
+                                                      &= \sum\limits_{i=1}^{S}{  \left( r^{i}_{0/1} + 4r^{i}_{1/1} - \text{DS}_i^2 \right)  }
+```
+
+The dominator is the variance of binomial Hardy-Weinberg sampling, Equation [](#dominator-variance), interpreting as a standard dispersion level of predictions [@rubinacciGenotypeImputationMethods2020].
+
+```{math}
+:label: dominator-variance
+\sigma^2_{\text{hw}} = 2S \cdot \text{AF} (1 - \text{AF})
+```
+
+In general, the formula of info-score measures dispersion level of prediction scaled by an intrinsic dispersion. The complement of variance ratio is for ascendant assessment. 
+
+:::
