@@ -51,10 +51,10 @@ Likewise the burn-in stage, iterations of the main stage travel through [state s
 \begin{aligned}
 
 g_{i/j} &= P^{0}_i P^{1}_j + \left(\frac{1-(-1)^{i+j}}{2} \right) P^{1}_i P^{0}_j \\
-r_{i/j} &= \frac{1}{K}\left[ k + \sum_{i=k}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g^{(i)}_{0/1}+g^{(i)}_{1/1}}} \right]
+r_{i/j} &= \frac{1}{K}\left[ \sum_{i=1}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g^{(i)}_{0/1}+g^{(i)}_{1/1}}} \right]
 
 \end{aligned}
 \end{cases}
 ```
 
-As Equation [](#average-genotype-likelihood), unphased genotype likelihood ($g_{i/j}$) at a variant is constituted from combinations of normalised allele-observed likelihood on two strands of the sample ($P^{0}$ of the first strand, $P^{1}$ of the second strand). Assuming the number of iterations in main stage is $K$, normalised unphased genetype likelihood ($r_{i/j}$) accumulates proportion of corresponding $g_{i/j}$ throughout the main iterations ($i$) since that variant qualified at the $k$-th loop. A variant is considered as qualified when the probability of genotype `0/0` is no longer overdominant (proportion exceeds 0.99999). $k$ is the catch-up addend to be fairly normalised by the total main-loop number $K$.             
+As Equation [](#average-genotype-likelihood), unphased genotype likelihood ($g_{i/j}$) at a variant is constituted from combinations of normalised allele-observed likelihood on two strands of the sample ($P^{0}$ of the first strand, $P^{1}$ of the second strand). Assuming the number of iterations in main stage is $K$, normalised unphased genetype likelihood ($r_{i/j}$) accumulates proportion of corresponding $g_{i/j}$ throughout the main iterations ($i$). A variant is considered as qualified when the probability of genotype `0/0` is no longer overdominant (proportion exceeds 0.99999).             
