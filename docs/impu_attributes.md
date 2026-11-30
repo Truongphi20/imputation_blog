@@ -59,6 +59,6 @@ Genotype posteriors values of three genotypes in the format field of the output 
 ```{math}
 :label: info-formula
 
-\text{INFO} = \frac{1 - \sum\limits_{i=1}^{S}{  \left( r_{0/1} + 4r_{1/1} - \text{DS}_i^2 \right)  } }{2S \cdot \text{AF} (1 - \text{AF})}
+\text{INFO} = 1- \frac{\sum\limits_{i=1}^{S}{  \left( r_{0/1} + 4r_{1/1} - \text{DS}_i^2 \right)  } }{2S \cdot \text{AF} (1 - \text{AF})}
 
 ```
