@@ -39,3 +39,9 @@ The genotype dosage carries probability of alternative allele in a variance infe
 Genotype posteriors values of three genotypes in the format field of the output file is filled with corresponding unphased-genetype likelihood as Equation [](#genotype-posteriors-formula).
 
 ## Info sub-fields
+
+### Normal alternative allele frequency (RAF)
+
+### Acrossed alternative allele frequency (AF)
+
+### Quality score (INFO)
