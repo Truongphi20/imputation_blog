@@ -42,6 +42,23 @@ Genotype posteriors values of three genotypes in the format field of the output 
 
 ### Normal alternative allele frequency (RAF)
 
+```{math}
+:label: raf-formula
+\text{RAF} = \frac{C_1}{C_0 + C_1}
+```
+
 ### Acrossed alternative allele frequency (AF)
 
+```{math}
+:label: af-formula
+\text{AF} = \frac{\sum_{i=1}^{S}{\text{DS}_i}}{M}
+```
+
 ### Quality score (INFO)
+
+```{math}
+:label: info-formula
+
+\text{INFO} = \frac{1 - \sum\limits_{i=1}^{S}{  \left( r_{0/1} + 4r_{1/1} - \text{DS}_i^2 \right)  } }{M \cdot \text{AF} (1 - \text{AF})}
+
+```
