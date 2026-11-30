@@ -23,12 +23,19 @@ The genotype phasing is based on the most unphased-genetype likelihood ($r_{i/j}
 ### Genotype dosage (DS)
 
 ```{math}
-:label: genotype-dosage
+:label: genotype-dosage-formula
 \text{DS} = r_{0/1} + 2 r_{1/1}
 ```
 
-The genotype dosage carries probability of alternative allele in a variance inferred from unphased-genetype likelihood of heterogeneous and alternative homogenous genotypes, Equation [](#genotype-dosage).
+The genotype dosage carries probability of alternative allele in a variance inferred from unphased-genetype likelihood of heterogeneous and alternative homogenous genotypes, Equation [](#genotype-dosage-formula).
 
 ### Genotype posteriors (GP)
+
+```{math}
+:label: genotype-posteriors-formula
+\text{GP}_{i/j} = r_{i/j}
+```
+
+Genotype posteriors values of three genotypes in the format field of the output file is filled with corresponding unphased-genetype likelihood as Equation [](#genotype-posteriors-formula).
 
 ## Info sub-fields
