@@ -41,3 +41,15 @@ The new diplotype enters the next loop of the next stage.
 The new stage starts with [selecting states](#state-selection) for the new estimated diplotype. According to the sparse PBWT data structure prepared in the [panel preparation](#panel-preparation) section, a collection of reference haplotype highly similar with the target haplotype is labelled as a new state set. The new set of states are utilized for sampling a new pair of [posteriors](#posterior-content) and fine-tuning the diplotype with the [rephasing step](#rephasing-haplotypes-content). This circle is conducted couples of times to stablize diplotype and enhance the confidence.         
 
 ## Main stage
+
+
+```{math}
+\begin{cases}
+\begin{aligned}
+
+g_{i/j} &= l^{0}_i l^{1}_j + \left(\frac{1-(-1)^{i+j}}{2} \right) l^{1}_i l^{0}_j \\
+r_{i/j} &= \frac{1}{K}\left[ c_k + \sum_{i=k}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g^{(i)}_{0/1}+g^{(i)}_{1/1}}} \right]
+
+\end{aligned}
+\end{cases}
+```
