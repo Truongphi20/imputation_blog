@@ -40,19 +40,13 @@ Genotype posteriors values of three genotypes in the format field of the output 
 
 ## Info sub-fields
 
-### Normal alternative allele frequency (RAF)
+### Alternative allele frequency (RAF, AF)
 
-```{math}
-:label: raf-formula
-\text{RAF} = \frac{C_1}{C_0 + C_1}
-```
+|         |   RAF   |   AF    |
+|:-----   |:--------|:--------|
+| Formula | $\text{RAF} = C_1/(C_0 + C_1)$ | $\text{AF} = \left(\sum_{i=1}^{S}{\text{DS}_i}\right)/2S$ |
+|Meaning  | Alternative allele frequency in the reference panel | Alternative allele dosage frequency across sample haplotypes |
 
-### Acrossed alternative allele frequency (AF)
-
-```{math}
-:label: af-formula
-\text{AF} = \frac{\sum_{i=1}^{S}{\text{DS}_i}}{2S}
-```
 
 ### Quality score (INFO)
 
