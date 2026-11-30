@@ -40,6 +40,7 @@ The new diplotype enters the next loop of the next stage.
 
 The new stage starts with [selecting states](#state-selection) for the new estimated diplotype. According to the sparse PBWT data structure prepared in the [panel preparation](#panel-preparation) section, a collection of reference haplotype highly similar with the target haplotype is labelled as a new state set. The new set of states are utilized for sampling a new pair of [posteriors](#posterior-content) and fine-tuning the diplotype with the [rephasing step](#rephasing-haplotypes-content). This circle is conducted couples of times to stablize diplotype and enhance the confidence.         
 
+(main-stage)=
 ## Main stage
 
 Likewise the burn-in stage, iterations of the main stage travel through [state selection](#state-selection) utilizing sparse PBWT algorithm to selecting similar reference haplotypes and sampling two strands of the sample in the [posteriors](#posterior-content) step before recalibrating diplotype again by [rephasing process](#rephasing-haplotypes-content). Except that the normalised likelihood of observed alleles after performing posteriors are collected to estimate genotype likelihood when the phasing loops finished.     
