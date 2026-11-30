@@ -44,6 +44,7 @@ The new stage starts with [selecting states](#state-selection) for the new estim
 
 
 ```{math}
+:label: average-genotype-likelihood
 \begin{cases}
 \begin{aligned}
 
@@ -51,5 +52,14 @@ g_{i/j} &= l^{0}_i l^{1}_j + \left(\frac{1-(-1)^{i+j}}{2} \right) l^{1}_i l^{0}_
 r_{i/j} &= \frac{1}{K}\left[ c_k + \sum_{i=k}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g^{(i)}_{0/1}+g^{(i)}_{1/1}}} \right]
 
 \end{aligned}
+\end{cases}
+```
+
+
+```{math}
+:label: phasing-heterogeneous
+0/1 \rightarrow \begin{cases}
+    0|1 & (l^{1}_{1} > l^{0}_{1}) \\
+    1|0 & (l^{1}_{1} \le l^{0}_{1})
 \end{cases}
 ```
