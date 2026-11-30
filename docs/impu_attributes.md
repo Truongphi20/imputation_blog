@@ -10,7 +10,7 @@ numbering:
 
 ### Phased genotypes (GT) 
 
-The genotype phasing is based on the most unphased-genetype likelihood ($r_{i/j}$) normalised after finished the the phasing loops mentioned in the [](main-stage) section. While homogeneous genotypes (`0/0`, `1/1`) are assingned directly, the genotype `0/1` is phased by comparing normalised allele likelihood (estimated in the [](#posterior-content) section) of alternative allele on both strands ($P^{0}$ of the first strand, $P^{1}$ of the second strand) following Equation [](#phasing-heterogeneous). 
+The genotype phasing is based on the most unphased-genetype likelihood ($r_{i/j}$) normalised after finished the the phasing loops mentioned in the [](#main-stage) section. While homogeneous genotypes (`0/0`, `1/1`) are assingned directly, the genotype `0/1` is phased by comparing normalised allele likelihood (estimated in the [](#posterior-content) section) of alternative allele on both strands ($P^{0}$ of the first strand, $P^{1}$ of the second strand) following Equation [](#phasing-heterogeneous). 
 
 ```{math}
 :label: phasing-heterogeneous
@@ -45,8 +45,9 @@ Genotype posteriors values of three genotypes in the format field of the output 
 |         |   RAF   |   AF    |
 |:-----   |:--------|:--------|
 | Formula | $\text{RAF} = C_1/(C_0 + C_1)$ | $\text{AF} = \left(\sum_{i=1}^{S}{\text{DS}_i}\right)/2S$ |
-|Meaning  | Alternative allele frequency in the reference panel | Alternative allele dosage frequency across sample haplotypes |
+| Meaning | Alternative allele frequency in the reference panel | Alternative allele dosage frequency across sample haplotypes |
 
+At each variance, two types of alternative allele frequency are offered: (1) RAF, ratio of alternative allele count ($C_1$) over the total number of alleles; (2) AF, accounts for the normalised dosage of alternative alleles across all haplotypes ($S$ is the number of imputed samples).  
 
 ### Quality score (INFO)
 
