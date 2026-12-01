@@ -7,6 +7,10 @@ numbering:
 (genotype-likelihood)=
 # Genotype likelihood estimation 
 
+## Reading reads
+
+
+## Genotype likelihood
 ```{figure} ./static/genotype_likelihood.png
 :label: genotype_likelihood
 :width: 80%
