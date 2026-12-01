@@ -9,6 +9,11 @@ numbering:
 
 ## Reading reads
 
+To estimate likelihood genotypes for samples, reads in the input bam file is utilized. At first, reads meet following criteria are ignored while reading: (1) unmapped reads; (2) not being the primary alignment (the second mapping of a pair of reads); (3) being labeled as QC failures by sequencing flatforms; (4) marked as optical or duplicates PCR; (5) The Phred score of mapping quality bellows the threshold (set by `--mapq`, default: `10`). Noticeably, duplicate and QC failure criteria can be adjusted by option `--keep-duplicates` and `--keep-failed-qc`.
+
+Within filtered reads, only pair-end reads are considered. These pair-end reads are filtered again with extenting criteria: (1) orphan reads, whose their mate read ummatch, are discarded; (2) two reads are on the same chromosome; (3) Reads in pair have direction opposite with one another; (4) Alignment is considered when the first read on the forward strand and the second read on the backward strand; (5) Pair of reads are properly aligned with the aligner. The orphan adoptions of pair-end reads and chromosome verifying (criterion 1 and 2) can be modified by option `--keep-orphan-reads`, and `--ignore-orientation`. Moreover, the proper pair checking can be disable by the option `--check-proper-pairing`. 
+
+Qualified reads are considered to construct pileups of alleles used for genotype likelihood estimate. 
 
 ## Genotype likelihood
 ```{figure} ./static/genotype_likelihood.png
