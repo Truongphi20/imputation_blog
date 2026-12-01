@@ -73,8 +73,10 @@ From which, the population here consists of sets of three genotype ($r_{0/0}$, $
 
 ```{math}
 :label: numberator-prove
+\begin{aligned}
 \text{Var}(\{r^{i}_{0/0}, r^{i}_{0/1}, r^{i}_{1/1}\}) &= \sum\limits_{i=1}^{S}{\left( 1^2 r^{i}_{0/1} + 2^2 r^{i}_{1/1} \right)} + \sum\limits_{i=1}^{S}{\left( r^{i}_{0/1} + 2r^{i}_{1/1} \right)} \\
                                                       &= \sum\limits_{i=1}^{S}{  \left( r^{i}_{0/1} + 4r^{i}_{1/1} - \text{DS}_i^2 \right)  }
+\end{aligned}
 ```
 
 The dominator is the variance of binomial Hardy-Weinberg sampling, Equation [](#dominator-variance), interpreting as a standard dispersion level of predictions [@rubinacciGenotypeImputationMethods2020].
