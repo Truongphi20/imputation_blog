@@ -11,7 +11,7 @@ numbering:
 
 ### Phased genotypes (GT) 
 
-The genotype phasing is based on the most unphased-genetype likelihood ($r_{i/j}$) normalised after finished the the phasing loops mentioned in the [](#main-stage) section. While homogeneous genotypes (`0/0`, `1/1`) are assingned directly, the genotype `0/1` is phased by comparing normalised allele likelihood (estimated in the [](#posterior-content) section) of alternative allele on both strands ($P^{0}$ of the first strand, $P^{1}$ of the second strand) following Equation [](#phasing-heterogeneous). 
+Genotype phasing is based on the highest normalized unphased genotype likelihood ($r_{i/j}$) obtained after finishing the phasing loops described in the [](#main-stage) section. While homozygous genotypes (`0/0`, `1/1`) are assigned directly, the heterozygous `0/1` genotype is phased by comparing the normalized likelihoods (estimated in the [](#posterior-content) section) of the alternative allele across both strands ($P^{0}$ for the first strand and $P^{1}$ for the second strand), as shown in Equation [](#phasing-heterogeneous).
 
 ```{math}
 :label: phasing-heterogeneous
@@ -28,7 +28,7 @@ The genotype phasing is based on the most unphased-genetype likelihood ($r_{i/j}
 \text{DS} = r_{0/1} + 2 r_{1/1}
 ```
 
-The genotype dosage carries probability of alternative allele in a variance inferred from unphased-genetype likelihood of heterogeneous and alternative homogenous genotypes, Equation [](#genotype-dosage-formula).
+The genotype dosage represents the expected number of alternative alleles at a variant, computed from the unphased genotype likelihoods of heterozygous and homozygous-alternative genotypes according to Equation Equation [](#genotype-dosage-formula).
 
 ### Genotype posteriors (GP)
 
@@ -37,7 +37,7 @@ The genotype dosage carries probability of alternative allele in a variance infe
 \text{GP}_{i/j} = r_{i/j}
 ```
 
-Genotype posteriors values of three genotypes in the format field of the output file is filled with corresponding unphased-genetype likelihood as Equation [](#genotype-posteriors-formula).
+The genotype posterior values for the three genotypes in the FORMAT field of the output file are populated with the corresponding unphased genotype likelihoods, as defined in Equation [](#genotype-posteriors-formula).
 
 ## Info sub-fields
 
@@ -46,9 +46,9 @@ Genotype posteriors values of three genotypes in the format field of the output 
 |         |   RAF   |   AF    |
 |:-----   |:--------|:--------|
 | Formula | $\text{RAF} = C_1/(C_0 + C_1)$ | $\text{AF} = \left(\sum_{i=1}^{S}{\text{DS}_i}\right)/2S$ |
-| Meaning | Alternative allele frequency in the reference panel | Alternative allele dosage frequency across sample haplotypes |
+| Meaning | Alternative allele frequency in the reference panel | Estimated alternative allele frequency across imputed sample haplotypes |
 
-At each variance, two types of alternative allele frequency are offered: (1) RAF, ratio of alternative allele count ($C_1$) over the total number of alleles; (2) AF, accounts for the normalised dosage of alternative alleles across all haplotypes ($S$ is the number of imputed samples).  
+At each variant, two types of alternative allele frequencies are reported: (1) RAF, the ratio of the alternative allele count ($C_1$) to the total number of alleles in the reference panel; and (2) AF, which represents the normalized dosage of alternative alleles across all imputed sample haplotypes (where $S$ is the number of imputed samples).
 
 ### Quality score (INFO)
 
@@ -59,18 +59,18 @@ At each variance, two types of alternative allele frequency are offered: (1) RAF
 
 ```
 
-Info-score (`INFO`) measures dispersion of genotype prediction across samples. The range of info-score from 0 - scatter prediction, to 1 - highly concentrating. This scalar has been commonly used in IMPUTE algorithms and as a filter layer for [GWAS](https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies-GWAS) calculation [@rubinacciGenotypeImputationMethods2020]. 
+The info score (`INFO`) measures the dispersion of genotype predictions across samples. Its value ranges from 0 (highly dispersed/uncertain predictions) to 1 (highly concentrated/certain predictions). This scalar is commonly used in IMPUTE-family algorithms and as a filtering metric in downstream [GWAS](https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies-GWAS) analyses [@rubinacciGenotypeImputationMethods2020].
 
 :::{tip} INFO score deriving
 
-The numerator of info-score originates from alternative variance formula, Equation [](#info-score-formula), which measures how scatter variable $X$ distributed from the mean in the population. $\mathbb{E}$ is [expected value formula](https://en.wikipedia.org/wiki/Expected_value) for discrete random variable.
+The numerator of the INFO score originates from the alternative variance formula, Equation [](#info-score-formula), which measures how widely a random variable $X$ is distributed around its mean in the population. Here, $\mathbb{E}$ denotes the [expected value](https://en.wikipedia.org/wiki/Expected_value) of a discrete random variable.
 
 ```{math}
 :label: info-score-formula
 \text{Var}(X) = \mathbb{E}[X^2] - [\mathbb{E}(X)]^2
 ```
 
-From which, the population here consists of sets of three genotype ($r_{0/0}$, $r_{0/1}$, $r_{1/1}$) predictions for appearance of alternative alleles across samples at a certain variant. The expansion follows Equation [](#numberator-prove).
+Here, the population consists of the sets of three genotype posterior probabilities ($r_{0/0}$, $r_{0/1}$, $r_{1/1}$) representing the probabilities of alternative allele counts of a sample at a given variant. The expansion for total samples is shown in Equation [](#numberator-prove).
 
 ```{math}
 :label: numberator-prove
@@ -80,13 +80,13 @@ From which, the population here consists of sets of three genotype ($r_{0/0}$, $
 \end{aligned}
 ```
 
-The dominator is the variance of binomial Hardy-Weinberg sampling, Equation [](#dominator-variance), interpreting as a standard dispersion level of predictions [@rubinacciGenotypeImputationMethods2020].
+The denominator is the variance of binomial sampling under Hardy-Weinberg equilibrium, Equation [](#dominator-variance), which serves as a baseline dispersion level for predictions [@rubinacciGenotypeImputationMethods2020].
 
 ```{math}
 :label: dominator-variance
 \sigma^2_{\text{hw}} = 2S \cdot \text{AF} (1 - \text{AF})
 ```
 
-In general, the formula of info-score measures dispersion level of prediction scaled by an intrinsic dispersion. The complement of variance ratio is for ascendant assessment. 
+In general, the INFO score formula measures the observed dispersion of predictions scaled by their expected baseline dispersion. Taking the complement of this variance ratio ensures that higher values indicate greater imputation certainty.
 
 :::
