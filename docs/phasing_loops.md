@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(phasing-loops)=
 # Phasing loops
 
 ![](./static/phase_loop_overview.png)

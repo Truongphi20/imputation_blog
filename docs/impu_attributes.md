@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(output-attributes)=
 # Output attributes
 
 ## Format field
