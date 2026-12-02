@@ -9,12 +9,11 @@ numbering:
 
 ![](./static/phase_loop_overview.png)
 
-
-The phasing loops constitutes three consecutive stages: (1) initial stage priming the loops with early parameters; (2) burn-in stage running many iterations to converge the result and reduce errors; (3) main stage recording the output when the loops are quite stable. By default, the numbers of iterations in each stage are 1, 5, 15 correspondingly. In which, the iteration counts of burn-in and main stages can be set by parameters `--burnin`, and `--main`. 
+The phasing loops constitute three consecutive stages: (1) the initial stage, which primes the loops with early parameters; (2) the burn-in stage, which runs multiple iterations to converge the estimates and reduce errors; and (3) the main stage, which records the output probabilities once the loops have stabilized. By default, the number of iterations for each stage is 1, 5, and 15, respectively. Specifically, the iteration counts for the burn-in and main stages can be set using the parameters `--burnin` and `--main`.
 
 ## Initial stage
 
-In the beginning of the initial stage, states which are haplotypes in the reference panel assumed to be highly related with the sample diplotype are constrained random selected based on the genotype estimates for samples in [](#genotype-likelihood) section.   
+At the beginning of the initial stage, states, haplotypes in the reference panel assumed to be closely related to the sample diplotype, are selected via constrained random sampling based on the genotype estimates from the [](#genotype-likelihood) section.
 
 ```{math}
 :label: genotype-proportion
@@ -27,15 +26,15 @@ y_{i/j} &= \left( \frac{3-(-1)^{i+j}}{2} \right) \frac{p(L_{i/j}) f_i f_j}{p(L_{
 \end{aligned}
 \end{cases}
 ```
-The genotype likelihood proportions of triplet genotypes at each variant ($y_{i/j}$, $(i,j) \in \{(0,0),(0,1),(1,1)\}$) are computed following Equation [](#genotype-proportion) meaning the overall genotype likelihood from both sample and reference panel sides. In which, $p(x)$ is unPred function unscaling logaric likelihood, $L_{i/j}$ is likelihood genotype estimated from reads in the bam file, and $f_i$ stands for the frequency of allele $i$ at the variant.
+The genotype likelihood proportions for the three possible genotypes at each variant ($y_{i/j}$, $(i,j) \in \{(0,0),(0,1),(1,1)\}$) are computed according to Equation [](#genotype-proportion), representing the overall genotype likelihood incorporating information from both the sample and the reference panel. Here, $p(x)$ is the un-Phred function that unscales Phred-scaled log-likelihoods, $L_{i/j}$ is the genotype likelihood estimated from reads in the BAM file, and $f_i$ stands for the frequency of allele $i$ at the variant.
 
-Only rare haplotype sets of uncertain variants, where the likelihood of major-allele homogenous genotype ($m/m$) are not dominant ($y_{m/m} < y_{0/1} + y_{(2-m)/(2-m)}$), are merged to become the initial states for imputation loops. Particularly, states are randomly sampled a subset from each rare haplotype set to ensure the fairness and the number of initial states is not exceed 80% of the expected number (set in `--Kinit`, default: `1,000`).
+Only rare haplotype sets of uncertain variants, where the likelihood of the major-allele homozygous genotype ($m/m$) is not dominant ($y_{m/m} < y_{0/1} + y_{(2-m)/(2-m)}$), are merged to form the initial states for the imputation loops. Specifically, a subset of states is randomly sampled from each set of haplotypes obtaining rare allele of uncertain variants to ensure fairness, and the total number of initial states does not exceed 80% of the target number (set by `--Kinit`, default: `1,000`).
 
-Thereafter, two haplotype strands, have not been stated, of the sample are separately sampled using forward-backward algorithms, a method for Hidden Markov Model (HMM). The strand gained after sampling is called [posterior](#posterior-content). In the model, the sample strand is assumed inheriting chunks of alleles from selected states when [recombination events](https://en.wikipedia.org/wiki/Genetic_recombination) occuring. By operating allele likelihood throughout the performance, alleles are weighted sampled obligating Gibbs scheme and reducing biases.
+Thereafter, the two unphased haplotype strands (have not been physically defined) of the sample are separately sampled using the forward-backward algorithm. Each haplotype strand obtained after sampling is referred to as a [posterior](#posterior-content). In the model, each sample strand is assumed to inherit chunks of alleles from selected states as [recombination events](https://en.wikipedia.org/wiki/Genetic_recombination) occur. By operating allele likelihoods throughout the performance, alleles are selected via weighted sampling following a Gibbs scheme, which reduces bias.
 
-Continuously, the genotypes are recalibrated ([rephasing haplotypes](#rephasing-haplotypes-content)) with a second run of forward-backward algorithms as diploid imputation. In which, the likelihood unit is scaled up to segments of alleles elevating the continuity of estimates while maintaining the fairness avoiding local optimum (only accounting for the most likelihood neigbour transition) with Gibbs sampling in tracebacks. 
+Subsequently, the genotypes are recalibrated ([rephasing haplotypes](#rephasing-haplotypes-content)) with a second run of the forward-backward algorithm for diploid imputation. In this step, the likelihood unit is scaled up to segments of alleles, enhancing the continuity of estimates while preserving diversity and avoiding local optima (which would occur if only the most likely neighboring transition were chosen) by using Gibbs sampling during traceback.
 
-The new diplotype enters the next loop of the next stage.   
+The new diplotype enters the next loop of the next stage.
 
 ## Burn-in stage
 
