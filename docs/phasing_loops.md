@@ -44,7 +44,7 @@ The new stage starts with [selecting states](#state-selection) for the new estim
 (main-stage)=
 ## Main stage
 
-Likewise the burn-in stage, iterations of the main stage travel through [state selection](#state-selection) utilizing sparse PBWT algorithm to selecting similar reference haplotypes and sampling two strands of the sample in the [posteriors](#posterior-content) step before recalibrating diplotype again by [rephasing process](#rephasing-haplotypes-content). Except that the normalised likelihood of observed alleles after performing posteriors are collected to estimate genotype likelihood when the phasing loops finished.     
+Likewise the burn-in stage, iterations of the main stage travel through [state selection](#state-selection) utilizing sparse PBWT algorithm to selecting similar reference haplotypes and sampling two strands of the sample in the [posteriors](#posterior-content) step before recalibrating diplotype again by [rephasing process](#rephasing-haplotypes-content). Except that the normalised likelihood of observed alleles after performing posteriors are collected to estimate genotype likelihood when the phasing loops finished. The collections are averaged to intergrate uncertainty over iterations.    
 
 ```{math}
 :label: average-genotype-likelihood

@@ -8,6 +8,10 @@ numbering:
 
 ## Introduction
 
+Genotype imputation is predicting missing genotypes of target haplotypes based on a high-density variant reference panel. Typically, imputation tags along with phasing process, when phasing inffers separated haplotypes and imputation derives final genotypes. Imputation process is able to conduct on diplotypes or separated haplotypes [@rubinacciGenotypeImputationMethods2020].
+
+In the context of low-pass sequencing, imputation have to deal with initial probabilistic genotypes because of poor coverages and interpolate missing variants from reference panel. This requires the leverage of the reference panel to archive proper accuracy, ragging along computation cost. GLIMPS2 efficiently conducts both phasing and imputation by using modified version of Hidden Markov Model [@li2003modeling], saving storage with altered PBWT algorithms [@durbinEfficientHaplotypeMatching2014], and reducing operation cost with linear-time sampling algorithms [@rubinacciEfficientPhasingImputation2021].        
+
 :::{tip} Tutorial command
 
 ```bash
