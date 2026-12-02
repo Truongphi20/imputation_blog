@@ -38,12 +38,12 @@ The new diplotype enters the next loop of the next stage.
 
 ## Burn-in stage
 
-The new stage starts with [selecting states](#state-selection) for the new estimated diplotype. According to the sparse PBWT data structure prepared in the [panel preparation](#panel-preparation) section, a collection of reference haplotype highly similar with the target haplotype is labelled as a new state set. The new set of states are utilized for sampling a new pair of [posteriors](#posterior-content) and fine-tuning the diplotype with the [rephasing step](#rephasing-haplotypes-content). This circle is conducted couples of times to stablize diplotype and enhance the confidence.         
+This stage starts with [selecting states](#state-selection) for the newly estimated diplotype. Using the sparse PBWT data structure prepared in the [panel preparation](#panel-preparation) section, a collection of reference haplotypes highly similar to the target haplotypes is labeled as a new state set. This new set of states is utilized to sample a new pair of [posteriors](#posterior-content) and fine-tune the diplotype in the [rephasing step](#rephasing-haplotypes-content). This cycle is repeated several times to stabilize the diplotype and increase confidence.
 
 (main-stage)=
 ## Main stage
 
-Likewise the burn-in stage, iterations of the main stage travel through [state selection](#state-selection) utilizing sparse PBWT algorithm to selecting similar reference haplotypes and sampling two strands of the sample in the [posteriors](#posterior-content) step before recalibrating diplotype again by [rephasing process](#rephasing-haplotypes-content). Except that the normalised likelihood of observed alleles after performing posteriors are collected to estimate genotype likelihood when the phasing loops finished. The collections are averaged to intergrate uncertainty over iterations.    
+Similar to the burn-in stage, iterations of the main stage go through [state selection](#state-selection), utilizing the sparse PBWT algorithm to select similar reference haplotypes, and sample the two strands of the sample in the [posteriors](#posterior-content) step before recalibrating the diplotype again through the [rephasing process](#rephasing-haplotypes-content). However, in this stage, the normalized likelihoods of observed alleles from the posterior step are collected to estimate final genotype likelihoods once the phasing loops finish. These collected estimates are averaged to integrate uncertainty across iterations.
 
 ```{math}
 :label: average-genotype-likelihood
@@ -57,4 +57,4 @@ r_{i/j} &= \frac{1}{K}\left[ \sum_{i=1}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g
 \end{cases}
 ```
 
-As Equation [](#average-genotype-likelihood), unphased genotype likelihood ($g_{i/j}$) at a variant is constituted from combinations of normalised allele-observed likelihood on two strands of the sample ($P^{0}$ of the first strand, $P^{1}$ of the second strand). Assuming the number of iterations in main stage is $K$, normalised unphased genetype likelihood ($r_{i/j}$) accumulates proportion of corresponding $g_{i/j}$ throughout the main iterations ($i$). A variant is considered as qualified when the probability of genotype `0/0` is no longer overdominant (proportion exceeds 0.99999).             
+As shown in Equation [](#average-genotype-likelihood), the unphased genotype likelihood ($g_{i/j}$) at a variant is computed from combinations of the normalized observed-allele likelihoods on the two strands of the sample ($P^{0}$ for the first strand and $P^{1}$ for the second strand). Assuming the number of iterations in the main stage is $K$, the normalized unphased genotype likelihood ($r_{i/j}$) averages the normalized proportions of the corresponding $g_{i/j}$ across the main-stage iterations.
