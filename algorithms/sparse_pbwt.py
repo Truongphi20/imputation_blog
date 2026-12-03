@@ -18,6 +18,7 @@ class Sparse_PBWT:
         self.pbwt_small_A = []
         self.pbwt_small_B = []
         self.map_big_small = [-1 for _ in range(self.n_ref_haps)]
+        self.Ypacked = []
     
     def initialise(self):
         self.rare_allele = []
@@ -59,6 +60,7 @@ class Sparse_PBWT:
                 m += 1
                 
             self.pbwt_array_B[occ[z]:occ[z] + m - m0] = self.pbwt_array_A[m0:m]
+            self.Ypacked.append([z,m - m0])
             occ[z] += m - m0
         
         self.pbwt_array_A = self.pbwt_array_B.copy()
@@ -109,6 +111,7 @@ class Sparse_PBWT:
                 m += 1
 
             self.pbwt_small_B[occ[z]:occ[z] + m - m0] = self.pbwt_small_A[m0:m]
+            self.Ypacked.append([z,m - m0])
             occ[z] += m - m0
         
         self.pbwt_small_A = self.pbwt_small_B.copy()
@@ -152,6 +155,8 @@ class Sparse_PBWT:
                 for j in range(len(self.SvarRef[k])):
                     self.ref_small_haps[self.map_big_small[self.SvarRef[k][j]]] = 1 - self.major_alleles[k]
                 
+                # major_allele == 1 -> haps containing 0 are rare haps -> #0s in rare haps = #0s in row
+                # major_allele == 0 -> haps containing 1 are rare haps -> #0s in rare haps = #rare haps - #1s in row  
                 if self.major_alleles[k]:
                     ref_rac_l = (self.n_ref_haps - self.vec_pos[k][1])
                 else:
@@ -179,3 +184,4 @@ if __name__ == "__main__":
     s_pbwt.build_sparsePBWT()
 
     print("The final PBWT indices: ", s_pbwt.pbwt_array_A)
+    print("Caching tokens: ", *s_pbwt.Ypacked )

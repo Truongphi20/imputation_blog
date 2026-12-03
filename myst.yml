@@ -20,8 +20,24 @@ project:
       file: docs/index.md
     - title: Chunking
       file: docs/chunk.md 
-    - title: Reference splitting
-      file: docs/split_reference.md   
+    - title: Panel Preparation
+      file: docs/reference_prep.md
+    - title: Imputation
+      file: docs/imputation.md
+      children:
+        - title: Genotype estimate
+          file: docs/genotype_est.md
+        - title: Phasing loops
+          file: docs/phasing_loops.md
+          children:
+            - title: State selection
+              file: docs/state_selection.md
+            - title: Posteriors
+              file: docs/posterior.md
+            - title: Rephasing haplotypes
+              file: docs/fb_algorithms.md
+        - title: Output attributes
+          file: docs/impu_attributes.md   
     - title: Concordance
       file: docs/concordance_header.md
 

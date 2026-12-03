@@ -3,7 +3,8 @@ numbering:
     math: true
 ---
 
-# Reference splitting
+(panel-preparation)=
+# Panel Preparation
 
 ## Introduction
 
@@ -78,7 +79,10 @@ The sparse PBWT process sorts the haplotypes at each variant as the cursor trave
 
 When sorting haplotypes at variants in common zones, all haplotypes are reordered (e.g., at $k=0, 1, 4,$ and $5$ in the diagram). However, sorting is only performed on rare-hap positions once the cursor moves into rare zones. Notably, rare haplotypes at the start of rare-variant blocks (e.g, at $k=2$) are reset to their original indices before sorting is conducted. Once sorted by the end of the rare-variant segment, these rare haplotypes are separated and placed after the common haplotypes (as seen at $k=3$ in the diagram).
 
-The comprehensive code for this process can be found in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py).
+Notably, the type (reference or alternative), length of intervals across haplotypes, and rare haplotype indices are collected for caching in the next step. 
+
+The comprehensive prototype for this process can be found in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py).
+
 
 ## Summary
 
