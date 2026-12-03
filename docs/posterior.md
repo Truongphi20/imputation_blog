@@ -47,7 +47,7 @@ Note that rare and common variant labels are assigned using MAF thresholds compu
 \begin{aligned}
 
 \rho_k &= 1 - \exp \left( \frac{-4N_e \Delta d_k}{M} \right) \\
-\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum\limits_{i}^{N}{\alpha_{i}^{(k)}}}(1-\bar{\rho}_{k}) + \frac{1}{N}\bar{\rho}_{k} \right]}_{\text{Transition probability}}\mathcal{E}_{(k+1)}(a_{(k+1)i})
+\alpha_{i}^{(k+1)} &= \underbrace{\left[ \frac{\alpha_{i}^{(k)}}{\sum\limits_{i}^{N}{\alpha_{i}^{(k)}}}(1-\rho_{k}) + \frac{1}{N}\rho_{k} \right]}_{\text{Transition probability}}\mathcal{E}_{(k+1)}(a_{(k+1)i})
 
 \end{aligned}
 \end{cases}
@@ -55,7 +55,7 @@ Note that rare and common variant labels are assigned using MAF thresholds compu
 
 The posterior pass begins by computing $\alpha_{i}^{(k)}$, which represents the forward probability of the sample allele at site $k$ continuing along reference state $i$. The recursion is given in Equation [](#alpha_formula) and evaluated across polymorphic sites; the transition probability combines the chance of staying on the same reference haplotype with the probability of switching from other states.
 
-Note that $\bar{\rho}_k$ represents the probability of a recombination event occurring between sites $k-1$ and $k$ (see the [callout](#explain-rho)), and $N$ is the number of states. In addition, the emission probability $\mathcal{E}_{(k+1)}$ at site $k+1$ is computed by taking the allele ($a_{(k+1)i}$) carried by reference state $i$ at site $k+1$ and applying the allele likelihood formula in Equation [](#allele-likelihood).
+Note that $\rho_k$ represents the probability of a recombination event occurring between sites $k$ and $k+1$ (see the [callout](#explain-rho)), and $N$ is the number of states. In addition, the emission probability $\mathcal{E}_{(k+1)}$ at site $k+1$ is computed by taking the allele ($a_{(k+1)i}$) carried by reference state $i$ at site $k+1$ and applying the allele likelihood formula in Equation [](#allele-likelihood).
 
 Notably, the alpha recursion is initialized using only the emission probability, and the emission probability is set to 1 at flat sites.
 
@@ -81,10 +81,10 @@ Similarly, $\bar{\rho}_k$ represents the recombination probability over the inte
 
 ```{math}
 :label: beta-formula
-\beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
+\beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\bar{\rho}_k) + \frac{1}{N} \bar{\rho}_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
 ```
 
-The beta algorithm runs in reverse order across polymorphic sites. Like the alpha algorithm, it estimates the probability of continuing along a reference haplotype state to the adjacent site in the reverse direction while accounting for possible recombination events. Specifically, $\beta^{(k)}_i$ measures the probability that the allele at polymorphic site $k$ originated from state $i$. The transition probability uses the forward recombination probability $\rho_k$, and the emission probability is evaluated using the preceding allele ($a_{(k-1)i}$) in the backward pass.
+The beta algorithm runs in reverse order across polymorphic sites. Like the alpha algorithm, it estimates the probability of continuing along a reference haplotype state to the adjacent site in the reverse direction while accounting for possible recombination events. Specifically, $\beta^{(k)}_i$ measures the probability that the allele at polymorphic site $k$ originated from state $i$. The transition probability uses the forward recombination probability $\bar{\rho}_k$, and the emission probability is evaluated using the preceding allele ($a_{(k-1)i}$) in the backward pass.
 
 As in the alpha algorithm, the beta recursion is initialized using only the emission probability, and the emission probability is set to 1 at flat sites.
 

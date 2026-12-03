@@ -23,10 +23,10 @@ Across a segment, the likelihood of each pseudo-chunk, formed by combining allel
 
 ```{math}
 :label: bw-algorithm
-B_{ij}^{(k-1)} = \frac{1}{\sum\limits_{j}{b^{(k)}_j}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_k) + \frac{b^{(k)}_{j}}{N}\rho_k \right]}_{\text{Transition probability}} E_{ij}
+B_{ij}^{(k-1)} = \frac{1}{\sum\limits_{j}{b^{(k)}_j}} \underbrace{\left[ B_{ij}^{(k)}(1-\bar{\rho}_k) + \frac{b^{(k)}_{j}}{N}\bar{\rho}_k \right]}_{\text{Transition probability}} E_{ij}
 ```
 
-Specifically, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$, with $1 \le j \le 8$ and $1 \le i \le N$ ($N$ is the number of states). Since $\rho_k$ represents the probability that recombination occurs over the interval from site $k-1$ to site $k$, the transition term combines two parts: staying on the current state (the recursive term) and switching from another state. Here, $b^{(k)}_j = \sum_{i=1}^{N} B_{ij}^{(k)}$ is the probability associated with pseudo-chunk $j$. The backward probability equals the product of the transition probability and the emission probability ($E_{ij}$), normalized by the total backward sum ($\sum\limits_{j}{b^{(k)}_j}$).
+Specifically, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$, with $1 \le j \le 8$ and $1 \le i \le N$ ($N$ is the number of states). Since $\bar{\rho}_k$ represents the probability that recombination occurs over the interval from site $k-1$ to site $k$, the transition term combines two parts: staying on the current state (the recursive term) and switching from another state. Here, $b^{(k)}_j = \sum_{i=1}^{N} B_{ij}^{(k)}$ is the probability associated with pseudo-chunk $j$. The backward probability equals the product of the transition probability and the emission probability ($E_{ij}$), normalized by the total backward sum ($\sum\limits_{j}{b^{(k)}_j}$).
 
 In particular, the emission probability ($E_{ij}$) in Equation [](#bw-algorithm) scores the allele match between pseudo-chunk $j$ and state $i$ at valid site $k$. How $E_{ij}$ is set for each valid site type is summarized in the table below.
 
@@ -42,14 +42,14 @@ Notably, $\delta_{\text{p}}$ is the phasing error rate, set by `--err-phase` (de
 
 ```{math}
 :label: fw-algorithm
-F_{ij}^{(k+1)} = \frac{1}{\sum\limits_{j}{f^{(k)}_j}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + \frac{f^{(k)}_{j}}{N}\bar{\rho}_k \right] E_{ij}
+F_{ij}^{(k+1)} = \frac{1}{\sum\limits_{j}{f^{(k)}_j}}\left[ F_{ij}^{(k)}(1-\rho_k) + \frac{f^{(k)}_{j}}{N}\rho_k \right] E_{ij}
 ```
 
 In contrast, the forward probability ($F_{ij}^{(k)}$) that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$ is computed in ascending order of valid sites according to Equation [](#fw-algorithm). This procedure is similar to the backward recursion, except that $\bar{\rho}_k$ is the recombination probability between sites $k$ and $k+1$, and $f_j^{(k)} = \sum_{i=1}^{N} F_{ij}^{(k)}$.
 
 ```{math}
 :label: trans-hap
-H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + \frac{f_{p}}{N}\rho_{e} \right] B^{(e+1)}_{iq} } 
+H_{pq}^{(t)} = \frac{1}{\sum\limits_{j}{f^{(e)}_j}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + \frac{f_{p}}{N}\rho_{e} \right] B^{(e+1)}_{iq} } 
 ```
 
 From the forward pass, the segment-transition probability ($H_{pq}^{(t)}$) evaluated at the last valid site $e$ of segment $t$ ($1 \le t \le S - 1$, where $S$ is the total number of segments) gives the transition probability from pseudo-chunk $p$ in segment $t$ to pseudo-chunk $q$ in segment $t+1$ ($1 \le p, q \le 8$), as defined in Equation [](#trans-hap).
