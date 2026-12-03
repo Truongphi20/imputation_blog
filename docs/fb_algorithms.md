@@ -77,9 +77,9 @@ While scanning along the sequence of valid sites, the alternative-allele probabi
 
 ## Allele recalibration
 
-The recalibration of sample alleles at sites is processed according to their category. With heterogeneous sites, the new genotype are assigned by using weighted sampling which randomly selects the next pseudo chunk depending on the $D_o$ values as weights recorded when jumping to the next segment. A small illustration for weighted sampling can be seen in [randomness.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/randomness.py).  
+Allele recalibration at each site proceeds according to site category. At heterozygous sites, new genotypes are assigned via weighted sampling, which draws the next pseudo-chunk using the $D_o$ values recorded across the segment boundary as weights. A minimal example of weighted sampling is shown in [randomness.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/randomness.py).
 
-While the genotypes of homogeneous sites are retained, heterogeneous flat sites are applied Equation [](#het-flat-genotype-prob) to estimate the new genotype.    
+While genotypes at homozygous sites are retained, heterozygous flat sites use Equation [](#het-flat-genotype-prob) to estimate the updated genotype probabilities.
 
 ```{math}
 :label: het-flat-genotype-prob
@@ -93,8 +93,8 @@ p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \
 \end{cases}
 ```
 
-The probability of heterogenous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is calculated the product of allele probability on the pair of complement haplotype $v,\bar{v}$ ($1 \le v \le 8$) at the heterogeneous flat sites. In which, function $e(u,i)$ expresses emission probability when collating allele $u$ and $i$, $\{u,i\} \in \{0,1\}$. Subsequently, the current genotype is updated by the more likelihood genotype.
+The probability of the heterozygous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is computed as the product of expected allele probabilities across the complementary pseudo-chunk pair $(v, \bar{v})$ ($1 \le v \le 8$) at heterozygous flat sites. Here, the emission function $e(u, i)$ gives the probability of matching allele $u$ to state allele $i$ (with $u, i \in \{0, 1\}$). The current genotype (`0|1` or `1|0`) is then drawn via weighted sampling using $p_{0\vert{}1}$ and $p_{1\vert{}0}$.
 
-At the end, heterogeneous genotypes of monomorphic sites, where genotypes is dominated by one allele type and none of states carrying rare allele, is suffled while homogenous genotypes are retained. 
+Finally, heterozygous genotypes at monomorphic sites, where the site is dominated by a single allele and no selected state carries the rare allele, are shuffled, whereas homozygous genotypes are retained.
 
-A comprehesive prototype from forward-backward algorithms to allele recalibration is coded in [imputate.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/imputate.py).
+A complete prototype covering the forward–backward passes through allele recalibration is provided in [imputate.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/imputate.py).
