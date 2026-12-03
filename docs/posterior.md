@@ -21,22 +21,22 @@ l_i  &= \frac{0.5 \cdot p(L_{i/\bar{i}}) + p(L_{i/i})}{p(L_{0/0})+p(L_{0/1})+p(L
 \end{cases}
 ```
 
-From [](#genotype-likelihood) section, allele emission - $\mathcal{E}(a)$ of a certain site, are prepared as Equation [](#allele-likelihood) for the next posterior algorithms. In which, allele likelihood ($l_i$) ($i=0$, reference allele; or $i=1$, alternative allele) introduces allele frequency from its likelihood homogeneous and heterogeneous haplotypes. From that, $\mathcal{E}(a)$ estimates the probability of observing allele $a$ ($a \in \{0,1\}$) from that base stack in the bam data. Noticeably, $\delta_{\text{m}}$ (default $10^{-12}$, clamped in $[10^{-12}, 10^{-3}]$) is imputation error rate whether the observe allele $a$ mismatches with the expected alleles. 
+Using the [genotype likelihoods](#genotype-likelihood), the allele emission probability $\mathcal{E}(a)$ at a given site is computed via Equation [](#allele-likelihood) for the downstream posterior algorithms. Here, the allele likelihood ($l_i$, where $i = 0$ denotes the reference allele and $i = 1$ denotes the alternative allele) incorporates allele support from the likelihoods of homozygous and heterozygous genotypes. Building on this, $\mathcal{E}(a)$ estimates the probability of observing allele $a$ ($a \in \{0,1\}$) given the base pileup. Notably, $\delta_{\text{m}}$ (set by `--err-imp`, default: $10^{-12}$, clamped to $[10^{-12}, 10^{-3}]$) is the imputation error rate, accounting for cases where the observed allele $a$ mismatches the expected allele.
 
-Especially, at flat sites (see the box [](#classifying-variants)), allele likelihood $l_i$ is contributed equally between alleles ($l_0=l_1=0.5$), and capped by a minimum threshold (defined by `--min-gl`, defaults to $10^{-10}$).
+In particular, at flat sites (see the [callout](#classifying-variants)), the allele likelihoods $l_i$ are split equally between the two alleles ($l_0 = l_1 = 0.5$) and floored at a minimum threshold (set by `--min-gl`, default: $10^{-10}$).
 
 ```{math}
 :label: update-allele-likelihood
 l_i = \frac{p(L_{i/t})}{p(L_{0/t}) + p(L_{1/t})}
 ```
 
-Moreover, in next iterations of the phasing loops, allele likelihood $l_i$ is updated according to allele $t$ ($t \in \{0,1\}$) of the complement strand at the site exclusively accounting for homogeneous $i$ and heterogenous genotypes (Equation [](#update-allele-likelihood)).
+Moreover, in subsequent iterations of the phasing loops, the allele likelihood $l_i$ is updated according to allele $t$ ($t \in \{0,1\}$) on the complementary strand at that site, conditioning on that strand's allele across the corresponding homozygous and heterozygous genotypes (Equation [](#update-allele-likelihood)).
 
 (classifying-variants)=
 :::{caution} Classifying variants
-After [selecting states](#state-selection), polymorphic sites, including rare variants where any states carry rare alleles or common variants, are considered for the imputation algorithm. In which, they are classified according to the corresponding current likelihood genotype of the sample: heterogeneous sites where the sample genotype is heterogeneous (`1/0`); homogeneous sites pairs with homogeneous genotype (`1/1`, `0/0`); and flat sites where the genotype is indecisive as equal likelihood.
+After [selecting states](#state-selection), polymorphic sites, including common variants as well as rare variants where any selected state carries a rare allele, are included in the imputation step. They are classified based on the sample's current most likely genotype: heterozygous sites, where the sample genotype is heterozygous (`0/1` or `1/0`); homozygous sites, corresponding to homozygous genotypes (`0/0` or `1/1`); and flat sites, where genotypes have equal likelihood and no single call is favored.
 
-Reminding, rare and common variants are assigned according to MAF values performed when [preparing reference panel](#reading-inputs). 
+Note that rare and common variant labels are assigned using MAF thresholds computed during [reference panel preparation](#reading-inputs).
 :::
 
 ## Alpha algorithm
@@ -53,26 +53,28 @@ Reminding, rare and common variants are assigned according to MAF values perform
 \end{cases}
 ```
 
-Prosterior process starts with estimating $\alpha_{i}^{(k)}$ stands for forward probability of the sample allele at the site $k$ inheritedly prolonged from reference state $i$. The recursion formula is introduced by Equation [](#alpha_formula) performed across polymorphic sites, the transition probability composites the component of prolonging on the same reference haplotype and the probability of swiching from the other states. 
+The posterior pass begins by computing $\alpha_{i}^{(k)}$, which represents the forward probability of the sample allele at site $k$ continuing along reference state $i$. The recursion is given in Equation [](#alpha_formula) and evaluated across polymorphic sites; the transition probability combines the chance of staying on the same reference haplotype with the probability of switching from other states.
 
-Noticeably, $\bar{\rho}_k$ represents the likelihood of recombination event occuring between the site $k-1$ and $k$ (more detail in the box [](#explain-rho)), and $N$ is the number of states. Beside that, the posterior emission ($\mathcal{E}$) of the next site $k+1$ is estimated by evaluating the corresponding allele ($a_{(k+1)i}$) at the next site $k+1$ on the state $i$ in the reference panel with allele likelihood mentioned in Equation [](#allele-likelihood).
+Note that $\bar{\rho}_k$ represents the probability of a recombination event occurring between sites $k-1$ and $k$ (see the [callout](#explain-rho)), and $N$ is the number of states. In addition, the emission probability $\mathcal{E}_{(k+1)}$ at site $k+1$ is computed by taking the allele ($a_{(k+1)i}$) carried by reference state $i$ at site $k+1$ and applying the allele likelihood formula in Equation [](#allele-likelihood).
 
-Notably, alpha recursion is primed with only included emission probability, and emission is 1 when occuring at flat sites.    
+Notably, the alpha recursion is initialized using only the emission probability, and the emission probability is set to 1 at flat sites.
 
 (explain-rho)=
 :::{tip} Explain recombination probability ($\rho_k$)
-The recombination probability $\rho_i$ derived from the probability mass function (PMF) of [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which predicts the number of events $x$ happens in an interval time when there is $\lambda$ events occurs in average.
+The recombination probability $\rho_k$ is derived from the probability mass function (PMF) of the [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), Equation [](#posson-pmf), which models the probability of observing $x$ events in a given interval when the average rate is $\lambda$.
 
 ```{math}
 :label: posson-pmf
 P(X = x) = \frac{\lambda^{x}e^{-\lambda}}{x!}
 ```
 
-Extendedly, in a population of $N_e$ individuals ($N_e$ is effective size, set by `--ne`, defaults $100,000$), there is $4N_e \Delta d$ recombination events happens within the range lengthening $\Delta d_k$ between the considered site $k$ and the next one $k+1$ ($\Delta d$ in Morgan unit). Notably, a loci recombinated from two corresponding locus of the parent ($2 \times 2=4$ recombination products). The likelihood number of recombination events for each haplotype gained by normalizing with the total number of haplotypes $M$.
+In this setting, in a population of $N_e$ individuals ($N_e$ is the effective population size, set by `--ne`, default: `100,000`), there are $4N_e \Delta d_k$ expected recombination events across the genetic interval of length $\Delta d_k$ (in Morgans) between site $k$ and the next site $k+1$. A diploid locus involves two parental haplotypes/loci ($2 \times 2 = 4$ possible recombination products). The expected number of recombination events per haplotype is obtained by dividing by the total number of haplotypes $M$.
 
-By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_k$ clamped in $[0,1]$. 
+By substituting the likelihood to $\lambda$ and 0 to $x$, which expects recombination does not occur in the considered range to Poisson PMF complement, the probability of the chance recombination occur at least once in between the two continuous sites on a haplotype is described by $\rho_k$ clamped in $[0,1]$.
 
-Similarly, $\bar{\rho}_k$ represents for recombination probability in the range of the previous site $k-1$ to the current site $i$. 
+Substituting this expected count for $\lambda$ and setting $x = 0$ (giving the probability of no recombination events in the interval) and taking the complement of the Poisson PMF yields the probability that at least one recombination event occurs between two consecutive sites on a haplotype, given by $\rho_k$ (clamped to $[0, 1]$).
+
+Similarly, $\bar{\rho}_k$ represents the recombination probability over the interval from the previous site $k-1$ to the current site $k$.
 :::
 
 ## Beta algorithm
@@ -82,9 +84,9 @@ Similarly, $\bar{\rho}_k$ represents for recombination probability in the range 
 \beta^{(k-1)}_i = \left[ \frac{\beta^{(k)}_i}{\sum\limits_{i}^{N}{\beta^{(k)}_i}}(1-\rho_k) + \frac{1}{N} \rho_k \right] \mathcal{E}_{(k-1)}(a_{(k-1)i})
 ```
 
-Subsequently, beta algorithm is performed in the reverse order of polymorphic sites. Likewise alpha algorithm, beta algorithm estimates prolonging probability of inheritting a next allele from state reference haplotypes (recombination events may happen) in reverse direction. Particularly, $\beta^{(k)}_i$ measures the change chance that allele at polymorphic site $k$ originated from state $i$. The transition probability is operated by ahead recombination probability $\rho_k$, and emission is evaluated based on the next backward allele ($a_{(k-1)i}$).
+The beta algorithm runs in reverse order across polymorphic sites. Like the alpha algorithm, it estimates the probability of continuing along a reference haplotype state to the adjacent site in the reverse direction while accounting for possible recombination events. Specifically, $\beta^{(k)}_i$ measures the probability that the allele at polymorphic site $k$ originated from state $i$. The transition probability uses the forward recombination probability $\rho_k$, and the emission probability is evaluated using the preceding allele ($a_{(k-1)i}$) in the backward pass.
 
-Similar to alpha algorithm, standalone emission is utilized to primed beta probability and set equal to 1 at flat sites. 
+As in the alpha algorithm, the beta recursion is initialized using only the emission probability, and the emission probability is set to 1 at flat sites.
 
 ```{math}
 :label: hidden-probability
@@ -98,7 +100,7 @@ H_u &= \frac{1}{\mathcal{E}(u)} \sum_{i}^{N}{\mathbb{S}(s_i,u) \alpha_i \beta_i}
 \end{cases}
 ```
 
-Next, hidden probability $H_u$ integrates alpha and beta probability across states to estimate the overall likelihood of allele $u$ obtained on the sample haplotype at a certain polymorphic site. Described in Equation [](#hidden-probability), where selector function $\mathbb{S}$ helps to sort out states whose allele $s_i$ matching with considering allele $u$, $\{u,s\} \in \{ 0,1\}$.
+Next, the hidden probability $H_u$ combines the forward and backward probabilities across states to estimate the overall probability of allele $u$ on the sample haplotype at a given polymorphic site. As shown in Equation [](#hidden-probability), the selector function $\mathbb{S}$ selects states whose allele $s_i$ matches allele $u$ (with $u, s_i \in \{0, 1\}$).
 
 ```{math}
 :label: observed-posterior-probability
@@ -113,7 +115,9 @@ P_u    &= \frac{O_u}{O_0 + O_1}
 \end{cases}
 ```
 
-Finally, observe likelihood $O_u$ provides the general apperance probability of allele $u$ at a polymorphic site, accounting for the prolonging hidden probability and the occuring likelihood from bam reads. The normalise of $O_u$ is represented by $P_u$, both shown in Equation [](#observed-posterior-probability). Noticeably, $\delta_{\text{m}}$ is the imputation error rate that observe and expected alleles mismatch, set by `--err-imp` (default: $10^{-12}$ clamped in $[10^{-12}, 10^{-3}]$).  
+Finally, observe likelihood $O_u$ provides the general apperance probability of allele $u$ at a polymorphic site, accounting for the prolonging hidden probability and the occuring likelihood from bam reads. The normalise of $O_u$ is represented by $P_u$, both shown in Equation [](#observed-posterior-probability). Noticeably, $\delta_{\text{m}}$ is the imputation error rate that observe and expected alleles mismatch, set by `--err-imp` (default: $10^{-12}$ clamped in $[10^{-12}, 10^{-3}]$). 
+
+Finally, the observed likelihood $O_u$ gives the overall probability of allele $u$ at a polymorphic site, combining the hidden probability with the likelihood from the BAM reads. The normalized probability is given by $P_u$, as shown in Equation [](#observed-posterior-probability).
 
 ```{math}
 :label: monomorphic_observe_prob
@@ -124,7 +128,7 @@ O_u =
     \end{cases}
 ```
 
-At monomorphic sites, observe likelihood is determined according the major allele ($a_m \in \{0,1\}$), which holds the greatest allele proportion of that site, shown in Equation [](#monomorphic_observe_prob).
+At monomorphic sites, the observed likelihood is computed relative to the major allele ($a_m \in \{0,1\}$), which has the highest allele frequency at that site, as shown in Equation [](#monomorphic_observe_prob).
 
 ## Sampling haplotype
 
@@ -144,6 +148,6 @@ h &=
 \end{cases}
 ```
 
-Ultimately, allele ($h$) on a sample haplotype at a certain site is determined following Equation [](#sampling-allele). In which, an allele dosage $X$ is sampled from uniform distribution ($\mathcal{U}$) in range $[0,1]$. The allele is assigned reference (`0`) if the random dosage exceed the normalised observe likelihood for reference allele $P_0$. Otherwise, alternative allele (`1`) is labelled.
+Ultimately, the allele ($h$) on a sample haplotype at a given site is sampled according to Equation [](#sampling-allele). Here, a random value $X$ is drawn from a uniform distribution ($\mathcal{U}$) over $[0, 1]$. The haplotype is assigned the reference allele (`0`) if $X$ exceeds the normalized probability $P_0$ for the reference allele; otherwise, it is assigned the alternative allele (`1`).
 
-A completed code prototype of posterior process can be found in [posteriors.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/posteriors.py). 
+A complete code prototype of the posterior step is available in [posteriors.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/posteriors.py).
