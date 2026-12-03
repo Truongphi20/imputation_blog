@@ -15,28 +15,28 @@ numbering:
 Introduction of the imputation model.
 ```
 
-Entire polymorphic sites excepting flat sites conjugating with homogenous genotype and position-duplicate sites (named valid sites) participate in the the imputation model ([](#intro_fb)) where valid sites are discreted into consecutive segments. In each of which, three heterogeneous sites are contained. In the backward algorithm, the order of processing is from the last to the first site. 
+All polymorphic sites, excluding flat sites paired with homozygous genotypes as well as duplicate-position sites (referred to as valid sites), enter the imputation model ([](#intro_fb)), which partitions valid sites into consecutive segments. Each segment contains three heterozygous sites. In the backward algorithm, processing runs in reverse order from the last site to the first.
 
-Within a segment, there are eight hypothetical peaks which represent for eight possible strings of alleles at the three heterogeneous sites ($2^{3}=8$). Noticeably, hypothetical peaks are numbered after applying nested sorting (1s first, 0s after) for convenience to identify two complement peak which position symmetrically.
+Within a segment, there are eight hypothetical peaks representing the eight possible allele configurations across the three heterozygous sites ($2^3 = 8$). Notably, hypothetical peaks are indexed using a nested ordering (1s before 0s) to make it easy to identify complementary pairs that sit symmetrically.
 
-Along the segment, the likelihood of each pseudo chunks comprising possible alleles of hypothetical peaks and homogeneous sites (genotypes of flat sites are not regarded) is derrived utilizing the set of state haplotypes according to Equation [](#bw-algorithm).     
+Across a segment, the likelihood of each pseudo-chunk, formed by combining allele assignments from the hypothetical peaks and homozygous sites (ignoring flat-site genotypes), is computed using the selected reference haplotype states according to Equation [](#bw-algorithm).
 
 ```{math}
 :label: bw-algorithm
 B_{ij}^{(k-1)} = \frac{1}{\sum{B^{(k)}}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + \frac{b_{j}}{N}\rho_i \right]}_{\text{Transition probability}} E_{ij}
 ```
 
-Particularly, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at the site $k$ of the $j$-th pseudo chunk comes from the $i$-th state, with $1 \le j \le 8$ and $1\le i \le N$ ($N$ is the number of states). Hence $\rho_k$ accounts for the chance that recombination events happens at the range from current site $k$ to $k+1$, the transition probability component includes two addends: the likelihood of extending on the current state obtaining the recursion element, and of the switch from any other state. Note, $b_j = \sum_{i=1}^{N}{B_{ij}}$ represents the likelihood of current pseudo chunk $j$. The backward probability is the product of transition and emission probability ($E_{ij}$) and normalised by the total sum of backward probability ($\sum{B^{(k)}}$). 
+Specifically, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$, with $1 \le j \le 8$ and $1 \le i \le N$ ($N$ is the number of states). Since $\rho_k$ represents the probability that recombination occurs over the interval from site $k$ to site $k+1$, the transition term combines two parts: staying on the current state (the recursive term) and switching from another state. Here, $b_j = \sum_{i=1}^{N} B_{ij}$ is the probability associated with pseudo-chunk $j$. The backward probability equals the product of the transition probability and the emission probability ($E_{ij}$), normalized by the total backward sum ($\sum B^{(k)}$).
 
-Especially, emission probability ($E_{ij}$) in Equation [](#bw-algorithm) is the dedicator when comparing allele between pseudo chunk $j$ and state $i$ at a certain valid site $k$. The estimation of $E_{ij}$ depending on the type of valid site is shown in the following table.  
+In particular, the emission probability ($E_{ij}$) in Equation [](#bw-algorithm) scores the allele match between pseudo-chunk $j$ and state $i$ at valid site $k$. How $E_{ij}$ is set for each valid site type is summarized in the table below.
 
 |  Valid site type |   Emission ($E_{ij}$)  |
 | :----------- | :------------------  |
-| Heterogeneous | Compare corresponding alleles between the state $i$ and the hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta_{\text{p}}$; <br> - Mismatch:  $E_{ij}=\delta_{\text{p}}$  |
-| Homologous   | Compare state allele with the allele of sample genotype: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta_{\text{p}}/(1-\delta_{\text{p}})$    |
-| Heterogenous flat |  $E_{ij}=1$         |
+| Heterozygous | Compare the allele of state $i$ with that of hypothetical peak $j$: <br> - Match: $E_{ij}=1-\delta_{\text{p}}$; <br> - Mismatch:  $E_{ij}=\delta_{\text{p}}$  |
+| Homozygous   | Compare the state allele with the sample genotype allele: <br> - Match: $E_{ij}=1$; <br> - Mismatch: $E_{ij}=\delta_{\text{p}}/(1-\delta_{\text{p}})$    |
+| Heterozygous flat |  $E_{ij}=1$         |
 
-Noticeably, $\delta_{\text{p}}$ is the phasing error rate, defined by `--err-phase` with defaults `0.001`. At the beginning of computing backward probability, only emission probability is accounted. Additionally, the total backward probability of pseudo chunks across states ($r_i = \sum_{j=1}^{8}{B_{ij}}$) when finishing a segment is utilized to prime the recursion for the next segment.       
+Notably, $\delta_{\text{p}}$ is the phasing error rate, set by `--err-phase` (default: `0.001`). At the start of the backward recursion, the probabilities are initialized using only the emission term. Additionally, when finishing a segment, the marginal backward probability summed over pseudo-chunks ($r_i = \sum_{j=1}^{8} B_{ij}$) is used to initialize the recursion for the next segment.
 
 ## Forward algorithm
 
@@ -45,21 +45,21 @@ Noticeably, $\delta_{\text{p}}$ is the phasing error rate, defined by `--err-pha
 F_{ij}^{(k+1)} = \frac{1}{\sum{F^{(k)}}}\left[ F_{ij}^{(k)}(1-\bar{\rho}_k) + \frac{f_{j}}{N}\bar{\rho}_k \right] E_{ij}
 ```
 
-In constrast, forward probability ($F_{ij}^{(k)}$) for the likelihood allele of pseudo chunk $j$ at the site $k$ originating from the state $i$ is calculated in ascending order of valid sites, following Equation [](#fw-algorithm). The method is the same as backward probability excepting $\bar{\rho}_k$ measures the recombination probability between site $k$ and $k-1$, and $f_j = \sum_{i=1}^{N}{F_{ij}}$.   
+In contrast, the forward probability ($F_{ij}^{(k)}$) that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$ is computed in ascending order of valid sites according to Equation [](#fw-algorithm). This procedure is similar to the backward recursion, except that $\bar{\rho}_k$ is the recombination probability between sites $k-1$ and $k$, and $f_j = \sum_{i=1}^{N} F_{ij}$.
 
 ```{math}
 :label: trans-hap
 H_{pq}^{(t)} = \frac{1}{\sum{F^{(e)}}} \sum_{i=1}^{N}{ \left[ F^{(e)}_{ip} (1-\rho_{e}) + \frac{f_{p}}{N}\rho_{e} \right] B^{(e+1)}_{iq} } 
 ```
 
-By performing forward probability, the segment-transiting probability ($H_{pq}^{(t)}$) collected at the last valid site $e$ of segment $t$ ($ 1 \le t \le (S-1)$, $S$ is the number of segments) describes the transition likelihood of pseudo chunk $p$ to $q$ ($1 \le \{p,q\} \le 8$) from the segment $t$ to the segment $t+1$. Which is defined as Equation [](#trans-hap). 
+From the forward pass, the segment-transition probability ($H_{pq}^{(t)}$) evaluated at the last valid site $e$ of segment $t$ ($1 \le t \le S - 1$, where $S$ is the total number of segments) gives the transition probability from pseudo-chunk $p$ in segment $t$ to pseudo-chunk $q$ in segment $t+1$ ($1 \le p, q \le 8$), as defined in Equation [](#trans-hap).
 
 ```{math}
 :label: dip-sample
 D_o = \frac{H_{ro}H_{\bar{r}\bar{o}}}{(\sum{H})^2}
 ```
 
-Additionally, the likelihood of the pseudo chunk $o$ ($D_o$) in the next segment is also computed as Equation [](#dip-sample), which measures the possibility the current pseudo chunk $r$ switch to chunk $o$ at the joint to next next segment, ($1 \le \{o,r\} \le 8$). Noticeably, $\bar{r}$ and $\bar{o}$ are complements of chunk $r$ and $o$. Before the fist segment, $D_o$ is computed by the likelihood of chunk $o$ ($s_o$) at the end of fist segment from the backward performance.  
+In addition, the probability $D_o$ of pseudo-chunk $o$ in the next segment is given by Equation [](#dip-sample), which measures the probability that the current pseudo-chunk $r$ transitions to pseudo-chunk $o$ across the boundary into the next segment (for $1 \le o, r \le 8$). Here, $\bar{r}$ and $\bar{o}$ denote the complementary pseudo-chunks to $r$ and $o$. Before the first segment, $D_o$ is initialized from the probability of chunk $o$ at the end of the first segment ($b^{(0)}_o$) from the backward pass.
 
 ```{math}
 :label: impute-flat-het
@@ -73,7 +73,7 @@ I_v &= \frac{T_{1v}}{T_{0v}+T_{1v}}
 \end{cases}
 ```
 
-While following along the right track of valid sites, the alternative-allele likelihood ($I_v$) of pseudo chunk $v$ ($1 \le v \le 8$) is estimated according to Equation [](#impute-flat-het) whenever a heterogeneous flat site is hit. The sum of allele probability ($T_{uv}$) accounts for the probability contribution across states of the pseudo chunk $v$ classified by their alleles ($s_i$) at that heterogeneous flat site, $\{u,s_i\} \in \{0,1\}$. The $I_v$ is estimated by the ratio of alternative-allele probability over total allele probabilities.    
+While scanning along the sequence of valid sites, the alternative-allele probability ($I_v$) for pseudo-chunk $v$ ($1 \le v \le 8$) is computed according to Equation [](#impute-flat-het) whenever a heterozygous flat site is encountered. The accumulated allele score $T_{uv}$ sums the state contributions within pseudo-chunk $v$ for states where the state allele $s_i$ matches allele $u$ at that heterozygous flat site ($u, s_i \in \{0, 1\}$). $I_v$ is then given by the ratio of the alternative-allele term to the sum of both allele terms.
 
 ## Allele recalibration
 
