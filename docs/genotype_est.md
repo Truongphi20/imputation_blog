@@ -22,7 +22,7 @@ Qualified reads are then used to construct allele pileups for genotype likelihoo
 Genotype estimate based on sequencing reads
 ```
 
-At the positions of variants in the reference panel, pileups are determined from the base calls of fitered reads in the BAM file that are already mapped to the same reference genome at those positions. Each base call in the stack carries a quality score ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score)) from the sequencing process. Both base calls and quality scores are utilized to estimate genotypes for the sample at these variant positions.
+At the positions of variants in the reference panel, pileups are determined from the base calls of filtered reads in the BAM file that are already mapped to the same reference genome at those positions. Each base call in the stack carries a quality score ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score)) from the sequencing process. Both base calls and quality scores are utilized to estimate genotypes for the sample at these variant positions.
 
 :::{math}
 :label: geno-llh

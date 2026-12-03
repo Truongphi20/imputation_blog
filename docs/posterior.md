@@ -115,9 +115,7 @@ P_u    &= \frac{O_u}{O_0 + O_1}
 \end{cases}
 ```
 
-Finally, observe likelihood $O_u$ provides the general apperance probability of allele $u$ at a polymorphic site, accounting for the prolonging hidden probability and the occuring likelihood from bam reads. The normalise of $O_u$ is represented by $P_u$, both shown in Equation [](#observed-posterior-probability). Noticeably, $\delta_{\text{m}}$ is the imputation error rate that observe and expected alleles mismatch, set by `--err-imp` (default: $10^{-12}$ clamped in $[10^{-12}, 10^{-3}]$). 
-
-Finally, the observed likelihood $O_u$ gives the overall probability of allele $u$ at a polymorphic site, combining the hidden probability with the likelihood from the BAM reads. The normalized probability is given by $P_u$, as shown in Equation [](#observed-posterior-probability).
+Finally, the observed likelihood $O_u$ gives the overall probability of allele $u$ at a polymorphic site, combining the hidden probability with the likelihood from the BAM reads. The normalized probability is given by $P_u$, as shown in Equation [](#observed-posterior-probability). Notably, $\delta_{\text{m}}$ is the imputation error rate for mismatches between observed and expected alleles, controlled by `--err-imp` (default: $10^{-12}$, clamped to $[10^{-12}, 10^{-3}]$).
 
 ```{math}
 :label: monomorphic_observe_prob
