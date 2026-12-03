@@ -34,7 +34,7 @@ Moreover, in subsequent iterations of the phasing loops, the allele likelihood $
 
 (classifying-variants)=
 :::{caution} Classifying variants
-After [selecting states](#state-selection), polymorphic sites, including common variants as well as rare variants where any selected state carries a rare allele, are included in the imputation step. They are classified based on the sample's current most likely genotype: heterozygous sites, where the sample genotype is heterozygous (`0/1` or `1/0`); homozygous sites, corresponding to homozygous genotypes (`0/0` or `1/1`); and flat sites, where genotypes have equal likelihood and no single call is favored.
+After [selecting states](#state-selection), polymorphic sites, including common variants as well as rare variants where any selected state carries a rare allele, are included in the imputation step. They are classified based on the sample's current most likely genotype: heterozygous sites, where the sample genotype is heterozygous (`0/1` or `1/0`); homozygous sites, corresponding to homozygous genotypes (`0/0` or `1/1`); and flat sites, where genotypes have equal likelihood and no single call is favored. Otherwise, sites that are not sorted into any of these polymorphic types are treated as monomorphic sites, where the site is dominated by a single allele and no selected state carries the rare allele. 
 
 Note that rare and common variant labels are assigned using MAF thresholds computed during [reference panel preparation](#reading-inputs).
 :::

@@ -22,8 +22,8 @@ Within a segment, there are eight hypothetical peaks representing the eight poss
 Across a segment, the likelihood of each pseudo-chunk, formed by combining allele assignments from the hypothetical peaks and homozygous sites (ignoring flat-site genotypes), is computed using the selected reference haplotype states according to Equation [](#bw-algorithm).
 
 ```{math}
-:label: bw-algorithm_
-B_{ij}^{(k-1)} = \frac{1}{\sum\limits_{j}{b^{(k)}_j}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_i) + \frac{b^{(k)}_{j}}{N}\rho_i \right]}_{\text{Transition probability}} E_{ij}
+:label: bw-algorithm
+B_{ij}^{(k-1)} = \frac{1}{\sum\limits_{j}{b^{(k)}_j}} \underbrace{\left[ B_{ij}^{(k)}(1-\rho_k) + \frac{b^{(k)}_{j}}{N}\rho_k \right]}_{\text{Transition probability}} E_{ij}
 ```
 
 Specifically, the backward probability $B_{ij}^{(k)}$ represents the likelihood that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$, with $1 \le j \le 8$ and $1 \le i \le N$ ($N$ is the number of states). Since $\rho_k$ represents the probability that recombination occurs over the interval from site $k-1$ to site $k$, the transition term combines two parts: staying on the current state (the recursive term) and switching from another state. Here, $b^{(k)}_j = \sum_{i=1}^{N} B_{ij}^{(k)}$ is the probability associated with pseudo-chunk $j$. The backward probability equals the product of the transition probability and the emission probability ($E_{ij}$), normalized by the total backward sum ($\sum\limits_{j}{b^{(k)}_j}$).
@@ -95,6 +95,6 @@ p_{u\bar{u}} &= \prod_{k \in \{v,\bar{v}\}} {\left[ (1-I_k)e(u,0) + I_k e(u,1) \
 
 The probability of the heterozygous genotype $u\bar{u}$ ($p_{u\bar{u}}$) is computed as the product of expected allele probabilities across the complementary pseudo-chunk pair $(v, \bar{v})$ ($1 \le v \le 8$) at heterozygous flat sites. Here, the emission function $e(u, i)$ gives the probability of matching allele $u$ to state allele $i$ (with $u, i \in \{0, 1\}$). The current genotype (`0|1` or `1|0`) is then drawn via weighted sampling using $p_{0\vert{}1}$ and $p_{1\vert{}0}$.
 
-Finally, heterozygous genotypes at monomorphic sites, where the site is dominated by a single allele and no selected state carries the rare allele, are shuffled, whereas homozygous genotypes are retained.
+Finally, heterozygous genotypes at monomorphic sites are shuffled, whereas homozygous genotypes are retained.
 
 A complete prototype covering the forward–backward passes through allele recalibration is provided in [imputate.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/imputate.py).
