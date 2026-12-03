@@ -51,7 +51,7 @@ Similar to the burn-in stage, iterations of the main stage go through [state sel
 \begin{aligned}
 
 g_{i/j} &= P^{0}_i P^{1}_j + \left(\frac{1-(-1)^{i+j}}{2} \right) P^{1}_i P^{0}_j \\
-r_{i/j} &= \frac{1}{K}\left[ \sum_{i=1}^{K}{\frac{g^{(i)}_{i/j}}{g^{(i)}_{0/0}+g^{(i)}_{0/1}+g^{(i)}_{1/1}}} \right]
+r_{i/j} &= \frac{1}{K}\left[ \sum_{k=1}^{K}{\frac{g^{(k)}_{i/j}}{g^{(k)}_{0/0}+g^{(k)}_{0/1}+g^{(k)}_{1/1}}} \right]
 
 \end{aligned}
 \end{cases}
