@@ -75,7 +75,7 @@ Here, the population consists of the sets of three genotype posterior probabilit
 ```{math}
 :label: numberator-prove
 \begin{aligned}
-\text{Var}(\{r_{0/0}, r_{0/1}, r_{1/1}\}) &= \sum\limits_{i=1}^{S}{\left( 1^2 r^{i}_{0/1} + 2^2 r^{i}_{1/1} \right)} - \sum\limits_{i=1}^{S}{\left( r^{i}_{0/1} + 2r^{i}_{1/1} \right)} \\
+\text{Var}(\{r_{0/0}, r_{0/1}, r_{1/1}\}) &= \sum\limits_{i=1}^{S}{\left( 1^2 r^{i}_{0/1} + 2^2 r^{i}_{1/1} \right)} - \left[ \sum\limits_{i=1}^{S}{\left( r^{i}_{0/1} + 2r^{i}_{1/1} \right)} \right]^2 \\
                                                       &= \sum\limits_{i=1}^{S}{  \left( r^{i}_{0/1} + 4r^{i}_{1/1} - \text{DS}_i^2 \right)  }
 \end{aligned}
 ```

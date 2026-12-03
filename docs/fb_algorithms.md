@@ -45,7 +45,7 @@ Notably, $\delta_{\text{p}}$ is the phasing error rate, set by `--err-phase` (de
 F_{ij}^{(k+1)} = \frac{1}{\sum\limits_{j}{f^{(k)}_j}}\left[ F_{ij}^{(k)}(1-\rho_k) + \frac{f^{(k)}_{j}}{N}\rho_k \right] E_{ij}
 ```
 
-In contrast, the forward probability ($F_{ij}^{(k)}$) that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$ is computed in ascending order of valid sites according to Equation [](#fw-algorithm). This procedure is similar to the backward recursion, except that $\bar{\rho}_k$ is the recombination probability between sites $k$ and $k+1$, and $f_j^{(k)} = \sum_{i=1}^{N} F_{ij}^{(k)}$.
+In contrast, the forward probability ($F_{ij}^{(k)}$) that the allele at site $k$ in pseudo-chunk $j$ originates from state $i$ is computed in ascending order of valid sites according to Equation [](#fw-algorithm). This procedure is similar to the backward recursion, except that $\rho_k$ is the recombination probability between sites $k$ and $k+1$, and $f_j^{(k)} = \sum_{i=1}^{N} F_{ij}^{(k)}$.
 
 ```{math}
 :label: trans-hap
