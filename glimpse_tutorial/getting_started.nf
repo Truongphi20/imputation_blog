@@ -133,6 +133,7 @@ process LIGATE {
 
     output:
     path "NA12878_${chr}_ligated.bcf", emit: final_bcf
+    path "list.txt"
 
     script:
     """
