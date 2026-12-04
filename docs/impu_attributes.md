@@ -80,10 +80,10 @@ Here, the population consists of the sets of three genotype posterior probabilit
 \end{aligned}
 ```
 
-The denominator is the variance of binomial sampling under Hardy-Weinberg equilibrium, Equation [](#dominator-variance), which serves as a baseline dispersion level for predictions [@rubinacciGenotypeImputationMethods2020].
+The denominator is the variance of binomial sampling under Hardy-Weinberg equilibrium, Equation [](#denominator-variance), which serves as a baseline dispersion level for predictions [@rubinacciGenotypeImputationMethods2020].
 
 ```{math}
-:label: dominator-variance
+:label: denominator-variance
 \sigma^2_{\text{hw}} = 2S \cdot \text{AF} (1 - \text{AF})
 ```
 

@@ -38,6 +38,8 @@ project:
               file: docs/fb_algorithms.md
         - title: Output attributes
           file: docs/impu_attributes.md   
+    - title: Ligation
+      file: docs/ligation.md
     - title: Concordance
       file: docs/concordance_header.md
 
