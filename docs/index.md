@@ -16,4 +16,4 @@ At a high level, the reference panel undergoes [Chunking](#genome-chunking) to s
 
 ## Methodology
 
-All content in this blog is compiled by interpreting the source code and articles when running command lines following the tutorial.   
+All content in this blog is compiled by interpreting the source code (GLIMPSE2 v2.0.1, commit: `8671138`) and articles when running command lines following the tutorial.   
