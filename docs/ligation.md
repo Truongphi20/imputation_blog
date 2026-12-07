@@ -37,4 +37,4 @@ Similarly, the process continues across subsequent chunks until the complete lig
 
 ## Summary
 
-Overall, the combination of chunking and ligation reduce computational burden when performing imputation on heavy dataset. In which, chunking divided the variant range into imputation units while retaining common buffers between units. Based on that, genotypes across samples from imputation output are able to align up and recover the completed imputation.   
+Overall, combining chunking and ligation reduces the computational burden of performing imputation on large datasets. In this approach, chunking divides the variant range into imputation units while retaining shared buffers between adjacent units. According to that, genotypes across samples from the imputation outputs can align and reconstruct the complete imputation.
