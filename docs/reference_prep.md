@@ -81,7 +81,7 @@ When sorting haplotypes at variants in common zones, all haplotypes are reordere
 
 Notably, the type (reference or alternative), length of intervals across haplotypes, and rare haplotype indices are collected for caching in the next step. 
 
-The comprehensive prototype for this process can be found in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/algorithms/sparse_pbwt.py).
+The comprehensive prototype for this process can be found in the script [sparse_pbwt.py](https://github.com/Truongphi20/imputation_blog/blob/main/algorithms/sparse_pbwt.py).
 
 
 ## Summary
