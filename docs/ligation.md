@@ -7,7 +7,7 @@ numbering:
 
 ## Introduction
 
-After separately performing [imputation](#imputation-section) on chunks, which were separated by genetic distances of variants in the section [Chunking](#genome-chunking). The ultimate imputation output is gained by assembling imputed chunks together.      
+After separately performing [imputation](#imputation-section) on chunks, which were partitioned by genetic distance in the [Chunking](#genome-chunking) section, the final imputation output is obtained by assembling the imputed chunks together.
 
 :::{tip} Tutorial command
 
@@ -18,8 +18,8 @@ After separately performing [imputation](#imputation-section) on chunks, which w
 
 Command explanation:
 
-- `--input`: A text file contains line-by-line all imputed files to ligate.
-- `--output`: The output file
+- `--input`: A text file containing all imputed chunk files to ligate, listed line by line.
+- `--output`: The ligated output file.
 
 :::
 
