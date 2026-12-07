@@ -4,6 +4,7 @@ numbering:
     figure: true
 ---
 
+(imputation-section)=
 # Imputation
 
 ## Introduction

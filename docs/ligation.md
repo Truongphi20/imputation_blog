@@ -7,6 +7,8 @@ numbering:
 
 ## Introduction
 
+After separately performing [imputation](#imputation-section) on chunks, which were separated by genetic distances of variants in the section [Chunking](#genome-chunking). The ultimate imputation output is gained by assembling imputed chunks together.      
+
 :::{tip} Tutorial command
 
 ```bash
@@ -34,3 +36,5 @@ Moreover, the genotypes in the first half of the buffered region is followed the
 Simmilarly, the process continues to the next of chunks until achieving the completed output of chunk ligations. 
 
 ## Summary
+
+Overall, the combination of chunking and ligation reduce computational burden when performing imputation on heavy dataset. In which, chunking divided the variant range into imputation units while retaining common buffers between units. Based on that, genotypes across samples from imputation output are able to align up and recover the completed imputation.   

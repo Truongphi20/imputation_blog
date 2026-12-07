@@ -3,6 +3,7 @@ numbering:
     math: true
 ---
 
+(genome-chunking)=
 # Genome chunking
 
 ## Introduction
