@@ -1,0 +1,1 @@
+g++ -std=c++17 -O0 -g bcf_sr_region_done.cpp -lhts -lz -lbz2 -llzma -lm -lpthread -o bcf_sr_region_done.o

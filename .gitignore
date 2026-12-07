@@ -6,3 +6,4 @@ work
 _build
 .vscode
 __pycache__
+*.o
