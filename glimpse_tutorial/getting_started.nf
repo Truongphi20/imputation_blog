@@ -18,7 +18,7 @@ params.samples_to_rm = "NA12878,NA12891,NA12892"
 ========================================================================================
 */
 
-// Step 2.2 & 2.3: Clean Reference Panel and Extract Sites
+// Clean reference panel and extract sites
 process PREPARE_REFERENCE {
     tag "$chr"
     publishDir "${params.outdir}/reference_panel", mode: 'copy'
@@ -49,7 +49,7 @@ process PREPARE_REFERENCE {
     """
 }
 
-// Step 3: Split Genome into Chunks
+// Split variants into chunks
 process CHUNK {
     tag "$chr"
     publishDir "${params.outdir}/chunks", mode: 'copy'
@@ -74,7 +74,7 @@ process CHUNK {
     """
 }
 
-// Step 4: Split Reference Panel per Chunk
+// Split reference panel per chunk
 process SPLIT_REFERENCE {
     tag "${chunk_id}"
 
@@ -97,7 +97,7 @@ process SPLIT_REFERENCE {
     """
 }
 
-// Step 5: Impute and Phase target BAM
+// Impute and phase target BAM
 process PHASE {
     tag "${chunk_id}"
 
@@ -120,7 +120,7 @@ process PHASE {
     """
 }
 
-// Step 6: Ligate Chunks Together
+// Ligate chunks together
 process LIGATE {
     tag "$chr"
 

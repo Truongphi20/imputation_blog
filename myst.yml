@@ -1,8 +1,8 @@
 version: 1
 project:
   id: imputation-blog-docs
-  title: "Imputation Blog"
-  description: "From black box to glass box"
+  title: "GLIMPE2 algorithms"
+  description: "Explain imputation algorithms inside GLIMPSE2"
   keywords: 
     - glimpse
     - imputation

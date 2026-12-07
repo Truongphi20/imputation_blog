@@ -3,6 +3,7 @@ numbering:
     math: true
 ---
 
+(concordance-section)=
 # Concordance
 
 ## Introduction
