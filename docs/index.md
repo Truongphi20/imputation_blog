@@ -8,4 +8,8 @@ Although the algorithms are well introduced in the article and authors already p
 
 ## Content
 
+The content of this blog follows the main steps in the "Getting started" tutorial. At each step, the executed command is shown and the algorithms used behind the command are introduced with algorithmic intuition and mathematical deriving.    
+
 ![](./static/overview.png)
+
+Overall, the reference panel undergoes the [Chunking](#genome-chunking) step, where variants on the panel are divided into separate chunks. Then, the reference panel is indiced in the [Panel Preparation](#panel-preparation) step preparing for [Imputation](imputation-section) section. Imputation is separately performed for the bam file obtaining lp-WGS data at individual chunk before going through [Ligation](#ligation) module to ligate all imputed chunks into a completed ligated VCF file. Finally, a true VCF file containing correct genotypes is ultilized to check the imputed genotypes in the [Concordance](#concordance-section) section.      
